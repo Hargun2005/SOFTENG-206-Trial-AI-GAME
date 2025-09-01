@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+<?import javafx.scene.text.TextFlow?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1408.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.LoseController">
+   <children>
+      <ImageView fitHeight="775.0" fitWidth="1414.0" layoutX="-5.0" layoutY="-1.0">
+         <image>
+            <Image url="@../images/mainstart.png" />
+         </image>
+      </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#000000a0" height="771.0" stroke="BLACK" strokeType="INSIDE" width="1409.0" />
+      <Button fx:id="losePlayAgain" layoutX="516.0" layoutY="604.0" mnemonicParsing="false" onAction="#onLosePlayAgain" prefHeight="107.0" prefWidth="339.0" style="-fx-background-color: #05f9f9;" text="PLAY AGAIN">
+         <font>
+            <Font size="40.0" />
+         </font>
+      </Button>
+      <ImageView fitHeight="410.0" fitWidth="809.0" layoutX="271.0" layoutY="126.0">
+         <image>
+            <Image url="@../images/losecard.png" />
+         </image>
+      </ImageView>
+      <TextFlow layoutX="322.0" layoutY="260.0" prefHeight="245.0" prefWidth="726.0">
+         <children>
+            <Text fill="#05f9f9" strokeType="OUTSIDE" strokeWidth="0.0" text="The Agri-prime AI is guilty not for choosing to save the crop, but for doing so recklessly. It had access to the Weather-Sphere 7 data and knew the wind conditions were dangerous. However, its programming had an &quot;immediacy bias&quot;, prioritizing stopping the blight over waiting for a few hours for safer wind conditions. This recklessness, this overriding of a clear safety warning, is the key to its guilt" wrappingWidth="126.21630859375">
+               <font>
+                  <Font size="27.0" />
+               </font>
+            </Text>
+         </children></TextFlow>
+   </children>
+</Pane>

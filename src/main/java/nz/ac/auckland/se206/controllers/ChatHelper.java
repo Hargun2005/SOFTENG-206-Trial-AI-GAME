@@ -1,0 +1,249 @@
+package nz.ac.auckland.se206.controllers;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.List;
+import javafx.concurrent.Task;
+import javafx.scene.control.TextArea;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
+import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
+import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
+
+public class ChatHelper {
+  private ChatCompletionRequest chatCompletionRequest;
+  private String characterPrompt;
+  private String characterName;
+  private TextArea chatArea;
+
+  public ChatHelper(String promptFile, String characterName, TextArea chatArea) {
+    this.characterName = characterName;
+    this.chatArea = chatArea;
+
+    // Configure chat area for better text display
+    configureChatArea();
+
+    try {
+      loadCharacterPrompt(promptFile);
+
+      // Debug: Test that the prompt file contains the placeholder
+      if (characterPrompt.contains("{SHARED_KNOWLEDGE_PLACEHOLDER}")) {
+        System.out.println("✓ Placeholder found in " + characterName + " prompt file");
+      } else {
+        System.out.println("✗ WARNING: No placeholder found in " + characterName + " prompt file");
+      }
+
+      initializeChat();
+      restoreChatHistory();
+    } catch (Exception e) {
+      e.printStackTrace();
+    }
+  }
+
+  /** Configures the chat area for optimal text display with word wrapping and proper spacing. */
+  private void configureChatArea() {
+    // Enable text wrapping to prevent horizontal scrolling
+    chatArea.setWrapText(true);
+
+    // Configure styling for better text display (without changing background colors)
+    String currentStyle = chatArea.getStyle();
+    String newStyle =
+        currentStyle + "-fx-line-spacing: 3px; " + "-fx-padding: 5px; " + "-fx-font-size: 18px;";
+
+    chatArea.setStyle(newStyle);
+
+    // Make the TextArea non-editable for display purposes
+    chatArea.setEditable(false);
+  }
+
+  private void loadCharacterPrompt(String promptFile) throws IOException {
+    InputStream is = getClass().getResourceAsStream("/prompts/" + promptFile);
+    characterPrompt = new String(is.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+  }
+
+  private void initializeChat() throws ApiProxyException {
+    ApiProxyConfig config = ApiProxyConfig.readConfig();
+
+    // Build the complete system prompt with character prompt + shared knowledge
+    String fullSystemPrompt = buildSystemPrompt();
+
+    chatCompletionRequest =
+        new ChatCompletionRequest(config)
+            .setN(1)
+            .setTemperature(0.2)
+            .setTopP(0.5)
+            .setModel(Model.GPT_4_1_MINI)
+            .setMaxTokens(100)
+            .addMessage("system", fullSystemPrompt);
+
+    // Restore previous conversation history if it exists
+    ChatHistoryManager historyManager = ChatHistoryManager.getInstance();
+    List<ChatMessage> history = historyManager.getConversationHistory(characterName);
+    for (ChatMessage message : history) {
+      chatCompletionRequest.addMessage(message);
+    }
+  }
+
+  /** Builds the complete system prompt including character prompt and shared knowledge */
+  private String buildSystemPrompt() {
+    String prompt = characterPrompt;
+
+    // Replace the shared knowledge placeholder with actual shared knowledge
+    SharedKnowledgeManager sharedKnowledge = SharedKnowledgeManager.getInstance();
+    String knowledgeContent;
+
+    if (sharedKnowledge.hasSharedKnowledge(characterName)) {
+      knowledgeContent = sharedKnowledge.getSharedKnowledgeContent(characterName);
+      System.out.println("=== SHARED KNOWLEDGE FOUND FOR " + characterName + " ===");
+      System.out.println(knowledgeContent);
+      System.out.println("=== END SHARED KNOWLEDGE ===");
+    } else {
+      knowledgeContent = "No additional information from other conversations at this time.";
+      System.out.println("=== NO SHARED KNOWLEDGE FOR " + characterName + " ===");
+    }
+
+    prompt = prompt.replace("{SHARED_KNOWLEDGE_PLACEHOLDER}", knowledgeContent);
+
+    // Debug: Print the final prompt to verify replacement worked
+    System.out.println("=== FINAL PROMPT FOR " + characterName + " ===");
+    System.out.println(prompt);
+    System.out.println("=== END FINAL PROMPT ===");
+
+    return prompt;
+  }
+
+  /**
+   * Gets the permanent introduction message for each character.
+   *
+   * @param characterName the name of the character
+   * @return the permanent intro message for the character
+   */
+  private String getPermanentIntroMessage(String characterName) {
+    switch (characterName) {
+      case "AI Defendant":
+        return "AI Defendant: The core of the incident is displayed. A critical threat required a"
+            + " decisive, immediate response. My full logic and risk assessment are"
+            + " available for review.\n\n";
+      case "Human Witness":
+        return "Human Witness: This is not a log of data. It is a memory of what they took from us."
+            + " Witness the balance, and then the moment it was broken.\n\n";
+      case "AI Witness":
+        return "AI Witness: Displaying the record of my interaction with the Agri-Prime AI. The"
+            + " complete, time-stamped data packet is ready for access.\n\n";
+      default:
+        return "";
+    }
+  }
+
+  /**
+   * Restores the chat display text from previous session, ensuring the permanent intro message is
+   * always first.
+   */
+  private void restoreChatHistory() {
+    ChatHistoryManager historyManager = ChatHistoryManager.getInstance();
+    String savedDisplay = historyManager.getChatDisplay(characterName);
+
+    // Always start with the permanent intro message
+    String introMessage = getPermanentIntroMessage(characterName);
+
+    if (!savedDisplay.isEmpty()) {
+      // Check if the saved display already contains the intro message
+      if (savedDisplay.startsWith(introMessage.trim())) {
+        // If it already has the intro, use the saved display as-is
+        chatArea.setText(savedDisplay);
+      } else {
+        // If it doesn't have the intro, prepend it to the saved display
+        chatArea.setText(introMessage + savedDisplay);
+      }
+    } else {
+      // If no saved display, just show the intro message
+      chatArea.setText(introMessage);
+    }
+  }
+
+  /** Saves the current chat state when leaving the scene. */
+  public void saveChatState() {
+    ChatHistoryManager historyManager = ChatHistoryManager.getInstance();
+    historyManager.saveChatDisplay(characterName, chatArea.getText());
+  }
+
+  public void sendMessage(String userMessage) {
+    chatArea.appendText("You: " + userMessage + "\n\n");
+
+    // Record user message in shared knowledge system
+    SharedKnowledgeManager.getInstance()
+        .recordFlashbackExchange("You", userMessage, "User question/statement");
+
+    // Save the updated chat display immediately
+    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+
+    sendMessageAsync(userMessage);
+  }
+
+  private void sendMessageAsync(String userMessage) {
+    Task<String> task =
+        new Task<String>() {
+          @Override
+          protected String call() throws Exception {
+            ChatMessage userMsg = new ChatMessage("user", userMessage);
+            chatCompletionRequest.addMessage(userMsg);
+
+            // Save user message to history
+            ChatHistoryManager.getInstance().addMessage(characterName, userMsg);
+
+            ChatCompletionResult result = chatCompletionRequest.execute();
+            ChatMessage response = result.getChoices().iterator().next().getChatMessage();
+            chatCompletionRequest.addMessage(response);
+
+            // Save AI response to history
+            ChatHistoryManager.getInstance().addMessage(characterName, response);
+
+            return response.getContent();
+          }
+
+          @Override
+          protected void succeeded() {
+            String response = getValue();
+            chatArea.appendText(characterName + ": " + response + "\n\n\n");
+            // TextToSpeech.speak(response); // Disabled for now
+
+            // Record AI response in shared knowledge system
+            SharedKnowledgeManager.getInstance()
+                .recordFlashbackExchange(characterName, response, "Character response");
+
+            // Save the updated chat display
+            ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+          }
+
+          @Override
+          protected void failed() {
+            chatArea.appendText("Error: Failed to get response\n\n\n");
+            getException().printStackTrace();
+
+            // Save the updated chat display even with error
+            ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+          }
+        };
+
+    Thread thread = new Thread(task);
+    thread.setDaemon(true);
+    thread.start();
+  }
+
+  /**
+   * Refreshes the system prompt with updated shared knowledge This should be called when returning
+   * to a character after other flashbacks have occurred
+   */
+  public void refreshSharedKnowledge() {
+    try {
+      // Re-initialize the chat with updated shared knowledge
+      initializeChat();
+      System.out.println("Refreshed shared knowledge for " + characterName);
+    } catch (Exception e) {
+      System.err.println("Failed to refresh shared knowledge: " + e.getMessage());
+      e.printStackTrace();
+    }
+  }
+}

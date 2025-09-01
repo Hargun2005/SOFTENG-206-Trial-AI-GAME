@@ -1,0 +1,159 @@
+package nz.ac.auckland.se206.controllers;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
+
+/** Controller for the main page scene. Handles navigation to different character interactions. */
+public class MainController implements Initializable {
+  @FXML private Button soundButton;
+  @FXML private javafx.scene.image.ImageView soundOn;
+  @FXML private javafx.scene.image.ImageView soundOff;
+
+  private boolean isSoundOn = true;
+  private javafx.scene.media.MediaPlayer mediaPlayer;
+
+  @FXML private Button aiDefendantFlashback;
+  @FXML private Button aiWitnessFlashback;
+  @FXML private Button humanWitnessFlashback;
+  @FXML private Label timer;
+
+  @Override
+  public void initialize(URL location, ResourceBundle resources) {
+    // Register the timer label with the global timer manager
+    GlobalTimerManager.getInstance().registerTimerLabel(timer);
+
+    // Start the timer if it's not already running
+    if (!GlobalTimerManager.getInstance().isRunning()) {
+      GlobalTimerManager.getInstance().startTimer();
+      soundOn.setVisible(true);
+      soundOff.setVisible(false);
+      playIntroductionAudio();
+    }
+  }
+
+  private void playIntroductionAudio() {
+    if (isSoundOn) {
+      String audioPath = getClass().getResource("/sounds/introduction.mp3").toExternalForm();
+      javafx.scene.media.Media media = new javafx.scene.media.Media(audioPath);
+      mediaPlayer = new javafx.scene.media.MediaPlayer(media);
+      mediaPlayer.play();
+    }
+  }
+
+  @FXML
+  private void onSoundButton(ActionEvent event) {
+    if (mediaPlayer == null) {
+      return;
+    }
+    if (mediaPlayer.getStatus() == javafx.scene.media.MediaPlayer.Status.PLAYING) {
+      mediaPlayer.pause();
+      soundOn.setVisible(false);
+      soundOff.setVisible(true);
+    } else {
+      mediaPlayer.play();
+      soundOn.setVisible(true);
+      soundOff.setVisible(false);
+    }
+  }
+
+  /**
+   * Handles the AI defendant flashback button click.
+   *
+   * @param event the action event triggered by clicking the AI defendant button
+   */
+  @FXML
+  private void onAiDefendantFlashbackPressed(ActionEvent event) {
+    System.out.println("AI Defendant flashback button clicked!");
+    try {
+      // Load the FXML file for the AI defendant flashback scene
+      Parent root = FXMLLoader.load(getClass().getResource("/fxml/aiDefendantFlashback.fxml"));
+
+      // Get the current stage (window) from the event source
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Create a new scene with the loaded FXML content
+      Scene scene = new Scene(root);
+
+      // Set the new scene on the stage
+      stage.setScene(scene);
+      stage.show();
+
+      System.out.println("Successfully navigated to AI Defendant flashback page!");
+
+    } catch (IOException e) {
+      System.err.println("Failed to load the aiDefendantFlashback.fxml file.");
+      e.printStackTrace();
+    }
+  }
+
+  /**
+   * Handles the AI witness flashback button click.
+   *
+   * @param event the action event triggered by clicking the AI witness button
+   */
+  @FXML
+  private void onAiWitnessFlashback(ActionEvent event) {
+    System.out.println("AI Witness flashback button clicked!");
+    try {
+      // Load the FXML file for the AI witness flashback scene
+      Parent root = FXMLLoader.load(getClass().getResource("/fxml/aiWitnessFlashback.fxml"));
+
+      // Get the current stage (window) from the event source
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Create a new scene with the loaded FXML content
+      Scene scene = new Scene(root);
+
+      // Set the new scene on the stage
+      stage.setScene(scene);
+      stage.show();
+
+      System.out.println("Successfully navigated to AI Witness flashback page!");
+
+    } catch (IOException e) {
+      System.err.println("Failed to load the aiWitnessFlashback.fxml file.");
+      e.printStackTrace();
+    }
+  }
+
+  /**
+   * Handles the human witness flashback button click.
+   *
+   * @param event the action event triggered by clicking the human witness button
+   */
+  @FXML
+  private void onHumanWitnessFlashback(ActionEvent event) {
+    System.out.println("Human Witness flashback button clicked!");
+    try {
+      // Load the FXML file for the human witness flashback scene
+      Parent root = FXMLLoader.load(getClass().getResource("/fxml/humanWitnessFlashback.fxml"));
+
+      // Get the current stage (window) from the event source
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Create a new scene with the loaded FXML content
+      Scene scene = new Scene(root);
+
+      // Set the new scene on the stage
+      stage.setScene(scene);
+      stage.show();
+
+      System.out.println("Successfully navigated to Human Witness flashback page!");
+
+    } catch (IOException e) {
+      System.err.println("Failed to load the humanWitnessFlashback.fxml file.");
+      e.printStackTrace();
+    }
+  }
+}
