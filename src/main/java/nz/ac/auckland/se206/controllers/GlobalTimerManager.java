@@ -30,7 +30,7 @@ public class GlobalTimerManager {
   }
 
   // 7. instance fields
-  private int currentTime = 120; // Starting time in seconds
+  private int currentTime = 5; // Starting time in seconds
   private Timeline timeline;
   private List<Label> timerLabels = new ArrayList<>();
   private boolean isRunning = false;
@@ -157,14 +157,14 @@ public class GlobalTimerManager {
    * Handles what happens when the timer reaches zero.
    *
    * <p>This method is called when the global timer counts down to 0. It is responsible for
-   * switching the current scene to the ten-second window, where the user gets a final chance to
-   * make a decision. The method runs on the JavaFX Application Thread using Platform.runLater to
-   * ensure thread safety.
+   * switching the current scene to the verdict window, where the user gets a final chance to make a
+   * decision. The method runs on the JavaFX Application Thread using Platform.runLater to ensure
+   * thread safety.
    *
    * <p>Steps: 1. Check if any timer labels are registered (used to find the current stage). 2. Find
    * a label that is attached to a visible scene and window. 3. If a valid stage is found, load the
-   * tenSecondsWindow.fxml and switch the scene. 4. If any step fails, log a clear error message and
-   * do not attempt to switch scenes.
+   * verdict.fxml and switch the scene. 4. If any step fails, log a clear error message and do not
+   * attempt to switch scenes.
    */
   private void handleTimeUp() {
     System.out.println("Time's up! Timer reached 0.");
@@ -201,16 +201,40 @@ public class GlobalTimerManager {
               System.err.println("[GlobalTimerManager] Stage is null, cannot switch scene.");
               return;
             }
-            // Step 4: Load the tenSecondsWindow.fxml and switch the scene
-            javafx.fxml.FXMLLoader loader =
-                new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/tenSecondsWindow.fxml"));
-            javafx.scene.Parent root = loader.load();
-            javafx.scene.Scene newScene = new javafx.scene.Scene(root);
-            stage.setScene(newScene);
-            stage.show();
+            // if current scene is already verdict, stay in verdict and call the initializeTimer
+            // method from VerdictController
+            if (currentScene.getRoot().getClass().getSimpleName().equals("VerdictController")) {
+              System.out.println(
+                  "[GlobalTimerManager] Already in Verdict scene, not switching to Verdict.");
+
+              // Call initializeTimer method from VerdictController to re-register the timer label
+              VerdictController verdictController = (VerdictController) currentScene.getUserData();
+              if (verdictController != null) {
+                verdictController.initializeTimer();
+              } else {
+                System.err.println(
+                    "[GlobalTimerManager] VerdictController instance is null, cannot re-register"
+                        + " timer label.");
+              }
+              return;
+            } else {
+              System.out.println(
+                  "[GlobalTimerManager] Switching to Verdict scene due to timer reaching 0.");
+              // Step 4: Load the verdict.fxml file
+              javafx.scene.Parent root =
+                  javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/verdict.fxml"));
+              javafx.scene.Scene newScene = new javafx.scene.Scene(root);
+              stage.setScene(newScene);
+              stage.show();
+              // Store the controller instance in the scene's user data for later access
+              newScene.setUserData(
+                  (VerdictController) newScene.getRoot().getProperties().get("controller"));
+              System.out.println("[GlobalTimerManager] Switched to Verdict scene successfully.");
+            }
+
           } catch (Exception e) {
             // Log any exceptions that occur during scene switching
-            System.err.println("Failed to load tenSecondsWindow.fxml: " + e.getMessage());
+            System.err.println("Failed to load verdict.fxml: " + e.getMessage());
             e.printStackTrace();
           }
         });
