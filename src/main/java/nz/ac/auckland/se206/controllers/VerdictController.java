@@ -85,7 +85,7 @@ public class VerdictController implements Initializable {
                 javafx.util.Duration.seconds(1),
                 e -> {
                   timeLeft--;
-                  timerVerdict.setText(String.valueOf(timeLeft));
+                  timerVerdict.setText(formatTime(timeLeft));
                   if (timeLeft <= 0) {
                     verdictTimer.stop();
                     // If timer runs out, go to lose scene
@@ -96,6 +96,12 @@ public class VerdictController implements Initializable {
     verdictTimer.play();
 
     goBackVerdict.setDisable(true); // Disable go back button during verdict phase
+  }
+
+  private String formatTime(int seconds) {
+    int minutes = seconds / 60;
+    int remainingSeconds = seconds % 60;
+    return String.format("%d:%02d", minutes, remainingSeconds);
   }
 
   private void loadWinScene(Object source) {

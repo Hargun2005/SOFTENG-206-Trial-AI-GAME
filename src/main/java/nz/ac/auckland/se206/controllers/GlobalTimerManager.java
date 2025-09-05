@@ -85,7 +85,7 @@ public class GlobalTimerManager {
   /** Resets the timer back to 120 seconds. */
   public void resetTimer() {
     stopTimer();
-    currentTime = 120;
+    currentTime = 5;
     updateAllLabels();
     System.out.println("Global timer reset to: " + currentTime);
   }
@@ -201,39 +201,40 @@ public class GlobalTimerManager {
               System.err.println("[GlobalTimerManager] Stage is null, cannot switch scene.");
               return;
             }
-            // if current scene is already verdict, stay in verdict and call the initializeTimer
-            // method from VerdictController
-            if (currentScene.getRoot().getClass().getSimpleName().equals("VerdictController")) {
+
+            // Check if current scene's user data is a VerdictController
+            Object userData = currentScene.getUserData();
+            if (userData instanceof VerdictController) {
               System.out.println(
                   "[GlobalTimerManager] Already in Verdict scene, not switching to Verdict.");
-
-              // Call initializeTimer method from VerdictController to re-register the timer label
-              VerdictController verdictController = (VerdictController) currentScene.getUserData();
-              if (verdictController != null) {
-                verdictController.initializeTimer();
-              } else {
-                System.err.println(
-                    "[GlobalTimerManager] VerdictController instance is null, cannot re-register"
-                        + " timer label.");
-              }
+              ((VerdictController) userData).initializeTimer();
               return;
-            } else {
+            }
+
+            System.out.println(
+                "[GlobalTimerManager] Switching to Verdict scene due to timer reaching 0.");
+            // Load the verdict.fxml file and get its controller
+            javafx.fxml.FXMLLoader loader =
+                new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/verdict.fxml"));
+            javafx.scene.Parent root = loader.load();
+            VerdictController verdictController = loader.getController();
+            javafx.scene.Scene newScene = new javafx.scene.Scene(root);
+            newScene.setUserData(verdictController); // Store controller in user data
+            stage.setScene(newScene);
+            stage.show();
+            System.out.println("[GlobalTimerManager] Switched to Verdict scene successfully.");
+
+            // Call initializeTimer on the VerdictController
+            if (verdictController != null) {
+              verdictController.initializeTimer();
               System.out.println(
-                  "[GlobalTimerManager] Switching to Verdict scene due to timer reaching 0.");
-              // Step 4: Load the verdict.fxml file
-              javafx.scene.Parent root =
-                  javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/verdict.fxml"));
-              javafx.scene.Scene newScene = new javafx.scene.Scene(root);
-              stage.setScene(newScene);
-              stage.show();
-              // Store the controller instance in the scene's user data for later access
-              newScene.setUserData(
-                  (VerdictController) newScene.getRoot().getProperties().get("controller"));
-              System.out.println("[GlobalTimerManager] Switched to Verdict scene successfully.");
+                  "[GlobalTimerManager] Called initializeTimer on VerdictController.");
+            } else {
+              System.err.println(
+                  "[GlobalTimerManager] VerdictController not found after loading FXML.");
             }
 
           } catch (Exception e) {
-            // Log any exceptions that occur during scene switching
             System.err.println("Failed to load verdict.fxml: " + e.getMessage());
             e.printStackTrace();
           }
