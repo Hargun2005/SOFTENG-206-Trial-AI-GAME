@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
+  @FXML private Button verdictButton;
   @FXML private Button soundButton;
   @FXML private javafx.scene.image.ImageView soundOn;
   @FXML private javafx.scene.image.ImageView soundOff;
@@ -153,6 +154,36 @@ public class MainController implements Initializable {
 
     } catch (IOException e) {
       System.err.println("Failed to load the humanWitnessFlashback.fxml file.");
+      e.printStackTrace();
+    }
+  }
+
+  /**
+   * Handles the verdict button click to navigate to the verdict scene.
+   *
+   * @param event the action event triggered by clicking the verdict button
+   */
+  @FXML
+  private void onVerdictButtonPressed(ActionEvent event) {
+    System.out.println("Verdict button clicked!");
+    try {
+      // Load the FXML file for the verdict scene
+      Parent root = FXMLLoader.load(getClass().getResource("/fxml/verdict.fxml"));
+
+      // Get the current stage (window) from the event source
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Create a new scene with the loaded FXML content
+      Scene scene = new Scene(root);
+
+      // Set the new scene on the stage
+      stage.setScene(scene);
+      stage.show();
+
+      System.out.println("Successfully navigated to Verdict page!");
+
+    } catch (IOException e) {
+      System.err.println("Failed to load the verdict.fxml file.");
       e.printStackTrace();
     }
   }

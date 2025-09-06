@@ -43,7 +43,7 @@
             <Font size="28.0" />
          </font>
       </Button>
-      <TextField fx:id="chatInputVerdict" layoutX="501.0" layoutY="312.0" prefHeight="284.0" prefWidth="407.0" style="-fx-border-color: #05f9f9;" />
+      <TextField fx:id="chatInputVerdict" alignment="TOP_LEFT" layoutX="501.0" layoutY="312.0" prefHeight="284.0" prefWidth="407.0" style="-fx-border-color: #05f9f9;" />
       <Button fx:id="buttonNotGuilty" layoutX="694.0" layoutY="234.0" mnemonicParsing="false" onAction="#onNotGuilty" prefHeight="62.0" prefWidth="196.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="NOT GUILTY" textFill="#05f9f9">
          <font>
             <Font size="28.0" />

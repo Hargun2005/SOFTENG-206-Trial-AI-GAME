@@ -63,5 +63,10 @@
          </image>
       </ImageView>
       <Button fx:id="soundButton" layoutX="344.0" layoutY="29.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="85.0" prefWidth="79.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
+      <Button fx:id="verdictButton" layoutX="50.0" layoutY="38.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="62.0" prefWidth="231.0" style="-fx-background-color: #05f9f9;" text="GIVE VERDICT">
+         <font>
+            <Font size="28.0" />
+         </font>
+      </Button>
    </children>
 </Pane>

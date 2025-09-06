@@ -29,6 +29,15 @@ public class VerdictController implements Initializable {
     GlobalTimerManager.getInstance().registerTimerLabel(timerVerdict);
     buttonGuilty.setDisable(false);
     buttonNotGuilty.setDisable(false);
+    // set the userdata to this controller so that the global timer manager can access it
+    // when switching to the verdict scene
+    // Set the user data after the scene is attached
+    javafx.application.Platform.runLater(
+        () -> {
+          if (timerVerdict.getScene() != null) {
+            timerVerdict.getScene().setUserData(this);
+          }
+        });
   }
 
   @FXML
@@ -78,7 +87,7 @@ public class VerdictController implements Initializable {
   }
 
   public void initializeTimer() {
-    timerVerdict.setText(String.valueOf(timeLeft));
+    timerVerdict.setText(formatTime(timeLeft));
     verdictTimer =
         new Timeline(
             new javafx.animation.KeyFrame(
