@@ -57,6 +57,17 @@ public class VerdictController implements Initializable {
   @FXML
   public void onSendMessageVerdict(javafx.event.ActionEvent event) {
     verdictTimer.stop();
+    // check if each character has been interacted with using HasHstory from ChatHistoryManager
+    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
+    if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
+      // If not all characters have been interacted with, go to lose scene
+      System.out.println("Not all characters interacted with, automatic loss.");
+      loadLoseScene(event.getSource());
+      return;
+    }
+
     if (isGuilty) {
       loadWinScene(event.getSource());
     } else {
