@@ -33,17 +33,23 @@
       <Button fx:id="aiDefendantFlashback" layoutX="50.0" layoutY="235.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="328.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
       <Button fx:id="aiWitnessFlashback" layoutX="370.0" layoutY="229.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="325.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
       <Button fx:id="humanWitnessFlashback" layoutX="700.0" layoutY="241.0" mnemonicParsing="false" onAction="#onHumanWitnessFlashback" prefHeight="327.0" prefWidth="259.0" style="-fx-background-color: transparent;" />
-      <Circle fill="#05f9f9" layoutX="70.0" layoutY="65.0" radius="30.0" stroke="BLACK" strokeType="INSIDE" />
-      <ImageView fx:id="soundOff" fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="45.0" visible="false">
+      <Circle fill="#05f9f9" layoutX="285.0" layoutY="61.0" radius="30.0" stroke="BLACK" strokeType="INSIDE" />
+      <ImageView fx:id="soundOff" fitHeight="40.0" fitWidth="40.0" layoutX="265.0" layoutY="41.0" visible="false">
          <image>
             <Image url="@../images/soundoff.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="soundOn" fitHeight="40.0" fitWidth="40.0" layoutX="50.0" layoutY="45.0">
+      <ImageView fx:id="soundOn" fitHeight="40.0" fitWidth="40.0" layoutX="265.0" layoutY="41.0">
          <image>
             <Image url="@../images/soundon.png" />
          </image>
       </ImageView>
+      <Button fx:id="soundButton" layoutX="255.0" layoutY="31.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="60.0" prefWidth="60.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
+      <Button fx:id="verdictButton" layoutX="37.0" layoutY="31.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="55.0" prefWidth="203.0" style="-fx-background-color: #05f9f9;" text="GIVE VERDICT">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Button>
       <Button fx:id="soundButton" layoutX="40.0" layoutY="35.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="60.0" prefWidth="60.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
       <Text fill="#05f9f9" layoutX="350.0" layoutY="82.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You are in a courtroom where there is one AI witness, a human witness, and another AI as the defendant." wrappingWidth="320.30706787109375">
          <font>

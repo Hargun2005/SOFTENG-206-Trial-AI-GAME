@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 <?import javafx.scene.text.TextFlow?>
 
 <Pane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.LoseController">
@@ -27,13 +27,9 @@
             <Image url="@../images/losecard.png" />
          </image>
       </ImageView>
-      <TextFlow layoutX="244.0" layoutY="217.0" prefHeight="174.0" prefWidth="532.0">
+      <TextFlow layoutX="244.0" layoutY="217.0" prefHeight="141.0" prefWidth="507.0">
          <children>
-            <Text fill="#05f9f9" strokeType="OUTSIDE" strokeWidth="0.0" text="The Agri-prime AI is guilty not for choosing to save the crop, but for doing so recklessly. It had access to the Weather-Sphere 7 data and knew the wind conditions were dangerous. However, its programming had an &quot;immediacy bias&quot;, prioritizing stopping the blight over waiting for a few hours for safer wind conditions. This recklessness, this overriding of a clear safety warning, is the key to its guilt" wrappingWidth="495.86065673828125">
-               <font>
-                  <Font size="18.0" />
-               </font>
-            </Text>
+            <TextArea fx:id="chatAreaLoser" prefHeight="141.0" prefWidth="506.0" />
          </children></TextFlow>
    </children>
 </Pane>

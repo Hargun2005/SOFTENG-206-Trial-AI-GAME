@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
+  @FXML private Button verdictButton;
   @FXML private Button soundButton;
   @FXML private javafx.scene.image.ImageView soundOn;
   @FXML private javafx.scene.image.ImageView soundOff;
@@ -40,6 +41,12 @@ public class MainController implements Initializable {
       soundOff.setVisible(false);
       playIntroductionAudio();
     }
+
+    // Disable the verdict button initially
+    verdictButton.setDisable(true);
+
+    // Check if verdict button should be enabled (in case returning from character interactions)
+    checkAndEnableVerdictButton();
   }
 
   private void playIntroductionAudio() {
@@ -49,6 +56,34 @@ public class MainController implements Initializable {
       mediaPlayer = new javafx.scene.media.MediaPlayer(media);
       mediaPlayer.play();
     }
+  }
+
+  /**
+   * Checks if all three characters have been interacted with and enables the verdict button if so.
+   * This method should be called whenever returning from a character interaction.
+   */
+  public void checkAndEnableVerdictButton() {
+    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
+
+    if (aiDefendantInteracted && aiWitnessInteracted && humanWitnessInteracted) {
+      verdictButton.setDisable(false);
+      System.out.println("All characters interacted with - Verdict button enabled!");
+    } else {
+      verdictButton.setDisable(true);
+      System.out.println("Not all characters interacted with - Verdict button disabled");
+    }
+  }
+
+  /**
+   * Static method to update verdict button state when returning from character interactions. This
+   * can be called from other controllers without needing a reference to MainController.
+   */
+  public static void updateVerdictButtonState() {
+    // This method can be called from other controllers to trigger a check
+    // The actual implementation will be handled by the MainController instance
+    System.out.println("Verdict button state update requested");
   }
 
   @FXML
@@ -153,6 +188,38 @@ public class MainController implements Initializable {
 
     } catch (IOException e) {
       System.err.println("Failed to load the humanWitnessFlashback.fxml file.");
+      e.printStackTrace();
+    }
+  }
+
+  /**
+   * Handles the verdict button click to navigate to the verdict scene. The button is only enabled
+   * when all three characters have been interacted with.
+   *
+   * @param event the action event triggered by clicking the verdict button
+   */
+  @FXML
+  private void onVerdictButtonPressed(ActionEvent event) {
+    System.out.println("Verdict button clicked!");
+
+    try {
+      // Load the FXML file for the verdict scene
+      Parent root = FXMLLoader.load(getClass().getResource("/fxml/verdict.fxml"));
+
+      // Get the current stage (window) from the event source
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+      // Create a new scene with the loaded FXML content
+      Scene scene = new Scene(root);
+
+      // Set the new scene on the stage
+      stage.setScene(scene);
+      stage.show();
+
+      System.out.println("Successfully navigated to Verdict page!");
+
+    } catch (IOException e) {
+      System.err.println("Failed to load the verdict.fxml file.");
       e.printStackTrace();
     }
   }

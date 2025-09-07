@@ -157,28 +157,26 @@ public class GlobalTimerManager {
    * Handles what happens when the timer reaches zero.
    *
    * <p>This method is called when the global timer counts down to 0. It is responsible for
-   * switching the current scene to the ten-second window, where the user gets a final chance to
-   * make a decision. The method runs on the JavaFX Application Thread using Platform.runLater to
-   * ensure thread safety.
+   * switching the current scene to the verdict window, where the user gets a final chance to make a
+   * decision. The method runs on the JavaFX Application Thread using Platform.runLater to ensure
+   * thread safety.
    *
    * <p>Steps: 1. Check if any timer labels are registered (used to find the current stage). 2. Find
    * a label that is attached to a visible scene and window. 3. If a valid stage is found, load the
-   * tenSecondsWindow.fxml and switch the scene. 4. If any step fails, log a clear error message and
-   * do not attempt to switch scenes.
+   * verdict.fxml and switch the scene. 4. If any step fails, log a clear error message and do not
+   * attempt to switch scenes.
    */
+  // ...existing code...
   private void handleTimeUp() {
     System.out.println("Time's up! Timer reached 0.");
-    // Ensure UI changes are made on the JavaFX Application Thread
     javafx.application.Platform.runLater(
         () -> {
           try {
-            // Step 1: Check if any timer labels are registered
             if (timerLabels.isEmpty()) {
               System.err.println(
                   "[GlobalTimerManager] No timer labels registered, cannot switch scene.");
               return;
             }
-            // Step 2: Find a label with a valid scene and window
             Label anyLabel = null;
             for (Label label : timerLabels) {
               if (label != null
@@ -194,25 +192,88 @@ public class GlobalTimerManager {
                       + " scene.");
               return;
             }
-            // Step 3: Get the current stage from the label's scene
             javafx.scene.Scene currentScene = anyLabel.getScene();
             javafx.stage.Stage stage = (javafx.stage.Stage) currentScene.getWindow();
             if (stage == null) {
               System.err.println("[GlobalTimerManager] Stage is null, cannot switch scene.");
               return;
             }
-            // Step 4: Load the tenSecondsWindow.fxml and switch the scene
+
+            // check if each character has been interacted with using HasHstory from
+            // ChatHistoryManager
+            boolean aiDefendantInteracted =
+                ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+            boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+            boolean humanWitnessInteracted =
+                ChatHistoryManager.getInstance().hasHistory("Human Witness");
+
+            if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
+              // If not all characters have been interacted with, go to lose scene
+              System.out.println("Not all characters interacted with, automatic loss.");
+              // switch to lose scene
+              try {
+                javafx.scene.Parent root =
+                    javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/lose.fxml"));
+                javafx.stage.Stage loseStage =
+                    (javafx.stage.Stage) ((javafx.scene.Node) anyLabel).getScene().getWindow();
+                javafx.scene.Scene loseScene = new javafx.scene.Scene(root);
+                loseStage.setScene(loseScene);
+                loseStage.show();
+              } catch (Exception e) {
+                e.printStackTrace();
+              }
+              return;
+            }
+
+            // Check if current scene's root node has ID "verdictRoot"
+            javafx.scene.Parent rootNode = currentScene.getRoot();
+            System.out.println(
+                "[GlobalTimerManager] Current scene root ID: "
+                    + (rootNode != null ? rootNode.getId() : "null"));
+            if (rootNode != null && "verdictScene".equals(rootNode.getId())) {
+              System.out.println(
+                  "[GlobalTimerManager] Already in Verdict scene, not switching to Verdict.");
+              // Already in verdict scene, no need to switch
+              // initialize the timer in case it wasn't already
+              VerdictController vc =
+                  (VerdictController) currentScene.getUserData(); // Retrieve the controller
+              if (vc != null) {
+                vc.initializeTimer();
+                System.out.println(
+                    "[GlobalTimerManager] Called initializeTimer on existing VerdictController.");
+              } else {
+                System.err.println(
+                    "[GlobalTimerManager] VerdictController not found in current scene.");
+              }
+              return;
+            }
+
+            System.out.println(
+                "[GlobalTimerManager] Switching to Verdict scene due to timer reaching 0.");
             javafx.fxml.FXMLLoader loader =
-                new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/tenSecondsWindow.fxml"));
+                new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/verdict.fxml"));
             javafx.scene.Parent root = loader.load();
+            root.setId("verdictRoot"); // Set unique ID for verdict scene root
+            VerdictController verdictController = loader.getController();
             javafx.scene.Scene newScene = new javafx.scene.Scene(root);
+            newScene.setUserData(verdictController);
             stage.setScene(newScene);
             stage.show();
+            System.out.println("[GlobalTimerManager] Switched to Verdict scene successfully.");
+
+            if (verdictController != null) {
+              verdictController.initializeTimer();
+              System.out.println(
+                  "[GlobalTimerManager] Called initializeTimer on VerdictController.");
+            } else {
+              System.err.println(
+                  "[GlobalTimerManager] VerdictController not found after loading FXML.");
+            }
           } catch (Exception e) {
-            // Log any exceptions that occur during scene switching
-            System.err.println("Failed to load tenSecondsWindow.fxml: " + e.getMessage());
+            System.err.println("Failed to load verdict.fxml: " + e.getMessage());
             e.printStackTrace();
           }
         });
+    // ...existing code...
   }
 }

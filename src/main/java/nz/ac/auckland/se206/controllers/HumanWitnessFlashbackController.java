@@ -86,6 +86,12 @@ public class HumanWitnessFlashbackController implements Initializable {
       FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
       Parent root = loader.load();
 
+      // Get the MainController instance to update verdict button state
+      MainController mainController = loader.getController();
+      if (mainController != null) {
+        mainController.checkAndEnableVerdictButton();
+      }
+
       // Get the current stage
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
