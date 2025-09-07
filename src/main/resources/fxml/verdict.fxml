@@ -9,48 +9,48 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="verdictScene" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1408.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.VerdictController">
+<Pane fx:id="verdictScene" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.VerdictController">
    <children>
-      <ImageView fitHeight="768.0" fitWidth="1408.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="600.0" fitWidth="1000.0" pickOnBounds="true">
          <image>
             <Image url="@../images/verdict.png" />
          </image>
       </ImageView>
-      <Button fx:id="goBackVerdict" layoutX="1177.0" layoutY="628.0" mnemonicParsing="false" onAction="#onGoBackVerdict" prefHeight="66.0" prefWidth="214.0" style="-fx-background-color: #05f9f9;" text="Go Back">
+      <Button fx:id="goBackVerdict" layoutX="836.0" layoutY="490.0" mnemonicParsing="false" onAction="#onGoBackVerdict" prefHeight="51.0" prefWidth="152.0" style="-fx-background-color: #05f9f9;" text="Go Back">
          <font>
-            <Font size="34.0" />
+            <Font size="26.0" />
          </font>
       </Button>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="634.0" layoutX="446.0" layoutY="64.0" stroke="#05f9f9" strokeWidth="5.0" style="-fx-border-color: #05f9f9;" width="518.0" />
-      <Label layoutX="517.0" layoutY="87.0" prefHeight="71.0" prefWidth="441.0" text="Give Your Verdict" textFill="#05f9f9">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="495.0" layoutX="317.0" layoutY="50.0" stroke="#05f9f9" strokeWidth="5.0" style="-fx-border-color: #05f9f9;" width="368.0" />
+      <Label layoutX="367.0" layoutY="68.0" prefHeight="55.0" prefWidth="313.0" text="Give Your Verdict" textFill="#05f9f9">
          <font>
-            <Font size="51.0" />
+            <Font size="38.0" />
          </font>
       </Label>
-      <Label layoutX="551.0" layoutY="147.0" prefHeight="71.0" prefWidth="441.0" text="And Rationale" textFill="#05f9f9">
+      <Label layoutX="391.0" layoutY="115.0" prefHeight="55.0" prefWidth="313.0" text="And Rationale" textFill="#05f9f9">
          <font>
-            <Font size="51.0" />
+            <Font size="38.0" />
          </font>
       </Label>
-      <Label fx:id="timerVerdict" layoutX="1217.0" layoutY="33.0" text="2:00" textFill="#05f9f9">
+      <Label fx:id="timerVerdict" layoutX="864.0" layoutY="26.0" text="2:00" textFill="#05f9f9">
          <font>
-            <Font size="73.0" />
+            <Font size="57.0" />
          </font>
       </Label>
-      <Button fx:id="sendMessageVerdict" layoutX="537.0" layoutY="610.0" mnemonicParsing="false" onAction="#onSendMessageVerdict" prefHeight="62.0" prefWidth="337.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="MAKE FINAL DECISION" textFill="#05f9f9">
+      <Button fx:id="sendMessageVerdict" layoutX="381.0" layoutY="476.0" mnemonicParsing="false" onAction="#onSendMessageVerdict" prefHeight="48.0" prefWidth="239.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="MAKE FINAL DECISION" textFill="#05f9f9">
          <font>
-            <Font size="28.0" />
+            <Font size="21.0" />
          </font>
       </Button>
-      <TextField fx:id="chatInputVerdict" alignment="TOP_LEFT" layoutX="501.0" layoutY="312.0" onAction="#onChatInputVerdict" prefHeight="284.0" prefWidth="407.0" style="-fx-border-color: #05f9f9;" />
-      <Button fx:id="buttonNotGuilty" layoutX="694.0" layoutY="234.0" mnemonicParsing="false" onAction="#onNotGuilty" prefHeight="62.0" prefWidth="196.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="NOT GUILTY" textFill="#05f9f9">
+      <TextField fx:id="chatInputVerdict" alignment="TOP_LEFT" layoutX="356.0" layoutY="244.0" onAction="#onChatInputVerdict" prefHeight="222.0" prefWidth="289.0" style="-fx-border-color: #05f9f9;" />
+      <Button fx:id="buttonNotGuilty" layoutX="493.0" layoutY="183.0" mnemonicParsing="false" onAction="#onNotGuilty" prefHeight="48.0" prefWidth="139.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="NOT GUILTY" textFill="#05f9f9">
          <font>
-            <Font size="28.0" />
+            <Font size="21.0" />
          </font>
       </Button>
-      <Button fx:id="buttonGuilty" layoutX="517.0" layoutY="234.0" mnemonicParsing="false" onAction="#onGuilty" prefHeight="62.0" prefWidth="148.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="GUILTY" textFill="#05f9f9">
+      <Button fx:id="buttonGuilty" layoutX="367.0" layoutY="183.0" mnemonicParsing="false" onAction="#onGuilty" prefHeight="48.0" prefWidth="105.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="GUILTY" textFill="#05f9f9">
          <font>
-            <Font size="28.0" />
+            <Font size="21.0" />
          </font>
       </Button>
    </children>
