@@ -30,7 +30,7 @@ public class GlobalTimerManager {
   }
 
   // 7. instance fields
-  private int currentTime = 5; // Starting time in seconds
+  private int currentTime = 120; // Starting time in seconds
   private Timeline timeline;
   private List<Label> timerLabels = new ArrayList<>();
   private boolean isRunning = false;
@@ -85,7 +85,7 @@ public class GlobalTimerManager {
   /** Resets the timer back to 120 seconds. */
   public void resetTimer() {
     stopTimer();
-    currentTime = 5;
+    currentTime = 120;
     updateAllLabels();
     System.out.println("Global timer reset to: " + currentTime);
   }
