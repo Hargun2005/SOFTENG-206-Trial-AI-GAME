@@ -199,6 +199,32 @@ public class GlobalTimerManager {
               return;
             }
 
+            // check if each character has been interacted with using HasHstory from
+            // ChatHistoryManager
+            boolean aiDefendantInteracted =
+                ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+            boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+            boolean humanWitnessInteracted =
+                ChatHistoryManager.getInstance().hasHistory("Human Witness");
+
+            if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
+              // If not all characters have been interacted with, go to lose scene
+              System.out.println("Not all characters interacted with, automatic loss.");
+              // switch to lose scene
+              try {
+                javafx.scene.Parent root =
+                    javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/lose.fxml"));
+                javafx.stage.Stage loseStage =
+                    (javafx.stage.Stage) ((javafx.scene.Node) anyLabel).getScene().getWindow();
+                javafx.scene.Scene loseScene = new javafx.scene.Scene(root);
+                loseStage.setScene(loseScene);
+                loseStage.show();
+              } catch (Exception e) {
+                e.printStackTrace();
+              }
+              return;
+            }
+
             // Check if current scene's root node has ID "verdictRoot"
             javafx.scene.Parent rootNode = currentScene.getRoot();
             System.out.println(
