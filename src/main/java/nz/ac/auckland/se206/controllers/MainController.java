@@ -166,6 +166,17 @@ public class MainController implements Initializable {
   @FXML
   private void onVerdictButtonPressed(ActionEvent event) {
     System.out.println("Verdict button clicked!");
+    // check if each character has been interacted with using HasHstory from ChatHistoryManager
+    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
+
+    if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
+      // If not all characters have been interacted with, prevent clicking the button.
+      System.out.println("Not all characters interacted with, Can't make a verdict.");
+      return;
+    }
+
     try {
       // Load the FXML file for the verdict scene
       Parent root = FXMLLoader.load(getClass().getResource("/fxml/verdict.fxml"));
