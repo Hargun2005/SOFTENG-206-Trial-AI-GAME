@@ -2,6 +2,7 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import javafx.animation.Timeline;
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -10,6 +11,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class VerdictController implements Initializable {
@@ -19,10 +21,12 @@ public class VerdictController implements Initializable {
   @FXML private Button buttonNotGuilty;
   @FXML private Button goBackVerdict;
   @FXML private Label timerVerdict;
+  @FXML private TextField chatInputVerdict;
 
   private Timeline verdictTimer;
   private int timeLeft = 60;
   private boolean isGuilty = false;
+  private boolean isNotGuilty = false;
 
   @Override
   public void initialize(java.net.URL location, java.util.ResourceBundle resources) {
@@ -43,6 +47,7 @@ public class VerdictController implements Initializable {
   @FXML
   public void onGuilty(javafx.event.ActionEvent event) {
     isGuilty = true;
+    isNotGuilty = false;
     buttonGuilty.setDisable(true);
     buttonNotGuilty.setDisable(false);
   }
@@ -50,29 +55,19 @@ public class VerdictController implements Initializable {
   @FXML
   public void onNotGuilty(javafx.event.ActionEvent event) {
     isGuilty = false;
+    isNotGuilty = true;
     buttonNotGuilty.setDisable(true);
     buttonGuilty.setDisable(false);
   }
 
   @FXML
-  public void onSendMessageVerdict(javafx.event.ActionEvent event) {
-    verdictTimer.stop();
-    // check if each character has been interacted with using HasHstory from ChatHistoryManager
-    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
-    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
-    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
-    if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
-      // If not all characters have been interacted with, go to lose scene
-      System.out.println("Not all characters interacted with, automatic loss.");
-      loadLoseScene(event.getSource());
-      return;
-    }
+  void onChatInputVerdict(javafx.event.ActionEvent event) {
+    endTheGame(event);
+  }
 
-    if (isGuilty) {
-      loadWinScene(event.getSource());
-    } else {
-      loadLoseScene(event.getSource());
-    }
+  @FXML
+  public void onSendMessageVerdict(javafx.event.ActionEvent event) {
+    endTheGame(event);
   }
 
   @FXML
@@ -122,6 +117,35 @@ public class VerdictController implements Initializable {
     int minutes = seconds / 60;
     int remainingSeconds = seconds % 60;
     return String.format("%d:%02d", minutes, remainingSeconds);
+  }
+
+  private void endTheGame(Event event) {
+    if (verdictTimer != null) {
+      verdictTimer.stop();
+    }
+
+    if (chatInputVerdict.getText().isEmpty()) {
+      System.out.println("No verdict message entered, automatic loss.");
+      loadLoseScene(event.getSource());
+      return;
+    }
+    // check if each character has been interacted with using HasHstory from ChatHistoryManager
+    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
+
+    if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
+      // If not all characters have been interacted with, go to lose scene
+      System.out.println("Not all characters interacted with, automatic loss.");
+      loadLoseScene(event.getSource());
+      return;
+    }
+
+    if (isGuilty && !isNotGuilty) {
+      loadWinScene(event.getSource());
+    } else {
+      loadLoseScene(event.getSource());
+    }
   }
 
   private void loadWinScene(Object source) {
