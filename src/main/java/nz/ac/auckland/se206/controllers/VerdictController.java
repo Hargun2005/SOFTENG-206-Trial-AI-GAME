@@ -23,12 +23,14 @@ public class VerdictController implements Initializable {
 
   @Override
   public void initialize(java.net.URL location, java.util.ResourceBundle resources) {
-    GlobalTimerManager.getInstance().registerTimerLabel(timerVerdict);
     buttonGuilty.setDisable(false);
     buttonNotGuilty.setDisable(false);
-    // set the userdata to this controller so that the global timer manager can access it
+
+    // Initialize new 60-second timer
+    initializeTimer();
+
+    // Set the userdata to this controller so that the global timer manager can access it
     // when switching to the verdict scene
-    // Set the user data after the scene is attached
     javafx.application.Platform.runLater(
         () -> {
           if (timerVerdict.getScene() != null) {
@@ -80,7 +82,6 @@ public class VerdictController implements Initializable {
                 }));
     verdictTimer.setCycleCount(60);
     verdictTimer.play();
-
   }
 
   private String formatTime(int seconds) {
