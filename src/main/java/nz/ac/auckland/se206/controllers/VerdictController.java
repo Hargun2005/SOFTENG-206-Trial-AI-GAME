@@ -1,7 +1,6 @@
 package nz.ac.auckland.se206.controllers;
 
 import javafx.animation.Timeline;
-import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -76,8 +75,8 @@ public class VerdictController implements Initializable {
                   timerVerdict.setText(formatTime(timeLeft));
                   if (timeLeft <= 0) {
                     verdictTimer.stop();
-                    // If timer runs out, go to lose scene
-                    loadLoseScene(timerVerdict);
+                    // If timer runs out, submit the current verdict (which may be empty)
+                    endTheGame(timerVerdict);
                   }
                 }));
     verdictTimer.setCycleCount(60);
@@ -90,21 +89,21 @@ public class VerdictController implements Initializable {
     return String.format("%d:%02d", minutes, remainingSeconds);
   }
 
-  private void endTheGame(Event event) {
+  private void endTheGame(Object source) {
     if (verdictTimer != null) {
       verdictTimer.stop();
     }
 
     if (chatInputVerdict.getText().isEmpty()) {
       System.out.println("No verdict message entered, automatic loss.");
-      loadLoseScene(event.getSource());
+      loadLoseScene(source);
       return;
     }
 
     if (isGuilty && !isNotGuilty) {
-      loadWinScene(event.getSource());
+      loadWinScene(source);
     } else {
-      loadLoseScene(event.getSource());
+      loadLoseScene(source);
     }
   }
 
