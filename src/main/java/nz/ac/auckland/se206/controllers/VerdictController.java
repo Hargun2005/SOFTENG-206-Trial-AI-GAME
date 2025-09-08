@@ -56,12 +56,12 @@ public class VerdictController implements Initializable {
 
   @FXML
   void onChatInputVerdict(javafx.event.ActionEvent event) {
-    endTheGame(event);
+    endTheGame(event.getSource());
   }
 
   @FXML
   public void onSendMessageVerdict(javafx.event.ActionEvent event) {
-    endTheGame(event);
+    endTheGame(event.getSource());
   }
 
   public void initializeTimer() {
