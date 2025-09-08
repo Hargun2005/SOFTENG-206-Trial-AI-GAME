@@ -36,7 +36,7 @@
             <Font size="28.0" />
          </font>
       </Label>
-      <Label fx:id="timerAiDefendant" layoutX="872.0" layoutY="40.0" text="2:00" textFill="#05f9f9">
+      <Label fx:id="timerAiDefendant" layoutX="872.0" layoutY="40.0" text="5:00" textFill="#05f9f9">
          <font>
             <Font size="40.0" />
          </font>

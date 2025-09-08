@@ -1,7 +1,6 @@
 package nz.ac.auckland.se206.controllers;
 
 import javafx.animation.Timeline;
-import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -23,12 +22,14 @@ public class VerdictController implements Initializable {
 
   @Override
   public void initialize(java.net.URL location, java.util.ResourceBundle resources) {
-    GlobalTimerManager.getInstance().registerTimerLabel(timerVerdict);
     buttonGuilty.setDisable(false);
     buttonNotGuilty.setDisable(false);
-    // set the userdata to this controller so that the global timer manager can access it
+
+    // Initialize new 60-second timer
+    initializeTimer();
+
+    // Set the userdata to this controller so that the global timer manager can access it
     // when switching to the verdict scene
-    // Set the user data after the scene is attached
     javafx.application.Platform.runLater(
         () -> {
           if (timerVerdict.getScene() != null) {
@@ -55,12 +56,12 @@ public class VerdictController implements Initializable {
 
   @FXML
   void onChatInputVerdict(javafx.event.ActionEvent event) {
-    endTheGame(event);
+    endTheGame(event.getSource());
   }
 
   @FXML
   public void onSendMessageVerdict(javafx.event.ActionEvent event) {
-    endTheGame(event);
+    endTheGame(event.getSource());
   }
 
   public void initializeTimer() {
@@ -74,13 +75,12 @@ public class VerdictController implements Initializable {
                   timerVerdict.setText(formatTime(timeLeft));
                   if (timeLeft <= 0) {
                     verdictTimer.stop();
-                    // If timer runs out, go to lose scene
-                    loadLoseScene(timerVerdict);
+                    // If timer runs out, submit the current verdict (which may be empty)
+                    endTheGame(timerVerdict);
                   }
                 }));
     verdictTimer.setCycleCount(60);
     verdictTimer.play();
-
   }
 
   private String formatTime(int seconds) {
@@ -89,21 +89,21 @@ public class VerdictController implements Initializable {
     return String.format("%d:%02d", minutes, remainingSeconds);
   }
 
-  private void endTheGame(Event event) {
+  private void endTheGame(Object source) {
     if (verdictTimer != null) {
       verdictTimer.stop();
     }
 
     if (chatInputVerdict.getText().isEmpty()) {
       System.out.println("No verdict message entered, automatic loss.");
-      loadLoseScene(event.getSource());
+      loadLoseScene(source);
       return;
     }
 
     if (isGuilty && !isNotGuilty) {
-      loadWinScene(event.getSource());
+      loadWinScene(source);
     } else {
-      loadLoseScene(event.getSource());
+      loadLoseScene(source);
     }
   }
 
