@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
  * This is the entry point of the JavaFX application. This class initializes and runs the JavaFX
@@ -54,6 +55,14 @@ public class App extends Application {
    */
   @Override
   public void start(final Stage stage) throws IOException {
+    // Uncomment the code below to generate and download new introduction audio.
+    // The intro String can be altered to change the audio content.
+    String intro =
+        "You are in a courtroom where there is one AI witness, a human witness, and another AI as"
+            + " the defendant. You have 5 minutes to determine whether the AI Defendant is guilty"
+            + " or not guilty. You can click on the characters to view their flashbacks and chat.";
+    TextToSpeech.downloadAudio(intro);
+
     Parent root = loadFxml("startgame");
     scene = new Scene(root);
     stage.setScene(scene);

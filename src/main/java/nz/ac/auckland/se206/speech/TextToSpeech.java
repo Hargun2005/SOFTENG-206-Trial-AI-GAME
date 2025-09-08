@@ -1,9 +1,13 @@
 package nz.ac.auckland.se206.speech;
 
 import java.io.BufferedInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import javafx.concurrent.Task;
 import javazoom.jl.decoder.JavaLayerException;
 import javazoom.jl.player.Player;
@@ -42,7 +46,6 @@ public class TextToSpeech {
 
               TextToSpeechResult ttsResult = ttsRequest.execute();
               String audioUrl = ttsResult.getAudioUrl();
-              System.out.println("Audio URL: " + audioUrl);
 
               try (InputStream inputStream =
                   new BufferedInputStream(URI.create(audioUrl).toURL().openStream())) {
@@ -62,5 +65,78 @@ public class TextToSpeech {
     Thread backgroundThread = new Thread(backgroundTask);
     backgroundThread.setDaemon(true); // Ensure the thread does not prevent JVM shutdown
     backgroundThread.start();
+  }
+
+  /**
+   * Converts the given text to speech and downloads the audio file to the sounds folder.
+   *
+   * @param text the text to be converted to speech
+   * @throws IllegalArgumentException if the text is null or empty
+   */
+  public static void downloadAudio(String text) {
+    if (text == null || text.isEmpty()) {
+      throw new IllegalArgumentException("Text should not be null or empty");
+    }
+
+    Task<Void> backgroundTask =
+        new Task<>() {
+          @Override
+          protected Void call() {
+            try {
+              ApiProxyConfig config = ApiProxyConfig.readConfig();
+              Provider provider = Provider.GOOGLE;
+              Voice voice = Voice.GOOGLE_EN_US_STANDARD_H;
+
+              TextToSpeechRequest ttsRequest = new TextToSpeechRequest(config);
+              ttsRequest.setText(text).setProvider(provider).setVoice(voice);
+
+              TextToSpeechResult ttsResult = ttsRequest.execute();
+              String audioUrl = ttsResult.getAudioUrl();
+
+              String filename = generateUniqueFilename();
+              Path soundsDir = Paths.get("src/main/resources/sounds");
+              Path filePath = soundsDir.resolve(filename);
+
+              try (InputStream inputStream =
+                      new BufferedInputStream(URI.create(audioUrl).toURL().openStream());
+                  FileOutputStream outputStream = new FileOutputStream(filePath.toFile())) {
+
+                byte[] buffer = new byte[4096];
+                int bytesRead;
+                while ((bytesRead = inputStream.read(buffer)) != -1) {
+                  outputStream.write(buffer, 0, bytesRead);
+                }
+              }
+
+              System.out.println("Audio saved as: " + filename);
+
+            } catch (ApiProxyException | IOException e) {
+              e.printStackTrace();
+            }
+            return null;
+          }
+        };
+
+    Thread backgroundThread = new Thread(backgroundTask);
+    backgroundThread.setDaemon(true); // Ensure the thread does not prevent JVM shutdown
+    backgroundThread.start();
+  }
+
+  /**
+   * Generates a unique filename for the audio file by incrementing the number.
+   *
+   * @return a unique filename in the format "newAudioN.mp3"
+   */
+  private static String generateUniqueFilename() {
+    Path soundsDir = Paths.get("src/main/resources/sounds");
+    int counter = 1;
+    String filename;
+
+    do {
+      filename = "newAudio" + counter + ".mp3";
+      counter++;
+    } while (Files.exists(soundsDir.resolve(filename)));
+
+    return filename;
   }
 }
