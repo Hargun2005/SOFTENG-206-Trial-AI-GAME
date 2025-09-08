@@ -22,7 +22,7 @@
             <Font size="38.0" />
          </font>
       </Label>
-      <Label fx:id="timerVerdict" layoutX="862.0" layoutY="33.0" text="2:00" textFill="#05f9f9">
+      <Label fx:id="timerVerdict" layoutX="862.0" layoutY="33.0" text="5:00" textFill="#05f9f9">
          <font>
             <Font size="48.0" />
          </font>
