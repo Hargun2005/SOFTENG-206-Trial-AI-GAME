@@ -1,25 +1,18 @@
 package nz.ac.auckland.se206.controllers;
 
-import java.io.IOException;
 import javafx.animation.Timeline;
 import javafx.event.Event;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
 public class VerdictController implements Initializable {
 
   @FXML private Button sendMessageVerdict;
   @FXML private Button buttonGuilty;
   @FXML private Button buttonNotGuilty;
-  @FXML private Button goBackVerdict;
   @FXML private Label timerVerdict;
   @FXML private TextField chatInputVerdict;
 
@@ -70,28 +63,6 @@ public class VerdictController implements Initializable {
     endTheGame(event);
   }
 
-  @FXML
-  public void onGoBackVerdict(javafx.event.ActionEvent event) {
-    try {
-      // Load the main.fxml page
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
-      Parent root = loader.load();
-
-      // Get the current stage
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-      // Set the new scene
-      Scene scene = new Scene(root);
-      stage.setScene(scene);
-      stage.show();
-
-      System.out.println("Successfully navigated back to main page");
-    } catch (IOException e) {
-      System.err.println("Failed to load main page: " + e.getMessage());
-      e.printStackTrace();
-    }
-  }
-
   public void initializeTimer() {
     timerVerdict.setText(formatTime(timeLeft));
     verdictTimer =
@@ -110,7 +81,6 @@ public class VerdictController implements Initializable {
     verdictTimer.setCycleCount(60);
     verdictTimer.play();
 
-    goBackVerdict.setDisable(true); // Disable go back button during verdict phase
   }
 
   private String formatTime(int seconds) {
