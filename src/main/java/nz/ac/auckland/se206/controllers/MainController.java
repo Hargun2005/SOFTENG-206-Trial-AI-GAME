@@ -170,24 +170,32 @@ public class MainController implements Initializable {
   @FXML
   private void onHumanWitnessFlashback(ActionEvent event) {
     System.out.println("Human Witness flashback button clicked!");
+
     try {
-      // Load the FXML file for the human witness flashback scene
-      Parent root = FXMLLoader.load(getClass().getResource("/fxml/humanWitnessFlashback.fxml"));
-
-      // Get the current stage (window) from the event source
+      // Load the FXML for the slideshow
+      FXMLLoader loader =
+          new FXMLLoader(getClass().getResource("/fxml/humanWitnessSlideshow.fxml"));
+      Parent root = loader.load();
+      nz.ac.auckland.se206.controllers.HumanWitnessSlideshowController slideshowController =
+          loader.getController();
+      slideshowController.registerWithGlobalTimer();
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-      // Create a new scene with the loaded FXML content
       Scene scene = new Scene(root);
-
-      // Set the new scene on the stage
       stage.setScene(scene);
       stage.show();
-
-      System.out.println("Successfully navigated to Human Witness flashback page!");
-
+      // Start slideshow and go to chat after
+      slideshowController.startSlideshow(
+          () -> {
+            try {
+              Parent chatRoot =
+                  FXMLLoader.load(getClass().getResource("/fxml/humanWitnessFlashback.fxml"));
+              stage.setScene(new Scene(chatRoot));
+            } catch (IOException e) {
+              e.printStackTrace();
+            }
+          });
     } catch (IOException e) {
-      System.err.println("Failed to load the humanWitnessFlashback.fxml file.");
+      System.err.println("Failed to load the humanWitnessSlideshow.fxml file.");
       e.printStackTrace();
     }
   }
