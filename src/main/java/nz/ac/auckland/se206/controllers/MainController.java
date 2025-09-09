@@ -28,7 +28,7 @@ public class MainController implements Initializable {
   @FXML private Button aiWitnessFlashback;
   @FXML private Button humanWitnessFlashback;
   @FXML private Label timer;
-  private static boolean hasShownHumanWitnessSlideshow = false;
+  public static boolean hasShownHumanWitnessSlideshow = false;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
