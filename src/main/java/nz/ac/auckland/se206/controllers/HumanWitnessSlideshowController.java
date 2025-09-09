@@ -18,14 +18,6 @@ public class HumanWitnessSlideshowController {
   private int currentSlide = 1;
 
   @FXML
-  private void onHumanLeftSlide() {
-    System.out.println("Left slide button clicked. Current slide: " + currentSlide);
-    if (currentSlide > 1) {
-      setSlideVisible(currentSlide - 1);
-    }
-  }
-
-  @FXML
   private void onHumanRightSlide() {
     System.out.println("Right slide button clicked. Current slide: " + currentSlide);
     if (currentSlide < 3) {
