@@ -16,6 +16,7 @@ public class WinnerController {
 
   @FXML
   private void onWinPlayAgain(ActionEvent event) {
+    MainController.hasShownHumanWitnessSlideshow = false;
     try {
       Parent root = FXMLLoader.load(getClass().getResource("/fxml/startgame.fxml"));
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

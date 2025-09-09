@@ -16,6 +16,7 @@ public class LoseController {
 
   @FXML
   private void onLosePlayAgain(ActionEvent event) {
+    MainController.hasShownHumanWitnessSlideshow = false;
     try {
       Parent root = FXMLLoader.load(getClass().getResource("/fxml/startgame.fxml"));
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
