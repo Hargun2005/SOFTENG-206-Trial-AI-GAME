@@ -28,7 +28,7 @@
             <Image url="@../images/humanwitslide3%20copy.png" />
          </image>
       </ImageView>
-      <Label layoutX="863.0" layoutY="36.0" text="2:00" textFill="#05f9f9">
+      <Label fx:id="humanWitnessSlideShowTimer" layoutX="863.0" layoutY="36.0" text="5:00" textFill="#05f9f9">
          <font>
             <Font size="48.0" />
          </font>
