@@ -37,8 +37,6 @@
       </Label>
       <Circle fill="#05f9f9" layoutX="581.0" layoutY="563.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" />
       <Circle fill="#05f9f9" layoutX="661.0" layoutY="563.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" />
-      <Button fx:id="humanLeftSlide" layoutX="550.0" layoutY="537.0" mnemonicParsing="false" onAction="#onHumanLeftSlide" prefHeight="55.0" prefWidth="60.0" style="-fx-background-color: transparent;" />
-      <Button fx:id="humanRightSlide" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onHumanRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
       <ImageView fitHeight="45.0" fitWidth="47.0" layoutX="638.0" layoutY="541.0">
          <image>
             <Image url="@../images/right-arrow.png" />
@@ -49,5 +47,7 @@
             <Image url="@../images/left-arrow.png" />
          </image>
       </ImageView>
+      <Button fx:id="humanLeftSlide" layoutX="550.0" layoutY="537.0" mnemonicParsing="false" onAction="#onHumanLeftSlide" prefHeight="55.0" prefWidth="60.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="humanRightSlide" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onHumanRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
    </children>
 </Pane>
