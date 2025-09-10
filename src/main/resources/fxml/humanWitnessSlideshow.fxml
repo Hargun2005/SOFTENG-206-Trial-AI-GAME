@@ -12,22 +12,22 @@
    <children>
       <ImageView fitHeight="606.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/mainstart.png" />
+            <Image url="@../images/scenes/mainstart.png" />
          </image>
       </ImageView>
       <ImageView fx:id="humanWitnessSlide1" fitHeight="574.0" fitWidth="941.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/humanwitslide1.png" />
+            <Image url="@../images/flashback/humanwitslide1.png" />
          </image>
       </ImageView>
       <ImageView fx:id="humanWitnessSlide2" fitHeight="574.0" fitWidth="961.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
-            <Image url="@../images/humanwitslide2%20copy.png" />
+            <Image url="@../images/flashback/humanwitslide2.png" />
          </image>
       </ImageView>
       <ImageView fx:id="humanWitnessSlide3" fitHeight="574.0" fitWidth="951.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/humanwitslide3%20copy.png" />
+            <Image url="@../images/flashback/humanwitslide3.png" />
          </image>
       </ImageView>
       <Label fx:id="humanWitnessSlideShowTimer" layoutX="863.0" layoutY="36.0" text="5:00" textFill="#05f9f9">
@@ -38,7 +38,7 @@
       <Circle fill="#05f9f9" layoutX="661.0" layoutY="563.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" />
       <ImageView fitHeight="45.0" fitWidth="47.0" layoutX="638.0" layoutY="541.0">
          <image>
-            <Image url="@../images/right-arrow.png" />
+            <Image url="@../images/icons/right-arrow.png" />
          </image>
       </ImageView>
       <Button fx:id="humanRightSlide" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onHumanRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
