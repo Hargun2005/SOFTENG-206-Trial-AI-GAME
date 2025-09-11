@@ -12,7 +12,7 @@
    <children>
       <ImageView fitHeight="452.0" fitWidth="789.0" layoutY="149.0" preserveRatio="true">
          <image>
-            <Image url="@../images/cafe.png" />
+            <Image url="@../images/old/cafe.png" />
          </image>
       </ImageView>
       <Rectangle fx:id="rectCashier" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="73.0" layoutX="222.0" layoutY="262.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="38.0" />

@@ -17,6 +17,7 @@ public class WinnerController {
   @FXML
   private void onWinPlayAgain(ActionEvent event) {
     MainController.hasShownHumanWitnessSlideshow = false;
+    MainController.hasShownAiDefendantSlideshow = false;
     MainController.hasShownAiWitnessSlideshow = false;
     try {
       Parent root = FXMLLoader.load(getClass().getResource("/fxml/startgame.fxml"));

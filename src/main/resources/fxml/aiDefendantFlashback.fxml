@@ -15,7 +15,7 @@
    <children>
       <ImageView fx:id="aiDefendantFlashbackAndChat" fitHeight="600.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/aidefendantflashback.png" />
+            <Image url="@../images/memory/aidefendantflashback.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="500.0" layoutX="20.0" layoutY="50.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="350.0" />
@@ -50,7 +50,7 @@
          <children>
             <ImageView fx:id="riskAssesmentPop" fitHeight="403.0" fitWidth="631.0">
                <image>
-                  <Image url="@../images/riskass.png" />
+                  <Image url="@../images/popup/riskass.png" />
                </image>
             </ImageView>
          </children>

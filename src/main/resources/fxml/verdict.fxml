@@ -13,7 +13,7 @@
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0" pickOnBounds="true">
          <image>
-            <Image url="@../images/verdict.png" />
+            <Image url="@../images/scenes/verdict.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="512.0" layoutX="181.0" layoutY="45.0" stroke="#05f9f9" strokeWidth="5.0" style="-fx-border-color: #05f9f9;" width="646.0" />

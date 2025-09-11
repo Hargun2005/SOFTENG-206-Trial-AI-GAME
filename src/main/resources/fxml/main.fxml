@@ -14,7 +14,7 @@
    <children>
       <ImageView fitHeight="606.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/mainstart.png" />
+            <Image url="@../images/scenes/mainstart.png" />
          </image>
       </ImageView>
       <Label fx:id="timer" layoutX="865.0" layoutY="34.0" text="5:00" textFill="#05f9f9">
@@ -36,12 +36,12 @@
       <Circle fill="#05f9f9" layoutX="285.0" layoutY="61.0" radius="30.0" stroke="BLACK" strokeType="INSIDE" />
       <ImageView fx:id="soundOff" fitHeight="40.0" fitWidth="40.0" layoutX="265.0" layoutY="41.0" visible="false">
          <image>
-            <Image url="@../images/soundoff.png" />
+            <Image url="@../images/icons/soundoff.png" />
          </image>
       </ImageView>
       <ImageView fx:id="soundOn" fitHeight="40.0" fitWidth="40.0" layoutX="265.0" layoutY="41.0">
          <image>
-            <Image url="@../images/soundon.png" />
+            <Image url="@../images/icons/soundon.png" />
          </image>
       </ImageView>
       <Button fx:id="soundButton" layoutX="255.0" layoutY="31.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="60.0" prefWidth="60.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />

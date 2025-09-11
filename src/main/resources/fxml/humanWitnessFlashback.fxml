@@ -14,7 +14,7 @@
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/humanFlashback.png" />
+            <Image url="@../images/memory/humanFlashback.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="500.0" layoutX="20.0" layoutY="50.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="350.0" />
