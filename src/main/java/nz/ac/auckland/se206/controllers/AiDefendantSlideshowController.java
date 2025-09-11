@@ -1,5 +1,5 @@
 // aiDefendantSlideshowController.java
-// Controller for the Human Witness Slideshow scene.
+// Controller for the AI Defendant Slideshow scene.
 // Handles slideshow image transitions and keeps the timer label in sync with the global game timer.
 
 package nz.ac.auckland.se206.controllers;
