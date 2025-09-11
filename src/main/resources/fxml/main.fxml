@@ -12,12 +12,17 @@
 
 <Pane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MainController">
    <children>
-      <ImageView fitHeight="606.0" fitWidth="1000.0">
+      <ImageView fitHeight="606.0" fitWidth="1006.0">
+         <image>
+            <Image url="@../images/scenes/betacorrectmain.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="606.0" fitWidth="1000.0" visible="false">
          <image>
             <Image url="@../images/scenes/mainstart.png" />
          </image>
       </ImageView>
-      <Label fx:id="timer" layoutX="865.0" layoutY="34.0" text="5:00" textFill="#05f9f9">
+      <Label fx:id="timer" layoutX="870.0" layoutY="35.0" text="5:00" textFill="#05f9f9">
          <font>
             <Font size="48.0" />
          </font>
@@ -30,8 +35,8 @@
                </font>
             </Text>
          </children></TextFlow>
-      <Button fx:id="aiDefendantFlashback" layoutX="50.0" layoutY="235.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="328.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
-      <Button fx:id="aiWitnessFlashback" layoutX="370.0" layoutY="229.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="325.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="aiDefendantFlashback" layoutX="381.0" layoutY="241.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="328.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="aiWitnessFlashback" layoutX="27.0" layoutY="234.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="325.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
       <Button fx:id="humanWitnessFlashback" layoutX="700.0" layoutY="241.0" mnemonicParsing="false" onAction="#onHumanWitnessFlashback" prefHeight="327.0" prefWidth="259.0" style="-fx-background-color: transparent;" />
       <Circle fill="#05f9f9" layoutX="285.0" layoutY="61.0" radius="30.0" stroke="BLACK" strokeType="INSIDE" />
       <ImageView fx:id="soundOff" fitHeight="40.0" fitWidth="40.0" layoutX="265.0" layoutY="41.0" visible="false">
