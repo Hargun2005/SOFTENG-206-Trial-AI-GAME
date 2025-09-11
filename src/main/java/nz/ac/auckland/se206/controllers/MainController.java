@@ -131,7 +131,7 @@ public class MainController implements Initializable {
             () -> {
               try {
                 Parent chatRoot =
-                    FXMLLoader.load(getClass().getResource("/fxml/humanWitnessFlashback.fxml"));
+                    FXMLLoader.load(getClass().getResource("/fxml/aiDefendantFlashback.fxml"));
                 stage.setScene(new Scene(chatRoot));
               } catch (IOException e) {
                 e.printStackTrace();
