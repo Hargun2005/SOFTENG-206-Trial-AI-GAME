@@ -12,7 +12,7 @@
    <children>
       <ImageView fitHeight="606.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/mainstart.png" />
+            <Image url="@../images/scenes/mainstart.png" />
          </image>
       </ImageView>
       <ImageView fx:id="aiWitnessSlide1" fitHeight="574.0" fitWidth="941.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true">
@@ -38,7 +38,7 @@
       <Circle fill="#05f9f9" layoutX="661.0" layoutY="563.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" />
       <ImageView fitHeight="45.0" fitWidth="47.0" layoutX="638.0" layoutY="541.0">
          <image>
-            <Image url="@../images/right-arrow.png" />
+            <Image url="@../images/icons/right-arrow.png" />
          </image>
       </ImageView>
       <Button fx:id="aiRightSlide" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onAiRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
