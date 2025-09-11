@@ -29,6 +29,7 @@ public class MainController implements Initializable {
   @FXML private Button humanWitnessFlashback;
   @FXML private Label timer;
   public static boolean hasShownHumanWitnessSlideshow = false;
+  public static boolean hasShownAiDefendantSlideshow = false;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -111,25 +112,46 @@ public class MainController implements Initializable {
   @FXML
   private void onAiDefendantFlashbackPressed(ActionEvent event) {
     System.out.println("AI Defendant flashback button clicked!");
-    try {
-      // Load the FXML file for the AI defendant flashback scene
-      Parent root = FXMLLoader.load(getClass().getResource("/fxml/aiDefendantFlashback.fxml"));
-
-      // Get the current stage (window) from the event source
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-      // Create a new scene with the loaded FXML content
-      Scene scene = new Scene(root);
-
-      // Set the new scene on the stage
-      stage.setScene(scene);
-      stage.show();
-
-      System.out.println("Successfully navigated to AI Defendant flashback page!");
-
-    } catch (IOException e) {
-      System.err.println("Failed to load the aiDefendantFlashback.fxml file.");
-      e.printStackTrace();
+    if (!hasShownAiDefendantSlideshow) {
+      hasShownAiDefendantSlideshow = true;
+      try {
+        // Load the FXML for the slideshow
+        FXMLLoader loader =
+            new FXMLLoader(getClass().getResource("/fxml/aiDefendantSlideshow.fxml"));
+        Parent root = loader.load();
+        nz.ac.auckland.se206.controllers.AiDefendantSlideshowController slideshowController =
+            loader.getController();
+        slideshowController.registerWithGlobalTimer();
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+        // Start slideshow and go to chat after
+        slideshowController.startSlideshow(
+            () -> {
+              try {
+                Parent chatRoot =
+                    FXMLLoader.load(getClass().getResource("/fxml/humanWitnessFlashback.fxml"));
+                stage.setScene(new Scene(chatRoot));
+              } catch (IOException e) {
+                e.printStackTrace();
+              }
+            });
+      } catch (IOException e) {
+        System.err.println("Failed to load the aiDefendantSlideshow.fxml file.");
+        e.printStackTrace();
+      }
+    } else {
+      // Directly show chat if slideshow already shown
+      try {
+        Parent chatRoot =
+            FXMLLoader.load(getClass().getResource("/fxml/aiDefendantFlashback.fxml"));
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.setScene(new Scene(chatRoot));
+      } catch (IOException e) {
+        System.err.println("Failed to load the aiDefendantFlashback.fxml file.");
+        e.printStackTrace();
+      }
     }
   }
 
