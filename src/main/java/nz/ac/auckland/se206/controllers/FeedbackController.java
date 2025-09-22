@@ -10,12 +10,12 @@ import javafx.scene.Scene;
 import javafx.scene.control.TextArea;
 import javafx.stage.Stage;
 
-public class WinnerController {
+public class FeedbackController {
 
-  @FXML private TextArea chatAreaWinner;
+  @FXML private TextArea feedbackArea;
 
   @FXML
-  private void onWinPlayAgain(ActionEvent event) {
+  private void onPlayAgain(ActionEvent event) {
     MainController.hasShownHumanWitnessSlideshow = false;
     MainController.hasShownAiDefendantSlideshow = false;
     MainController.hasShownAiWitnessSlideshow = false;
