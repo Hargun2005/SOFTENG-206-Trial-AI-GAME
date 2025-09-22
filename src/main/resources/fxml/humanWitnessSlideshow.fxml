@@ -15,19 +15,19 @@
             <Image url="@../images/scenes/mainstart.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="humanWitnessSlide1" fitHeight="574.0" fitWidth="941.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="humanWitnessSlide1" fitHeight="454.0" fitWidth="698.0" layoutX="55.0" layoutY="54.0">
          <image>
-            <Image url="@../images/flashback/humanwitslide1.png" />
+            <Image url="@../images/flashback/humanwit%20slide1.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="humanWitnessSlide2" fitHeight="574.0" fitWidth="961.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="humanWitnessSlide2" fitHeight="461.0" fitWidth="698.0" layoutX="50.0" layoutY="49.0">
          <image>
-            <Image url="@../images/flashback/humanwitslide2.png" />
+            <Image url="@../images/flashback/humanwitslide2.2.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="humanWitnessSlide3" fitHeight="574.0" fitWidth="951.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="humanWitnessSlide3" fitHeight="461.0" fitWidth="698.0" layoutX="59.0" layoutY="46.0">
          <image>
-            <Image url="@../images/flashback/humanwitslide3.png" />
+            <Image url="@../images/flashback/humanwitslide3.3.png" />
          </image>
       </ImageView>
       <Label fx:id="humanWitnessSlideShowTimer" layoutX="863.0" layoutY="36.0" text="5:00" textFill="#05f9f9">
@@ -39,6 +39,11 @@
       <ImageView fitHeight="45.0" fitWidth="47.0" layoutX="638.0" layoutY="541.0">
          <image>
             <Image url="@../images/icons/right-arrow.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="548.0" fitWidth="960.0" layoutX="-5.0" layoutY="17.0" pickOnBounds="true">
+         <image>
+            <Image url="@../images/popup/flashbackslidshowstencil.png" />
          </image>
       </ImageView>
       <Button fx:id="humanRightSlide" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onHumanRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
