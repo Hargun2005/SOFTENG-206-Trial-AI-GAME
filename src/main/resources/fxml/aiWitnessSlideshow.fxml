@@ -15,19 +15,19 @@
             <Image url="@../images/scenes/mainstart.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="aiWitnessSlide1" fitHeight="574.0" fitWidth="941.0" layoutX="6.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="aiWitnessSlide1" fitHeight="459.0" fitWidth="693.0" layoutX="59.0" layoutY="55.0">
          <image>
-            <Image url="@../images/aiwitslideshow1.png" />
+            <Image url="@../images/flashback/aiwitslide1.1.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="aiWitnessSlide2" fitHeight="574.0" fitWidth="961.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="aiWitnessSlide2" fitHeight="465.0" fitWidth="693.0" layoutX="56.0" layoutY="45.0">
          <image>
-            <Image url="@../images/aiwitslideshow2.png" />
+            <Image url="@../images/flashback/aiwitslide2.2.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="aiWitnessSlide3" fitHeight="574.0" fitWidth="951.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="aiWitnessSlide3" fitHeight="459.0" fitWidth="681.0" layoutX="62.0" layoutY="48.0">
          <image>
-            <Image url="@../images/aiwitslideshow3.png" />
+            <Image url="@../images/flashback/slide3.3.png" />
          </image>
       </ImageView>
       <Label fx:id="aiWitnessSlideShowTimer" layoutX="863.0" layoutY="36.0" text="5:00" textFill="#05f9f9">
@@ -39,6 +39,11 @@
       <ImageView fitHeight="45.0" fitWidth="47.0" layoutX="638.0" layoutY="541.0">
          <image>
             <Image url="@../images/icons/right-arrow.png" />
+         </image>
+      </ImageView>
+       <ImageView fitHeight="548.0" fitWidth="960.0" layoutX="-5.0" layoutY="17.0" pickOnBounds="true">
+         <image>
+            <Image url="@../images/popup/flashbackslidshowstencil.png" />
          </image>
       </ImageView>
       <Button fx:id="aiRightSlide" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onAiRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
