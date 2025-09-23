@@ -109,8 +109,13 @@ public class VerdictController implements Initializable {
 
   private void loadWinScene(Object source) {
     try {
-      javafx.scene.Parent root =
-          javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/winner.fxml"));
+      javafx.fxml.FXMLLoader loader =
+          new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/feedback.fxml"));
+      javafx.scene.Parent root = loader.load();
+      FeedbackController controller = loader.getController();
+      if (controller != null) {
+        controller.setLoseMode(false);
+      }
       javafx.stage.Stage stage =
           (javafx.stage.Stage) ((javafx.scene.Node) source).getScene().getWindow();
       javafx.scene.Scene scene = new javafx.scene.Scene(root);
@@ -137,9 +142,13 @@ public class VerdictController implements Initializable {
    */
   private void loadLoseScene(Object source) {
     try {
-      // Step 1: Load the lose.fxml file
-      javafx.scene.Parent root =
-          javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/lose.fxml"));
+      javafx.fxml.FXMLLoader loader =
+          new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/feedback.fxml"));
+      javafx.scene.Parent root = loader.load();
+      FeedbackController controller = loader.getController();
+      if (controller != null) {
+        controller.setLoseMode(true);
+      }
       javafx.stage.Stage stage = null;
       // Step 2: Determine the stage from the source (Node or Label)
       if (source instanceof javafx.scene.Node) {

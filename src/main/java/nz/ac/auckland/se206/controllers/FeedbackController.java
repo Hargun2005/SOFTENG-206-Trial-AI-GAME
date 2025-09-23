@@ -8,11 +8,33 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
 public class FeedbackController {
 
   @FXML private TextArea feedbackArea;
+  @FXML private ImageView resultCardImageView;
+  private boolean loseMode = false;
+
+  public void setLoseMode(boolean lose) {
+    loseMode = lose;
+    updateResultImage();
+  }
+
+  @FXML
+  private void initialize() {
+    updateResultImage();
+  }
+
+  private void updateResultImage() {
+    if (resultCardImageView == null) {
+      return;
+    }
+    String path = loseMode ? "/images/popup/losecard.png" : "/images/popup/wincard.png";
+    resultCardImageView.setImage(new Image(getClass().getResourceAsStream(path)));
+  }
 
   @FXML
   private void onPlayAgain(ActionEvent event) {

@@ -212,8 +212,13 @@ public class GlobalTimerManager {
               System.out.println("Not all characters interacted with, automatic loss.");
               // switch to lose scene
               try {
-                javafx.scene.Parent root =
-                    javafx.fxml.FXMLLoader.load(getClass().getResource("/fxml/lose.fxml"));
+                javafx.fxml.FXMLLoader loader =
+                    new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/feedback.fxml"));
+                javafx.scene.Parent root = loader.load();
+                FeedbackController controller = loader.getController();
+                if (controller != null) {
+                  controller.setLoseMode(true);
+                }
                 javafx.stage.Stage loseStage =
                     (javafx.stage.Stage) ((javafx.scene.Node) anyLabel).getScene().getWindow();
                 javafx.scene.Scene loseScene = new javafx.scene.Scene(root);
