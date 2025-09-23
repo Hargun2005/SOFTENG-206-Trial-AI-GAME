@@ -15,12 +15,15 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import nz.ac.auckland.se206.ui.animations.GoldenGlowAnimator;
 
 public class HumanWitnessFlashbackController implements Initializable {
 
   @FXML private Button sendMessageHumanWitness;
 
   @FXML private Button goBackHumanWit;
+
+  @FXML private Button letter;
 
   @FXML private Label timerHumanWit;
 
@@ -29,6 +32,8 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML private TextField chatInputHumanWitness;
 
   private ChatHelper chatHelper;
+
+  private GoldenGlowAnimator glowAnimator;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -47,6 +52,15 @@ public class HumanWitnessFlashbackController implements Initializable {
     } catch (Exception e) {
       e.printStackTrace();
     }
+
+    // Add pulsing golden glow effect to the button
+    setupGoldenGlowAnimation();
+  }
+
+  /** Sets up a flickering golden glow animation for the letter button. */
+  private void setupGoldenGlowAnimation() {
+    glowAnimator = new GoldenGlowAnimator(letter);
+    glowAnimator.startAnimation();
   }
 
   /**
@@ -105,5 +119,17 @@ public class HumanWitnessFlashbackController implements Initializable {
       System.err.println("Failed to load main page: " + e.getMessage());
       e.printStackTrace();
     }
+  }
+
+  @FXML
+  private void onLetter(ActionEvent event) {
+    System.out.println("Letter button clicked");
+
+    // Stop the glowing animation using the animator
+    if (glowAnimator != null) {
+      glowAnimator.stopAnimation();
+    }
+
+    // Add your letter functionality here
   }
 }
