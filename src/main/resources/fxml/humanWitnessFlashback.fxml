@@ -57,7 +57,7 @@
          </font>
       </Label>
       <Button fx:id="letter" layoutX="788.0" layoutY="412.0" mnemonicParsing="false" onAction="#onLetter" prefHeight="31.0" prefWidth="63.0" />
-      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0" visible="false">
+      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0">
          <children>
             <ImageView fitHeight="387.0" fitWidth="595.0">
                <image>
@@ -122,7 +122,7 @@
             <Pane fx:id="dial3" layoutX="312.0" layoutY="175.0" prefHeight="102.0" prefWidth="105.0">
                <children>
                   <Rectangle fx:id="dial3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
-                  <ImageView fx:id="wind" fitHeight="105.0" fitWidth="97.0" layoutX="4.0" layoutY="-4.0" visible="false">
+                  <ImageView fx:id="wind" fitHeight="105.0" fitWidth="97.0" layoutX="4.0" layoutY="-4.0">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/wind.png" />
                      </image>
@@ -132,7 +132,7 @@
                         <Image url="@../images/memory/humanmemory%20/fence.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="night" fitHeight="118.0" fitWidth="108.0" layoutX="-2.0" layoutY="-14.0">
+                  <ImageView fx:id="night" fitHeight="118.0" fitWidth="108.0" layoutX="-2.0" layoutY="-14.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/night.png" />
                      </image>
@@ -159,7 +159,7 @@
                   </ImageView>
                </children>
             </Pane>
-            <Button layoutX="60.0" layoutY="131.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
+            <Button fx:id="dial1Up" layoutX="60.0" layoutY="131.0" mnemonicParsing="false" onAction="#onDial1Up" style="-fx-background-color: transparent;">
                <graphic>
                   <ImageView fitHeight="42.0" fitWidth="52.0">
                      <image>
@@ -168,7 +168,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button layoutX="63.0" layoutY="278.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
+            <Button fx:id="dial1Down" layoutX="63.0" layoutY="278.0" mnemonicParsing="false" onAction="#onDial1Down" style="-fx-background-color: transparent;">
                <graphic>
                   <ImageView fitHeight="42.0" fitWidth="51.0">
                      <image>
@@ -243,9 +243,10 @@
                   </ImageView>
                </graphic>
             </Button>
+            <Label layoutX="14.0" layoutY="326.0" prefHeight="52.0" prefWidth="416.0" />
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="openletter" layoutX="437.0" layoutY="100.0" prefHeight="400.0" prefWidth="409.0">
+      <AnchorPane fx:id="openletter" layoutX="437.0" layoutY="100.0" prefHeight="400.0" prefWidth="409.0" visible="false">
          <children>
             <ImageView fitHeight="325.0" fitWidth="427.0" layoutX="-4.0" layoutY="45.0">
                <image>
