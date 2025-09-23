@@ -7,35 +7,48 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/memory/humanFlashback.png" />
+            <Image url="@../images/memory/human%20memory%20/mainbackground.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="500.0" layoutX="20.0" layoutY="50.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="350.0" />
-      <TextArea fx:id="chatAreaHumanWitness" layoutX="42.0" layoutY="79.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9;" />
-      <TextField fx:id="chatInputHumanWitness" layoutX="42.0" layoutY="469.0" onAction="#onSendMessageHumanWitness" prefHeight="43.0" prefWidth="212.0" style="-fx-border-color: #05f9f9;" />
-      <Button fx:id="sendMessageHumanWitness" layoutX="273.0" layoutY="470.0" mnemonicParsing="false" onAction="#onSendMessageHumanWitness" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
+      <ImageView fitHeight="569.0" fitWidth="367.0" layoutX="12.0" layoutY="27.0">
+         <image>
+            <Image url="@../images/memory/human%20memory%20/huamwitmemeorychat.png" />
+         </image>
+      </ImageView>
+      <TextArea fx:id="chatAreaHumanWitness" layoutX="68.0" layoutY="117.0" prefHeight="317.0" prefWidth="266.0" style="-fx-border-color: black;" />
+      <TextField fx:id="chatInputHumanWitness" layoutX="68.0" layoutY="446.0" onAction="#onSendMessageHumanWitness" prefHeight="40.0" prefWidth="201.0" style="-fx-border-color: black;" />
+      <Button fx:id="sendMessageHumanWitness" layoutX="277.0" layoutY="446.0" mnemonicParsing="false" onAction="#onSendMessageHumanWitness" prefHeight="40.0" prefWidth="72.0" style="-fx-background-color: transparent; -fx-border-color: black;" text="SEND">
          <font>
-            <Font size="18.0" />
+            <Font size="16.0" />
          </font>
       </Button>
-      <Button fx:id="goBackHumanWit" layoutX="802.0" layoutY="516.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #05f9f9;" text="Go Back">
+      <ImageView fitHeight="40.0" fitWidth="133.0" layoutX="816.0" layoutY="517.0">
+         <image>
+            <Image url="@../images/memory/human%20memory%20/timer.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="goBackHumanWit" layoutX="816.0" layoutY="517.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="40.0" prefWidth="133.0" style="-fx-background-color: transparent;" text="Go Back">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Label layoutX="416.0" layoutY="71.0" prefHeight="40.0" prefWidth="234.0" text="HUMAN WITNESS" textFill="#05f9f9">
+      <Label layoutX="84.0" layoutY="83.0" prefHeight="40.0" prefWidth="234.0" text="HUMAN WITNESS ">
          <font>
             <Font size="28.0" />
          </font>
       </Label>
-      <Label fx:id="timerHumanWit" layoutX="872.0" layoutY="40.0" text="5:00" textFill="#05f9f9">
+      <ImageView fitHeight="60.0" fitWidth="133.0" layoutX="846.0" layoutY="35.0">
+         <image>
+            <Image url="@../images/memory/human%20memory%20/timer.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="timerHumanWit" layoutX="872.0" layoutY="40.0" text="5:00">
          <font>
             <Font size="40.0" />
          </font>
