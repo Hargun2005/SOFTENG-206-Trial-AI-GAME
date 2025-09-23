@@ -53,6 +53,6 @@
             <Font size="40.0" />
          </font>
       </Label>
-      <Button fx:id="letter" layoutX="788.0" layoutY="412.0" mnemonicParsing="false" onAction="#onLetter" prefHeight="31.0" prefWidth="63.0" styleClass="golden-glow-button" />
+      <Button fx:id="letter" layoutX="788.0" layoutY="412.0" mnemonicParsing="false" onAction="#onLetter" prefHeight="31.0" prefWidth="63.0"  />
    </children>
 </Pane>
