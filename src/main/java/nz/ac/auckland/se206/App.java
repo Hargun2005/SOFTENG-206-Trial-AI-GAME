@@ -66,7 +66,7 @@ public class App extends Application {
     Parent root = loadFxml("startgame");
     scene = new Scene(root);
     stage.setScene(scene);
-    stage.setResizable(true);
+    stage.setResizable(false);
     stage.setMinWidth(800);
     stage.setMinHeight(600);
     stage.show();
