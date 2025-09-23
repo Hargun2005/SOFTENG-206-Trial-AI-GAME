@@ -11,14 +11,14 @@
 
 <Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
    <children>
-      <ImageView fitHeight="600.0" fitWidth="1000.0">
+      <ImageView fitHeight="603.0" fitWidth="1006.0">
          <image>
-            <Image url="@../images/memory/human%20memory%20/mainbackground.png" />
+            <Image url="@../images/memory/humanmemory%20/mainbackground.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="569.0" fitWidth="367.0" layoutX="12.0" layoutY="27.0">
+      <ImageView fitHeight="554.0" fitWidth="394.0" layoutY="29.0">
          <image>
-            <Image url="@../images/memory/human%20memory%20/huamwitmemeorychat.png" />
+            <Image url="@../images/memory/humanmemory%20/huamwitmemeorychat.png" />
          </image>
       </ImageView>
       <TextArea fx:id="chatAreaHumanWitness" layoutX="68.0" layoutY="117.0" prefHeight="317.0" prefWidth="266.0" style="-fx-border-color: black;" />
@@ -28,12 +28,12 @@
             <Font size="16.0" />
          </font>
       </Button>
-      <ImageView fitHeight="40.0" fitWidth="133.0" layoutX="816.0" layoutY="517.0">
+      <ImageView fitHeight="49.0" fitWidth="121.0" layoutX="824.0" layoutY="510.0">
          <image>
-            <Image url="@../images/memory/human%20memory%20/timer.png" />
+            <Image url="@../images/memory/humanmemory%20/timer.png" />
          </image>
       </ImageView>
-      <Button fx:id="goBackHumanWit" layoutX="816.0" layoutY="517.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="40.0" prefWidth="133.0" style="-fx-background-color: transparent;" text="Go Back">
+      <Button fx:id="goBackHumanWit" layoutX="822.0" layoutY="509.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="48.0" prefWidth="127.0" style="-fx-background-color: transparent;" text="Go Back">
          <font>
             <Font size="20.0" />
          </font>
@@ -43,9 +43,9 @@
             <Font size="28.0" />
          </font>
       </Label>
-      <ImageView fitHeight="60.0" fitWidth="133.0" layoutX="846.0" layoutY="35.0">
+      <ImageView fitHeight="63.0" fitWidth="126.0" layoutX="849.0" layoutY="32.0">
          <image>
-            <Image url="@../images/memory/human%20memory%20/timer.png" />
+            <Image url="@../images/memory/humanmemory%20/timer.png" />
          </image>
       </ImageView>
       <Label fx:id="timerHumanWit" layoutX="872.0" layoutY="40.0" text="5:00">
