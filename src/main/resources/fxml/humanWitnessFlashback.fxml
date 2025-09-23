@@ -252,6 +252,20 @@
                   <Image url="@../images/memory/humanmemory%20/backenvelopopen.png" />
                </image>
             </ImageView>
+            <Button layoutX="159.0" layoutY="197.0" mnemonicParsing="false" prefHeight="29.0" prefWidth="105.0" style="-fx-background-color: transparent; -fx-border-color: black;" text="Read">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="readLetter" layoutX="392.0" layoutY="70.0" prefHeight="438.0" prefWidth="456.0" visible="false">
+         <children>
+            <ImageView fitHeight="451.0" fitWidth="439.0" layoutX="-4.0" layoutY="-15.0">
+               <image>
+                  <Image url="@../images/memory/humanmemory%20/soilcertification.png" />
+               </image>
+            </ImageView>
          </children>
       </AnchorPane>
    </children>
