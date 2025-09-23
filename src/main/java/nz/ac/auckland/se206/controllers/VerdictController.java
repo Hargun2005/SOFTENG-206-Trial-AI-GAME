@@ -115,6 +115,8 @@ public class VerdictController implements Initializable {
       FeedbackController controller = loader.getController();
       if (controller != null) {
         controller.setLoseMode(false);
+        String rationale = chatInputVerdict != null ? chatInputVerdict.getText() : "";
+        controller.setVerdictAndRationale("Guilty", rationale);
       }
       javafx.stage.Stage stage =
           (javafx.stage.Stage) ((javafx.scene.Node) source).getScene().getWindow();
@@ -148,6 +150,9 @@ public class VerdictController implements Initializable {
       FeedbackController controller = loader.getController();
       if (controller != null) {
         controller.setLoseMode(true);
+        String verdictText = isGuilty && !isNotGuilty ? "Guilty" : "Not Guilty";
+        String rationale = chatInputVerdict != null ? chatInputVerdict.getText() : "";
+        controller.setVerdictAndRationale(verdictText, rationale);
       }
       javafx.stage.Stage stage = null;
       // Step 2: Determine the stage from the source (Node or Label)

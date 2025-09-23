@@ -218,6 +218,8 @@ public class GlobalTimerManager {
                 FeedbackController controller = loader.getController();
                 if (controller != null) {
                   controller.setLoseMode(true);
+                  controller.setVerdictAndRationale(
+                      "Not Guilty", "Time expired or incomplete interactions.");
                 }
                 javafx.stage.Stage loseStage =
                     (javafx.stage.Stage) ((javafx.scene.Node) anyLabel).getScene().getWindow();
