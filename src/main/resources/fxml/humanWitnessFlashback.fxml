@@ -57,7 +57,7 @@
          </font>
       </Label>
       <Button fx:id="letter" layoutX="788.0" layoutY="412.0" mnemonicParsing="false" onAction="#onLetter" prefHeight="31.0" prefWidth="63.0" />
-      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0" visible="false">
+      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0">
          <children>
             <ImageView fitHeight="387.0" fitWidth="595.0">
                <image>
@@ -82,12 +82,12 @@
             <Pane fx:id="dial1" layoutX="40.0" layoutY="176.0" prefHeight="106.0" prefWidth="110.0">
                <children>
                   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" style="-fx-border-radius: 50;" width="102.0" />
-                  <ImageView fx:id="organic" fitHeight="101.0" fitWidth="97.0" layoutX="3.0">
+                  <ImageView fx:id="organic" fitHeight="101.0" fitWidth="97.0" layoutX="3.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/organic.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="money" fitHeight="104.0" fitWidth="108.0" layoutX="-3.0" layoutY="-1.0" visible="false">
+                  <ImageView fx:id="money" fitHeight="104.0" fitWidth="108.0" layoutX="-3.0" layoutY="-1.0">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/money.png" />
                      </image>
@@ -102,7 +102,7 @@
             <Pane fx:id="dial2" layoutX="180.0" layoutY="175.0" prefHeight="106.0" prefWidth="105.0">
                <children>
                   <Rectangle fx:id="dial2" arcHeight="5.0" arcWidth="5.0" fill="#43484d00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
-                  <ImageView fx:id="drone" fitHeight="113.0" fitWidth="97.0" layoutX="3.0" layoutY="-9.0">
+                  <ImageView fx:id="drone" fitHeight="113.0" fitWidth="97.0" layoutX="3.0" layoutY="-9.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/drone.png" />
                      </image>
@@ -112,7 +112,7 @@
                         <Image url="@../images/memory/humanmemory%20/chemical.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="robot" fitHeight="104.0" fitWidth="108.0" layoutX="-1.0" layoutY="-4.0" visible="false">
+                  <ImageView fx:id="robot" fitHeight="104.0" fitWidth="108.0" layoutX="-1.0" layoutY="-4.0">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/robot.png" />
                      </image>
@@ -122,7 +122,7 @@
             <Pane fx:id="dial3" layoutX="312.0" layoutY="175.0" prefHeight="102.0" prefWidth="105.0">
                <children>
                   <Rectangle fx:id="dial3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
-                  <ImageView fx:id="wind" fitHeight="105.0" fitWidth="97.0" layoutX="4.0" layoutY="-4.0">
+                  <ImageView fx:id="wind" fitHeight="105.0" fitWidth="97.0" layoutX="4.0" layoutY="-4.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/wind.png" />
                      </image>
@@ -132,7 +132,7 @@
                         <Image url="@../images/memory/humanmemory%20/fence.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="night" fitHeight="118.0" fitWidth="108.0" layoutX="-2.0" layoutY="-14.0" visible="false">
+                  <ImageView fx:id="night" fitHeight="118.0" fitWidth="108.0" layoutX="-2.0" layoutY="-14.0">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/night.png" />
                      </image>
@@ -142,7 +142,7 @@
             <Pane fx:id="dial4" layoutX="449.0" layoutY="172.0" prefHeight="107.0" prefWidth="105.0">
                <children>
                   <Rectangle fx:id="dial4" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
-                  <ImageView fitHeight="105.0" fitWidth="108.0">
+                  <ImageView fitHeight="105.0" fitWidth="108.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/brokenheart.png" />
                      </image>
@@ -152,7 +152,7 @@
                         <Image url="@../images/memory/humanmemory%20/deadleaf.png" />
                      </image>
                   </ImageView>
-                  <ImageView fx:id="loss" fitHeight="108.0" fitWidth="108.0" layoutY="-5.0" visible="false">
+                  <ImageView fx:id="loss" fitHeight="108.0" fitWidth="108.0" layoutY="-5.0">
                      <image>
                         <Image url="@../images/memory/humanmemory%20/loss.png" />
                      </image>
@@ -243,7 +243,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Label layoutX="14.0" layoutY="326.0" prefHeight="52.0" prefWidth="416.0" />
+            <Label fx:id="orderFeedback" layoutX="14.0" layoutY="326.0" prefHeight="52.0" prefWidth="416.0" />
          </children>
       </AnchorPane>
       <AnchorPane fx:id="openletter" layoutX="437.0" layoutY="100.0" prefHeight="400.0" prefWidth="409.0" visible="false">
@@ -253,7 +253,7 @@
                   <Image url="@../images/memory/humanmemory%20/backenvelopopen.png" />
                </image>
             </ImageView>
-            <Button fx:id="readLetter" layoutX="159.0" layoutY="197.0" mnemonicParsing="false" onAction="#onReadLetter" prefHeight="29.0" prefWidth="105.0" style="-fx-background-color: transparent; -fx-border-color: black;" text="Read">
+            <Button fx:id="readLetterButton" layoutX="159.0" layoutY="197.0" mnemonicParsing="false" onAction="#onReadLetter" prefHeight="29.0" prefWidth="105.0" style="-fx-background-color: transparent; -fx-border-color: black;" text="Read">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
