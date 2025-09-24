@@ -24,7 +24,7 @@
       </ImageView>
       <TextFlow layoutX="244.0" layoutY="184.0" prefHeight="192.0" prefWidth="510.0">
          <children>
-            <TextArea fx:id="chatAreaWinner" editable="false" prefHeight="196.0" prefWidth="510.0" styleClass="transparent-textarea" />
+            <TextArea fx:id="chatAreaWinner" editable="false" prefHeight="196.0" prefWidth="510.0" styleClass="cyan-textarea" />
          </children></TextFlow>
       <Button fx:id="winPlayAgain" layoutX="400.0" layoutY="450.0" mnemonicParsing="false" onAction="#onWinPlayAgain" prefHeight="60.0" prefWidth="200.0" style="-fx-background-color: #05f9f9;" text="PLAY AGAIN">
          <font>

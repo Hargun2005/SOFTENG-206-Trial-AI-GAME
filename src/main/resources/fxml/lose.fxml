@@ -29,7 +29,7 @@
       </ImageView>
       <TextFlow layoutX="244.0" layoutY="200.0" prefHeight="252.0" prefWidth="528.0">
          <children>
-            <TextArea fx:id="chatAreaLoser" prefHeight="175.0" prefWidth="518.0" styleClass="transparent-textarea" text="&#10;">
+            <TextArea fx:id="chatAreaLoser" prefHeight="175.0" prefWidth="518.0" styleClass="cyan-textarea" text="&#10;">
                <font>
                   <Font size="17.0" />
                </font></TextArea>
