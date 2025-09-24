@@ -91,7 +91,6 @@ public class HumanWitnessFlashbackController implements Initializable {
   private int dial4Position = 2; // Starting with loss visible
 
   private ChatHelper chatHelper;
-
   private GoldenGlowAnimator glowAnimator;
 
   @Override
@@ -200,11 +199,36 @@ public class HumanWitnessFlashbackController implements Initializable {
       glowAnimator.stopAnimation();
     }
 
-    // Show the dialog puzzle
-    if (dialpuzzzle != null) {
+    // Check if puzzle has been solved in this session using global state
+    GameSession session = GameSession.getInstance();
+    if (!session.isHumanMemoryPuzzleSolved()) {
+      System.out.println("Puzzle not yet solved - showing dial puzzle");
+      // Hide other panes first
+      if (openletter != null) {
+        openletter.setVisible(false);
+      }
+      if (readLetter != null) {
+        readLetter.setVisible(false);
+      }
+      // Show the dialog puzzle for first time
       dialpuzzzle.setVisible(true);
       dialpuzzzle.toFront(); // Bring to front to ensure it's visible
       System.out.println("Dialog puzzle displayed");
+    } else {
+      System.out.println("Puzzle already solved - skipping to read letter");
+      // Hide all other panes first
+      if (openletter != null) {
+        openletter.setVisible(false);
+      }
+      if (dialpuzzzle != null) {
+        dialpuzzzle.setVisible(false);
+      }
+      // Skip puzzle and go directly to read letter pane
+      if (readLetter != null) {
+        readLetter.setVisible(true);
+        readLetter.toFront();
+        System.out.println("Read letter displayed directly");
+      }
     }
   }
 
@@ -487,6 +511,10 @@ public class HumanWitnessFlashbackController implements Initializable {
   private void showSuccessFeedback() {
     System.out.println("Puzzle solved correctly!");
 
+    // Mark puzzle as solved in global session state
+    GameSession session = GameSession.getInstance();
+    session.setHumanMemoryPuzzleSolved();
+
     // Show checkmarks on all dials
     correctDial1.setVisible(true);
     correctDial2.setVisible(true);
@@ -507,10 +535,14 @@ public class HumanWitnessFlashbackController implements Initializable {
               // Hide feedback
               hideAllFeedback();
 
-              // Proceed to open letter
+              // Permanently hide dial puzzle for this session since it's solved
               if (dialpuzzzle != null) {
                 dialpuzzzle.setVisible(false);
+                dialpuzzzle.setDisable(true); // Also disable it to prevent any interaction
+                System.out.println("Dial puzzle permanently hidden for this session");
               }
+
+              // Proceed to open letter
               if (openletter != null) {
                 openletter.setVisible(true);
                 openletter.toFront();
