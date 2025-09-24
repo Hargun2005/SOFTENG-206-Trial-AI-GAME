@@ -94,7 +94,7 @@ public class VerdictController implements Initializable {
       verdictTimer.stop();
     }
 
-    if (chatInputVerdict.getText().isEmpty()) {
+    if (chatInputVerdict.getText().isEmpty() || (!isGuilty && !isNotGuilty)) {
       System.out.println("No verdict message entered, automatic loss.");
       loadLoseScene(source);
       return;
@@ -150,9 +150,22 @@ public class VerdictController implements Initializable {
       FeedbackController controller = loader.getController();
       if (controller != null) {
         controller.setLoseMode(true);
-        String verdictText = isGuilty && !isNotGuilty ? "Guilty" : "Not Guilty";
-        String rationale = chatInputVerdict != null ? chatInputVerdict.getText() : "";
-        controller.setVerdictAndRationale(verdictText, rationale);
+        if (!isGuilty && !isNotGuilty) {
+          // If no verdict was selected, specify this as the reason for loss
+          controller.setVerdictAndRationale(
+              "Loss due to not selecting a verdict",
+              "Time expired without selecting Guilty or Not Guilty.");
+        } else if (chatInputVerdict.getText().isEmpty()) {
+          // If no verdict was entered, specify this as the reason for loss
+          controller.setVerdictAndRationale(
+              "Loss due to not entering a rationale",
+              "Time expired without entering any rationale.");
+        } else {
+          // Otherwise, use the selected verdict and rationale
+          String verdictText = isGuilty && !isNotGuilty ? "Guilty" : "Not Guilty";
+          String rationale = chatInputVerdict != null ? chatInputVerdict.getText() : "";
+          controller.setVerdictAndRationale(verdictText, rationale);
+        }
       }
       javafx.stage.Stage stage = null;
       // Step 2: Determine the stage from the source (Node or Label)
