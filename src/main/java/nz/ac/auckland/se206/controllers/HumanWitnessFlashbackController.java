@@ -72,6 +72,18 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML private javafx.scene.image.ImageView deadleaf;
   @FXML private javafx.scene.image.ImageView loss;
 
+  // Feedback indicators
+  @FXML private javafx.scene.image.ImageView correctDial1;
+  @FXML private javafx.scene.image.ImageView wrongDial1;
+  @FXML private javafx.scene.image.ImageView correctDial2;
+  @FXML private javafx.scene.image.ImageView wrongDial2;
+  @FXML private javafx.scene.image.ImageView correctDial3;
+  @FXML private javafx.scene.image.ImageView wrongDial3;
+  @FXML private javafx.scene.image.ImageView correctDial4;
+  @FXML private javafx.scene.image.ImageView wrongDial4;
+
+  @FXML private Label orderFeedback;
+
   // Current dial positions (0, 1, or 2 for each dial)
   private int dial1Position = 1; // Starting with money visible
   private int dial2Position = 2; // Starting with robot visible
@@ -199,15 +211,9 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onOpenLetter(ActionEvent event) {
     System.out.println("Open Letter button clicked");
-    // Hide the dial puzzle and show the open letter
-    if (dialpuzzzle != null) {
-      dialpuzzzle.setVisible(false);
-    }
-    if (openletter != null) {
-      openletter.setVisible(true);
-      openletter.toFront();
-      System.out.println("Open letter displayed");
-    }
+
+    // Validate the puzzle pattern
+    validatePuzzlePattern();
   }
 
   @FXML
@@ -453,5 +459,132 @@ public class HumanWitnessFlashbackController implements Initializable {
         System.out.println("Dial 4 showing: loss");
         break;
     }
+  }
+
+  /**
+   * Validates the current puzzle pattern and provides feedback. Correct pattern: organic(0),
+   * drone(0), wind(0), brokenheart(0) OR deadleaf(1)
+   */
+  private void validatePuzzlePattern() {
+    // Define the correct pattern: organic, drone, wind, and (brokenheart OR deadleaf)
+    boolean dial1Correct = (dial1Position == 0); // organic
+    boolean dial2Correct = (dial2Position == 0); // drone
+    boolean dial3Correct = (dial3Position == 0); // wind
+    boolean dial4Correct = (dial4Position == 0 || dial4Position == 1); // brokenheart OR deadleaf
+
+    boolean puzzleSolved = dial1Correct && dial2Correct && dial3Correct && dial4Correct;
+
+    if (puzzleSolved) {
+      // Show success feedback and proceed to next stage
+      showSuccessFeedback();
+    } else {
+      // Show failure feedback with specific indicators
+      showFailureFeedback(dial1Correct, dial2Correct, dial3Correct, dial4Correct);
+    }
+  }
+
+  /** Shows success feedback with checkmarks and proceeds to open the letter. */
+  private void showSuccessFeedback() {
+    System.out.println("Puzzle solved correctly!");
+
+    // Show checkmarks on all dials
+    correctDial1.setVisible(true);
+    correctDial2.setVisible(true);
+    correctDial3.setVisible(true);
+    correctDial4.setVisible(true);
+
+    // Show "SOLVED" message in green with larger font
+    orderFeedback.setText("SOLVED");
+    orderFeedback.setStyle("-fx-text-fill: green; -fx-font-size: 30px; -fx-font-weight: bold;");
+    orderFeedback.setVisible(true);
+
+    // Create a timeline to delay the transition
+    javafx.animation.Timeline successTimeline = new javafx.animation.Timeline();
+    javafx.animation.KeyFrame delayFrame =
+        new javafx.animation.KeyFrame(
+            javafx.util.Duration.seconds(1.5), // 1.5 second delay
+            e -> {
+              // Hide feedback
+              hideAllFeedback();
+
+              // Proceed to open letter
+              if (dialpuzzzle != null) {
+                dialpuzzzle.setVisible(false);
+              }
+              if (openletter != null) {
+                openletter.setVisible(true);
+                openletter.toFront();
+                System.out.println("Letter opened successfully!");
+              }
+            });
+    successTimeline.getKeyFrames().add(delayFrame);
+    successTimeline.play();
+  }
+
+  /** Shows failure feedback with wrong/correct indicators and try again message. */
+  private void showFailureFeedback(
+      boolean dial1Correct, boolean dial2Correct, boolean dial3Correct, boolean dial4Correct) {
+    System.out.println("Puzzle pattern incorrect!");
+
+    // Show appropriate feedback for each dial
+    if (dial1Correct) {
+      correctDial1.setVisible(true);
+    } else {
+      wrongDial1.setVisible(true);
+    }
+
+    if (dial2Correct) {
+      correctDial2.setVisible(true);
+    } else {
+      wrongDial2.setVisible(true);
+    }
+
+    if (dial3Correct) {
+      correctDial3.setVisible(true);
+    } else {
+      wrongDial3.setVisible(true);
+    }
+
+    if (dial4Correct) {
+      correctDial4.setVisible(true);
+    } else {
+      wrongDial4.setVisible(true);
+    }
+
+    // Show "TRY AGAIN" message
+    orderFeedback.setText("TRY AGAIN");
+    orderFeedback.setStyle("-fx-text-fill: red; -fx-font-size: 30px; -fx-font-weight: bold;");
+    orderFeedback.setVisible(true);
+
+    // Create a timeline to hide feedback after delay
+    javafx.animation.Timeline failureTimeline = new javafx.animation.Timeline();
+    javafx.animation.KeyFrame delayFrame =
+        new javafx.animation.KeyFrame(
+            javafx.util.Duration.seconds(2.0), // 2 second delay
+            e -> {
+              hideAllFeedback();
+              System.out.println("Feedback cleared - try again!");
+            });
+    failureTimeline.getKeyFrames().add(delayFrame);
+    failureTimeline.play();
+  }
+
+  /** Hides all feedback indicators and messages. */
+  private void hideAllFeedback() {
+    // Hide all correct indicators
+    correctDial1.setVisible(false);
+    correctDial2.setVisible(false);
+    correctDial3.setVisible(false);
+    correctDial4.setVisible(false);
+
+    // Hide all wrong indicators
+    wrongDial1.setVisible(false);
+    wrongDial2.setVisible(false);
+    wrongDial3.setVisible(false);
+    wrongDial4.setVisible(false);
+
+    // Hide feedback message
+    orderFeedback.setVisible(false);
+    orderFeedback.setText("");
   }
 }
