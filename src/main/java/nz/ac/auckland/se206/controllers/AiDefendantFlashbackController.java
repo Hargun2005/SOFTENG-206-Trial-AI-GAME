@@ -140,5 +140,8 @@ public class AiDefendantFlashbackController implements Initializable {
     System.out.println("View Risk Assessment clicked");
     // Show the risk assessment popup
     riskAssessmentPopup.setVisible(true);
+    if (chatHelper != null) {
+      chatHelper.sendMessage("**ACCESSING RISK ASSESSMENT**");
+    }
   }
 }
