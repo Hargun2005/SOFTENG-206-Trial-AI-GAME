@@ -6,39 +6,308 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
+<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/transparent-textarea.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
    <children>
-      <ImageView fitHeight="600.0" fitWidth="1000.0">
+      <ImageView fitHeight="603.0" fitWidth="1006.0">
          <image>
-            <Image url="@../images/memory/humanFlashback.png" />
+            <Image url="@../images/memory/humanmemory/mainbackground.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="500.0" layoutX="20.0" layoutY="50.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="350.0" />
-      <TextArea fx:id="chatAreaHumanWitness" layoutX="42.0" layoutY="79.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9;" />
-      <TextField fx:id="chatInputHumanWitness" layoutX="42.0" layoutY="469.0" onAction="#onSendMessageHumanWitness" prefHeight="43.0" prefWidth="212.0" style="-fx-border-color: #05f9f9;" />
-      <Button fx:id="sendMessageHumanWitness" layoutX="273.0" layoutY="470.0" mnemonicParsing="false" onAction="#onSendMessageHumanWitness" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
+      <ImageView fitHeight="554.0" fitWidth="394.0" layoutY="29.0">
+         <image>
+            <Image url="@../images/memory/humanmemory/huamwitmemeorychat.png" />
+         </image>
+      </ImageView>
+      <TextArea fx:id="chatAreaHumanWitness" layoutX="68.0" layoutY="117.0" prefHeight="317.0" prefWidth="266.0" styleClass="transparent-textarea" />
+      <TextField fx:id="chatInputHumanWitness" layoutX="68.0" layoutY="446.0" onAction="#onSendMessageHumanWitness" prefHeight="40.0" prefWidth="201.0" styleClass="transparent-textfield" />
+      <Button fx:id="sendMessageHumanWitness" layoutX="277.0" layoutY="446.0" mnemonicParsing="false" onAction="#onSendMessageHumanWitness" prefHeight="40.0" prefWidth="72.0" style="-fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 2;" text="SEND">
          <font>
-            <Font size="18.0" />
+            <Font name="System Bold" size="16.0" />
          </font>
       </Button>
-      <Button fx:id="goBackHumanWit" layoutX="802.0" layoutY="516.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #05f9f9;" text="Go Back">
+      <ImageView fitHeight="49.0" fitWidth="121.0" layoutX="824.0" layoutY="510.0">
+         <image>
+            <Image url="@../images/memory/humanmemory/timer.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="goBackHumanWit" layoutX="822.0" layoutY="509.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="48.0" prefWidth="127.0" style="-fx-background-color: transparent;" text="Go Back">
          <font>
             <Font size="20.0" />
          </font>
       </Button>
-      <Label layoutX="416.0" layoutY="71.0" prefHeight="40.0" prefWidth="234.0" text="HUMAN WITNESS" textFill="#05f9f9">
+      <Label layoutX="84.0" layoutY="83.0" prefHeight="40.0" prefWidth="234.0" text="HUMAN WITNESS ">
          <font>
             <Font size="28.0" />
          </font>
       </Label>
-      <Label fx:id="timerHumanWit" layoutX="872.0" layoutY="40.0" text="5:00" textFill="#05f9f9">
+      <ImageView fitHeight="63.0" fitWidth="126.0" layoutX="849.0" layoutY="32.0">
+         <image>
+            <Image url="@../images/memory/humanmemory/timer.png" />
+         </image>
+      </ImageView>
+      <Label fx:id="timerHumanWit" layoutX="872.0" layoutY="40.0" text="5:00">
          <font>
             <Font size="40.0" />
          </font>
       </Label>
+      <Button fx:id="letter" layoutX="788.0" layoutY="412.0" mnemonicParsing="false" onAction="#onLetter" prefHeight="31.0" prefWidth="63.0" />
+      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0" visible="false">
+         <children>
+            <ImageView fitHeight="387.0" fitWidth="595.0">
+               <image>
+                  <Image url="@../images/memory/humanmemory/emvelop%20front.png" />
+               </image>
+            </ImageView>
+            <Text layoutX="22.0" layoutY="36.0" strokeType="OUTSIDE" strokeWidth="0.0" text="To open this letter, you must show you understand every part" wrappingWidth="567.0176086425781">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="19.0" />
+               </font>
+            </Text>
+            <Text layoutX="192.0" layoutY="72.0" strokeType="OUTSIDE" strokeWidth="0.0" text="of what was lost and why">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="19.0" />
+               </font>
+            </Text>
+            <Text layoutX="174.0" layoutY="112.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Set the dials in correct order">
+               <font>
+                  <Font name="Trebuchet MS Bold" size="19.0" />
+               </font>
+            </Text>
+            <Pane fx:id="dial1" layoutX="40.0" layoutY="176.0" prefHeight="106.0" prefWidth="110.0">
+               <children>
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" style="-fx-border-radius: 50;" width="102.0" />
+                  <ImageView fx:id="organic" fitHeight="101.0" fitWidth="97.0" layoutX="3.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/organic.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="money" fitHeight="104.0" fitWidth="108.0" layoutX="-3.0" layoutY="-1.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/money.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="house" fitHeight="119.0" fitWidth="108.0" layoutX="-1.0" layoutY="-17.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/house.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="correctDial1" fitHeight="40.0" fitWidth="63.0" layoutX="-8.0" layoutY="-7.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/check.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="wrongDial1" fitHeight="48.0" fitWidth="46.0" layoutX="29.0" layoutY="17.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/close%20(1).png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+            <Pane fx:id="dial2" layoutX="180.0" layoutY="175.0" prefHeight="106.0" prefWidth="105.0">
+               <children>
+                  <Rectangle fx:id="dial2" arcHeight="5.0" arcWidth="5.0" fill="#43484d00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
+                  <ImageView fx:id="drone" fitHeight="113.0" fitWidth="97.0" layoutX="3.0" layoutY="-9.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/drone.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="chemical" fitHeight="100.0" fitWidth="97.0" layoutX="3.0" layoutY="-2.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/chemical.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="robot" fitHeight="104.0" fitWidth="108.0" layoutX="-1.0" layoutY="-4.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/robot.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="wrongDial2" fitHeight="48.0" fitWidth="46.0" layoutX="30.0" layoutY="14.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/close%20(1).png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="correctDial2" fitHeight="44.0" fitWidth="69.0" layoutX="-12.0" layoutY="-9.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/check.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+            <Pane fx:id="dial3" layoutX="312.0" layoutY="175.0" prefHeight="102.0" prefWidth="105.0">
+               <children>
+                  <Rectangle fx:id="dial3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
+                  <ImageView fx:id="wind" fitHeight="105.0" fitWidth="97.0" layoutX="4.0" layoutY="-4.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/wind.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="fence" fitHeight="117.0" fitWidth="114.0" layoutX="-6.0" layoutY="-9.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/fence.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="night" fitHeight="118.0" fitWidth="108.0" layoutX="-2.0" layoutY="-14.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/night.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="wrongDial3" fitHeight="48.0" fitWidth="46.0" layoutX="31.0" layoutY="12.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/close%20(1).png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="correctDial3" fitHeight="44.0" fitWidth="69.0" layoutX="-14.0" layoutY="-3.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/check.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+            <Pane fx:id="dial4" layoutX="449.0" layoutY="172.0" prefHeight="107.0" prefWidth="105.0">
+               <children>
+                  <Rectangle fx:id="dial4" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
+                  <ImageView fx:id="brokenheart" fitHeight="105.0" fitWidth="108.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/brokenheart.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="deadleaf" fitHeight="112.0" fitWidth="108.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/deadleaf.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="loss" fitHeight="108.0" fitWidth="108.0" layoutY="-5.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/loss.png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="wrongDial4" fitHeight="48.0" fitWidth="46.0" layoutX="29.0" layoutY="18.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/close%20(1).png" />
+                     </image>
+                  </ImageView>
+                  <ImageView fx:id="correctDial4" fitHeight="44.0" fitWidth="69.0" layoutX="-13.0" layoutY="-5.0" visible="false">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/check.png" />
+                     </image>
+                  </ImageView>
+               </children>
+            </Pane>
+            <Button fx:id="dial1Up" layoutX="60.0" layoutY="131.0" mnemonicParsing="false" onAction="#onDial1Up" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="52.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/uparrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial1Down" layoutX="63.0" layoutY="278.0" mnemonicParsing="false" onAction="#onDial1Down" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="51.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/downarrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial2Down" layoutX="200.0" layoutY="278.0" mnemonicParsing="false" onAction="#onDial2Down" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="51.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/downarrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial3Down" layoutX="335.0" layoutY="277.0" mnemonicParsing="false" onAction="#onDial3Down" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="51.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/downarrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial4Down" layoutX="471.0" layoutY="276.0" mnemonicParsing="false" onAction="#onDial4Down" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="51.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/downarrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="openLetter" layoutX="435.0" layoutY="329.0" mnemonicParsing="false" onAction="#onOpenLetter" prefHeight="49.0" prefWidth="139.0" style="-fx-background-color: transparent; -fx-border-color: black;" text="OPEN" textAlignment="JUSTIFY">
+               <font>
+                  <Font name="System Bold" size="21.0" />
+               </font>
+               <graphic>
+                  <ImageView fitHeight="33.0" fitWidth="42.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/letter.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial2Up" layoutX="198.0" layoutY="129.0" mnemonicParsing="false" onAction="#onDial2Up" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="52.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/uparrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial3Up" layoutX="336.0" layoutY="129.0" mnemonicParsing="false" onAction="#onDial3Up" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="52.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/uparrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button fx:id="dial4Up" layoutX="471.0" layoutY="128.0" mnemonicParsing="false" onAction="#onDIal4Up" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="42.0" fitWidth="52.0">
+                     <image>
+                        <Image url="@../images/memory/humanmemory/uparrow.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Label fx:id="orderFeedback" layoutX="122.0" layoutY="321.0" prefHeight="52.0" prefWidth="224.0"></Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="openletter" layoutX="437.0" layoutY="100.0" prefHeight="400.0" prefWidth="409.0" visible="false">
+         <children>
+            <ImageView fitHeight="325.0" fitWidth="427.0" layoutX="-4.0" layoutY="45.0">
+               <image>
+                  <Image url="@../images/memory/humanmemory/backenvelopopen.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="readLetterButton" layoutX="159.0" layoutY="197.0" mnemonicParsing="false" onAction="#onReadLetter" prefHeight="29.0" prefWidth="105.0" style="-fx-background-color: transparent; -fx-border-color: black;" text="Read">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="readLetter" layoutX="392.0" layoutY="70.0" prefHeight="438.0" prefWidth="456.0" visible="false">
+         <children>
+            <ImageView fitHeight="451.0" fitWidth="439.0" layoutX="-4.0" layoutY="-15.0">
+               <image>
+                  <Image url="@../images/memory/humanmemory/soilcertification.png" />
+               </image>
+            </ImageView>
+         </children>
+      </AnchorPane>
    </children>
 </Pane>
