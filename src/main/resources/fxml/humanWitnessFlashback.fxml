@@ -283,7 +283,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Label fx:id="orderFeedback" layoutX="14.0" layoutY="326.0" prefHeight="52.0" prefWidth="416.0" />
+            <Label fx:id="orderFeedback" layoutX="122.0" layoutY="321.0" prefHeight="52.0" prefWidth="224.0"></Label>
          </children>
       </AnchorPane>
       <AnchorPane fx:id="openletter" layoutX="437.0" layoutY="100.0" prefHeight="400.0" prefWidth="409.0" visible="false">
