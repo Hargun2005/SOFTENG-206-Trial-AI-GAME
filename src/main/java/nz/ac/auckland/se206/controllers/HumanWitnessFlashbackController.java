@@ -42,6 +42,42 @@ public class HumanWitnessFlashbackController implements Initializable {
 
   @FXML private Button readLetterButton;
 
+  // Dial buttons
+  @FXML private Button dial1Up;
+  @FXML private Button dial1Down;
+  @FXML private Button dial2Up;
+  @FXML private Button dial2Down;
+  @FXML private Button dial3Up;
+  @FXML private Button dial3Down;
+  @FXML private Button dial4Up;
+  @FXML private Button dial4Down;
+
+  // Dial 1 images
+  @FXML private javafx.scene.image.ImageView organic;
+  @FXML private javafx.scene.image.ImageView money;
+  @FXML private javafx.scene.image.ImageView house;
+
+  // Dial 2 images
+  @FXML private javafx.scene.image.ImageView drone;
+  @FXML private javafx.scene.image.ImageView chemical;
+  @FXML private javafx.scene.image.ImageView robot;
+
+  // Dial 3 images
+  @FXML private javafx.scene.image.ImageView wind;
+  @FXML private javafx.scene.image.ImageView fence;
+  @FXML private javafx.scene.image.ImageView night;
+
+  // Dial 4 images
+  @FXML private javafx.scene.image.ImageView brokenheart;
+  @FXML private javafx.scene.image.ImageView deadleaf;
+  @FXML private javafx.scene.image.ImageView loss;
+
+  // Current dial positions (0, 1, or 2 for each dial)
+  private int dial1Position = 1; // Starting with money visible
+  private int dial2Position = 2; // Starting with robot visible
+  private int dial3Position = 2; // Starting with night visible
+  private int dial4Position = 2; // Starting with loss visible
+
   private ChatHelper chatHelper;
 
   private GoldenGlowAnimator glowAnimator;
@@ -66,6 +102,17 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Add pulsing golden glow effect to the button
     setupGoldenGlowAnimation();
+
+    // Initialize dial displays to show the starting images
+    initializeDials();
+  }
+
+  /** Initialize all dials to their starting positions. */
+  private void initializeDials() {
+    updateDial1Display();
+    updateDial2Display();
+    updateDial3Display();
+    updateDial4Display();
   }
 
   /** Sets up a flickering golden glow animation for the letter button. */
@@ -177,52 +224,234 @@ public class HumanWitnessFlashbackController implements Initializable {
     }
   }
 
-  // Dial control methods - these can be implemented later with puzzle logic
+  /**
+   * Provides visual feedback for button clicks by briefly reducing the opacity of the button's
+   * arrow image.
+   */
+  private void animateButtonClick(Button button) {
+    javafx.scene.image.ImageView imageView = (javafx.scene.image.ImageView) button.getGraphic();
+    if (imageView != null) {
+      // Create a brief opacity animation
+      javafx.animation.Timeline timeline = new javafx.animation.Timeline();
+      javafx.animation.KeyFrame keyFrame1 =
+          new javafx.animation.KeyFrame(
+              javafx.util.Duration.millis(0),
+              new javafx.animation.KeyValue(imageView.opacityProperty(), 1.0));
+      javafx.animation.KeyFrame keyFrame2 =
+          new javafx.animation.KeyFrame(
+              javafx.util.Duration.millis(100),
+              new javafx.animation.KeyValue(imageView.opacityProperty(), 0.3));
+      javafx.animation.KeyFrame keyFrame3 =
+          new javafx.animation.KeyFrame(
+              javafx.util.Duration.millis(200),
+              new javafx.animation.KeyValue(imageView.opacityProperty(), 1.0));
+      timeline.getKeyFrames().addAll(keyFrame1, keyFrame2, keyFrame3);
+      timeline.play();
+    }
+  }
+
+  // Dial control methods with image cycling functionality
   @FXML
   private void onDial1Up(ActionEvent event) {
     System.out.println("Dial 1 Up clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial1Up);
+
+    // Move up only if not at the top (position 2)
+    if (dial1Position < 2) {
+      dial1Position++;
+      updateDial1Display();
+    } else {
+      System.out.println("Dial 1 already at top position (house)");
+    }
   }
 
   @FXML
   private void onDial1Down(ActionEvent event) {
     System.out.println("Dial 1 Down clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial1Down);
+
+    // Move down only if not at the bottom (position 0)
+    if (dial1Position > 0) {
+      dial1Position--;
+      updateDial1Display();
+    } else {
+      System.out.println("Dial 1 already at bottom position (organic)");
+    }
   }
 
   @FXML
   private void onDial2Up(ActionEvent event) {
     System.out.println("Dial 2 Up clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial2Up);
+
+    // Move up only if not at the top (position 2)
+    if (dial2Position < 2) {
+      dial2Position++;
+      updateDial2Display();
+    } else {
+      System.out.println("Dial 2 already at top position (robot)");
+    }
   }
 
   @FXML
   private void onDial2Down(ActionEvent event) {
     System.out.println("Dial 2 Down clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial2Down);
+
+    // Move down only if not at the bottom (position 0)
+    if (dial2Position > 0) {
+      dial2Position--;
+      updateDial2Display();
+    } else {
+      System.out.println("Dial 2 already at bottom position (drone)");
+    }
   }
 
   @FXML
   private void onDial3Up(ActionEvent event) {
     System.out.println("Dial 3 Up clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial3Up);
+
+    // Move up only if not at the top (position 2)
+    if (dial3Position < 2) {
+      dial3Position++;
+      updateDial3Display();
+    } else {
+      System.out.println("Dial 3 already at top position (night)");
+    }
   }
 
   @FXML
   private void onDial3Down(ActionEvent event) {
     System.out.println("Dial 3 Down clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial3Down);
+
+    // Move down only if not at the bottom (position 0)
+    if (dial3Position > 0) {
+      dial3Position--;
+      updateDial3Display();
+    } else {
+      System.out.println("Dial 3 already at bottom position (wind)");
+    }
   }
 
   @FXML
   private void onDIal4Up(ActionEvent event) {
     System.out.println("Dial 4 Up clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial4Up);
+
+    // Move up only if not at the top (position 2)
+    if (dial4Position < 2) {
+      dial4Position++;
+      updateDial4Display();
+    } else {
+      System.out.println("Dial 4 already at top position (loss)");
+    }
   }
 
   @FXML
   private void onDial4Down(ActionEvent event) {
     System.out.println("Dial 4 Down clicked");
-    // TODO: Implement dial rotation logic
+    animateButtonClick(dial4Down);
+
+    // Move down only if not at the bottom (position 0)
+    if (dial4Position > 0) {
+      dial4Position--;
+      updateDial4Display();
+    } else {
+      System.out.println("Dial 4 already at bottom position (brokenheart)");
+    }
+  } // Helper methods to update dial displays
+
+  private void updateDial1Display() {
+    // Hide all dial 1 images
+    organic.setVisible(false);
+    money.setVisible(false);
+    house.setVisible(false);
+
+    // Show the current image based on position
+    switch (dial1Position) {
+      case 0:
+        organic.setVisible(true);
+        System.out.println("Dial 1 showing: organic");
+        break;
+      case 1:
+        money.setVisible(true);
+        System.out.println("Dial 1 showing: money");
+        break;
+      case 2:
+        house.setVisible(true);
+        System.out.println("Dial 1 showing: house");
+        break;
+    }
+  }
+
+  private void updateDial2Display() {
+    // Hide all dial 2 images
+    drone.setVisible(false);
+    chemical.setVisible(false);
+    robot.setVisible(false);
+
+    // Show the current image based on position
+    switch (dial2Position) {
+      case 0:
+        drone.setVisible(true);
+        System.out.println("Dial 2 showing: drone");
+        break;
+      case 1:
+        chemical.setVisible(true);
+        System.out.println("Dial 2 showing: chemical");
+        break;
+      case 2:
+        robot.setVisible(true);
+        System.out.println("Dial 2 showing: robot");
+        break;
+    }
+  }
+
+  private void updateDial3Display() {
+    // Hide all dial 3 images
+    wind.setVisible(false);
+    fence.setVisible(false);
+    night.setVisible(false);
+
+    // Show the current image based on position
+    switch (dial3Position) {
+      case 0:
+        wind.setVisible(true);
+        System.out.println("Dial 3 showing: wind");
+        break;
+      case 1:
+        fence.setVisible(true);
+        System.out.println("Dial 3 showing: fence");
+        break;
+      case 2:
+        night.setVisible(true);
+        System.out.println("Dial 3 showing: night");
+        break;
+    }
+  }
+
+  private void updateDial4Display() {
+    // Hide all dial 4 images
+    brokenheart.setVisible(false);
+    deadleaf.setVisible(false);
+    loss.setVisible(false);
+
+    // Show the current image based on position
+    switch (dial4Position) {
+      case 0:
+        brokenheart.setVisible(true);
+        System.out.println("Dial 4 showing: brokenheart");
+        break;
+      case 1:
+        deadleaf.setVisible(true);
+        System.out.println("Dial 4 showing: deadleaf");
+        break;
+      case 2:
+        loss.setVisible(true);
+        System.out.println("Dial 4 showing: loss");
+        break;
+    }
   }
 }
