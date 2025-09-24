@@ -137,5 +137,8 @@ public class AiWitnessFlashbackController implements Initializable {
     System.out.println("Access Data Packet clicked");
     // Show the data packet popup
     llog.setVisible(true);
+    if (chatHelper != null) {
+      chatHelper.sendMessage("**ACCESSING DATA PACKET**");
+    }
   }
 }
