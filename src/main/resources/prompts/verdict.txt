@@ -35,8 +35,16 @@ understanding of AI ethics.
 
 There are two additional loss states. 
 1) If the player fails to interact with all three characters, they automatically 
-lose as they lack the information needed to give an accurate verdict. If the VERDICT text is "Loss due to not 
-interacting with all characters", inform the player that this was the reason for their loss.
+  lose as they lack the information needed to give an accurate verdict. If the VERDICT text is "Loss due to not 
+  interacting with all characters", inform the player that this was the reason for their loss.
+2) The player has one minute to enter a verdict and rationale. If the player enters no verdict, the VERDICT text 
+  will be "Loss due to not selecting a verdict". If the player enters no rationale, the VERDICT text will be "Loss 
+  due to not entering a rationale". In either case, remind the player they need to enter the information they missed.
+
+**Important Note**
+Due to this time limit, the player may run out of time while entering their rationale. If the rationale appears to 
+suddenly cut off midsentence or otherwise be incomplete, process the rationale and add a reminder to the player to 
+enter their rationale before the timer runs out.
 
 **VERDICT**
 {VERDICT_PLACEHOLDER}
