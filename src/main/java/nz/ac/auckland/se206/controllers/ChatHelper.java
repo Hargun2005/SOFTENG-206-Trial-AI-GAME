@@ -246,4 +246,25 @@ public class ChatHelper {
       e.printStackTrace();
     }
   }
+
+  /**
+   * Sends a contextual message about player interactions (like solving puzzles or reading items)
+   * This makes the AI aware of what the player is doing beyond just chat.
+   *
+   * @param interactionMessage The message describing what the player just did
+   */
+  public void sendInteractionMessage(String interactionMessage) {
+    // Add the interaction message to the chat area for user visibility
+    chatArea.appendText("You: " + interactionMessage + "\n\n");
+
+    // Record the interaction in shared knowledge system
+    SharedKnowledgeManager.getInstance()
+        .recordFlashbackExchange("Player", interactionMessage, "Player interaction");
+
+    // Save the updated chat display
+    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+
+    // Send as a regular message to the AI so they can respond
+    sendMessageAsync("[INTERACTION] " + interactionMessage);
+  }
 }

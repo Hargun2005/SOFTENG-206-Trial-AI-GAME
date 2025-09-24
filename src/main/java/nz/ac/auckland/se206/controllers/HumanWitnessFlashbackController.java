@@ -93,6 +93,9 @@ public class HumanWitnessFlashbackController implements Initializable {
   private ChatHelper chatHelper;
   private GoldenGlowAnimator glowAnimator;
 
+  // Track if player has interacted with puzzle (to record it only once)
+  private boolean hasInteractedWithPuzzle = false;
+
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     // Register the timer label with the global timer manager
@@ -124,6 +127,18 @@ public class HumanWitnessFlashbackController implements Initializable {
     updateDial2Display();
     updateDial3Display();
     updateDial4Display();
+  }
+
+  /** Records player interaction with puzzle (called only once per session). */
+  private void recordPuzzleInteraction() {
+    if (!hasInteractedWithPuzzle) {
+      hasInteractedWithPuzzle = true;
+      if (chatHelper != null) {
+        chatHelper.sendInteractionMessage(
+            "Started examining and manipulating the memory dial puzzle");
+      }
+      System.out.println("Recorded puzzle interaction for AI awareness");
+    }
   }
 
   /** Sets up a flickering golden glow animation for the letter button. */
@@ -243,6 +258,13 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onReadLetter(ActionEvent event) {
     System.out.println("Read Letter button clicked");
+
+    // Record this interaction for AI awareness using ChatHelper
+    if (chatHelper != null) {
+      chatHelper.sendInteractionMessage(
+          "Opened and is reading the letter that was hidden behind the puzzle");
+    }
+
     // Hide the open letter and show the final letter content
     if (openletter != null) {
       openletter.setVisible(false);
@@ -284,6 +306,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial1Up(ActionEvent event) {
     System.out.println("Dial 1 Up clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial1Up);
 
     // Move up only if not at the top (position 2)
@@ -298,6 +321,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial1Down(ActionEvent event) {
     System.out.println("Dial 1 Down clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial1Down);
 
     // Move down only if not at the bottom (position 0)
@@ -312,6 +336,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial2Up(ActionEvent event) {
     System.out.println("Dial 2 Up clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial2Up);
 
     // Move up only if not at the top (position 2)
@@ -326,6 +351,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial2Down(ActionEvent event) {
     System.out.println("Dial 2 Down clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial2Down);
 
     // Move down only if not at the bottom (position 0)
@@ -340,6 +366,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial3Up(ActionEvent event) {
     System.out.println("Dial 3 Up clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial3Up);
 
     // Move up only if not at the top (position 2)
@@ -354,6 +381,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial3Down(ActionEvent event) {
     System.out.println("Dial 3 Down clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial3Down);
 
     // Move down only if not at the bottom (position 0)
@@ -368,6 +396,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDIal4Up(ActionEvent event) {
     System.out.println("Dial 4 Up clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial4Up);
 
     // Move up only if not at the top (position 2)
@@ -382,6 +411,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML
   private void onDial4Down(ActionEvent event) {
     System.out.println("Dial 4 Down clicked");
+    recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial4Down);
 
     // Move down only if not at the bottom (position 0)
@@ -515,6 +545,12 @@ public class HumanWitnessFlashbackController implements Initializable {
     GameSession session = GameSession.getInstance();
     session.setHumanMemoryPuzzleSolved();
 
+    // Record this interaction for AI awareness using ChatHelper
+    if (chatHelper != null) {
+      chatHelper.sendInteractionMessage(
+          "Successfully solved the memory dial puzzle, revealing the hidden letter");
+    }
+
     // Show checkmarks on all dials
     correctDial1.setVisible(true);
     correctDial2.setVisible(true);
@@ -557,6 +593,12 @@ public class HumanWitnessFlashbackController implements Initializable {
   private void showFailureFeedback(
       boolean dial1Correct, boolean dial2Correct, boolean dial3Correct, boolean dial4Correct) {
     System.out.println("Puzzle pattern incorrect!");
+
+    // Record this failed attempt for AI awareness using ChatHelper
+    if (chatHelper != null) {
+      chatHelper.sendInteractionMessage(
+          "Attempted to solve the memory dial puzzle but the combination was incorrect");
+    }
 
     // Show appropriate feedback for each dial
     if (dial1Correct) {
