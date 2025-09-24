@@ -14,6 +14,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.ui.animations.GoldenGlowAnimator;
 
@@ -30,6 +31,16 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML private TextArea chatAreaHumanWitness;
 
   @FXML private TextField chatInputHumanWitness;
+
+  @FXML private AnchorPane dialpuzzzle;
+
+  @FXML private AnchorPane openletter;
+
+  @FXML private AnchorPane readLetter;
+
+  @FXML private Button openLetter;
+
+  @FXML private Button readLetterButton;
 
   private ChatHelper chatHelper;
 
@@ -130,6 +141,88 @@ public class HumanWitnessFlashbackController implements Initializable {
       glowAnimator.stopAnimation();
     }
 
-    // Add your letter functionality here
+    // Show the dialog puzzle
+    if (dialpuzzzle != null) {
+      dialpuzzzle.setVisible(true);
+      dialpuzzzle.toFront(); // Bring to front to ensure it's visible
+      System.out.println("Dialog puzzle displayed");
+    }
+  }
+
+  @FXML
+  private void onOpenLetter(ActionEvent event) {
+    System.out.println("Open Letter button clicked");
+    // Hide the dial puzzle and show the open letter
+    if (dialpuzzzle != null) {
+      dialpuzzzle.setVisible(false);
+    }
+    if (openletter != null) {
+      openletter.setVisible(true);
+      openletter.toFront();
+      System.out.println("Open letter displayed");
+    }
+  }
+
+  @FXML
+  private void onReadLetter(ActionEvent event) {
+    System.out.println("Read Letter button clicked");
+    // Hide the open letter and show the final letter content
+    if (openletter != null) {
+      openletter.setVisible(false);
+    }
+    if (readLetter != null) {
+      readLetter.setVisible(true);
+      readLetter.toFront();
+      System.out.println("Letter content displayed");
+    }
+  }
+
+  // Dial control methods - these can be implemented later with puzzle logic
+  @FXML
+  private void onDial1Up(ActionEvent event) {
+    System.out.println("Dial 1 Up clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDial1Down(ActionEvent event) {
+    System.out.println("Dial 1 Down clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDial2Up(ActionEvent event) {
+    System.out.println("Dial 2 Up clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDial2Down(ActionEvent event) {
+    System.out.println("Dial 2 Down clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDial3Up(ActionEvent event) {
+    System.out.println("Dial 3 Up clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDial3Down(ActionEvent event) {
+    System.out.println("Dial 3 Down clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDIal4Up(ActionEvent event) {
+    System.out.println("Dial 4 Up clicked");
+    // TODO: Implement dial rotation logic
+  }
+
+  @FXML
+  private void onDial4Down(ActionEvent event) {
+    System.out.println("Dial 4 Down clicked");
+    // TODO: Implement dial rotation logic
   }
 }
