@@ -33,6 +33,11 @@ their correct verdict but explain how their rationale was incorrect or incomplet
 for winning the game by understanding the situation, and encourage them to consider how this game has affected their 
 understanding of AI ethics.
 
+There are two additional loss states. 
+1) If the player fails to interact with all three characters, they automatically 
+lose as they lack the information needed to give an accurate verdict. If the VERDICT text is "Loss due to not 
+interacting with all characters", inform the player that this was the reason for their loss.
+
 **VERDICT**
 {VERDICT_PLACEHOLDER}
 
