@@ -57,7 +57,7 @@
          </font>
       </Label>
       <Button fx:id="letter" layoutX="788.0" layoutY="412.0" mnemonicParsing="false" onAction="#onLetter" prefHeight="31.0" prefWidth="63.0" />
-      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0">
+      <AnchorPane fx:id="dialpuzzzle" layoutX="389.0" layoutY="107.0" prefHeight="387.0" prefWidth="597.0" visible="false">
          <children>
             <ImageView fitHeight="387.0" fitWidth="595.0">
                <image>
@@ -117,7 +117,7 @@
                         <Image url="@../images/memory/humanmemory/drone.png" />
                      </image>
                   </ImageView>
-                  <ImageView fitHeight="100.0" fitWidth="97.0" layoutX="3.0" layoutY="-2.0" visible="false">
+                  <ImageView fx:id="chemical" fitHeight="100.0" fitWidth="97.0" layoutX="3.0" layoutY="-2.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory/chemical.png" />
                      </image>
@@ -172,7 +172,7 @@
             <Pane fx:id="dial4" layoutX="449.0" layoutY="172.0" prefHeight="107.0" prefWidth="105.0">
                <children>
                   <Rectangle fx:id="dial4" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="103.0" stroke="BLACK" strokeType="INSIDE" width="102.0" />
-                  <ImageView fitHeight="105.0" fitWidth="108.0" visible="false">
+                  <ImageView fx:id="brokenheart" fitHeight="105.0" fitWidth="108.0" visible="false">
                      <image>
                         <Image url="@../images/memory/humanmemory/brokenheart.png" />
                      </image>
