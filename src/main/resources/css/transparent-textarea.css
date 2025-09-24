@@ -18,6 +18,8 @@
 
 .transparent-textarea .scroll-pane {
   -fx-background-color: transparent;
+  -fx-hbar-policy: never;
+  -fx-vbar-policy: as-needed;
 }
 
 .transparent-textarea .scroll-pane .viewport {
@@ -26,6 +28,68 @@
 
 .transparent-textarea .scroll-pane .content {
   -fx-background-color: transparent;
+}
+
+/* Scrollbar styling for transparent textarea */
+.transparent-textarea .scroll-bar:vertical {
+  -fx-background-color: rgba(0, 0, 0, 0.1);
+  -fx-border-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+  -fx-pref-width: 12;
+  -fx-max-width: 12;
+}
+
+.transparent-textarea .scroll-bar:vertical .track {
+  -fx-background-color: rgba(0, 0, 0, 0.2);
+  -fx-border-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+}
+
+.transparent-textarea .scroll-bar:vertical .track-background {
+  -fx-background-color: rgba(0, 0, 0, 0.2);
+  -fx-border-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+}
+
+.transparent-textarea .scroll-bar:vertical .thumb {
+  -fx-background-color: #000000;
+  -fx-background-insets: 1;
+  -fx-background-radius: 2;
+  -fx-border-color: transparent;
+  -fx-min-height: 20;
+}
+
+.transparent-textarea .scroll-bar:vertical .thumb:hover {
+  -fx-background-color: #333333;
+}
+
+.transparent-textarea .scroll-bar:vertical .thumb:pressed {
+  -fx-background-color: #555555;
+}
+
+.transparent-textarea .scroll-bar:vertical .increment-button,
+.transparent-textarea .scroll-bar:vertical .decrement-button {
+  -fx-background-color: transparent;
+  -fx-border-color: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+  -fx-pref-width: 0;
+  -fx-pref-height: 0;
+  -fx-max-width: 0;
+  -fx-max-height: 0;
+}
+
+.transparent-textarea .scroll-bar:vertical .increment-arrow,
+.transparent-textarea .scroll-bar:vertical .decrement-arrow {
+  -fx-background-color: transparent;
+  -fx-shape: "";
+  -fx-pref-width: 0;
+  -fx-pref-height: 0;
+  -fx-max-width: 0;
+  -fx-max-height: 0;
 }
 
 .transparent-textfield {
