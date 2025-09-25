@@ -17,17 +17,17 @@
       </ImageView>
       <ImageView fx:id="aiWitnessSlide1" fitHeight="459.0" fitWidth="693.0" layoutX="59.0" layoutY="55.0">
          <image>
-            <Image url="@../images/flashback/aiwitslide1.1.png" />
+            <Image url="@../images/flashback/aiwitslide1.png" />
          </image>
       </ImageView>
       <ImageView fx:id="aiWitnessSlide2" fitHeight="465.0" fitWidth="693.0" layoutX="56.0" layoutY="45.0">
          <image>
-            <Image url="@../images/flashback/aiwitslide2.2.png" />
+            <Image url="@../images/flashback/aiwitslide2.png" />
          </image>
       </ImageView>
       <ImageView fx:id="aiWitnessSlide3" fitHeight="459.0" fitWidth="681.0" layoutX="62.0" layoutY="48.0">
          <image>
-            <Image url="@../images/flashback/slide3.3.png" />
+            <Image url="@../images/flashback/aiwitslide3.png" />
          </image>
       </ImageView>
       <Label fx:id="aiWitnessSlideShowTimer" layoutX="863.0" layoutY="36.0" text="5:00" textFill="#05f9f9">
