@@ -24,7 +24,7 @@
       </ImageView>
       <TextFlow layoutX="244.0" layoutY="198.0" prefHeight="171.0" prefWidth="510.0">
          <children>
-            <TextArea fx:id="feedbackArea" editable="false" prefHeight="171.0" prefWidth="509.0" styleClass="transparent-textarea">
+            <TextArea fx:id="feedbackArea" editable="false" prefHeight="171.0" prefWidth="509.0" styleClass="cyan-textarea">
                <font>
                   <Font size="18.0" />
                </font></TextArea>
