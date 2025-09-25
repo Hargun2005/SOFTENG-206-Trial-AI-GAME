@@ -41,16 +41,11 @@
             <Font size="40.0" />
          </font>
       </Label>
-      <Button fx:id="accessDataPacket" layoutX="498.0" layoutY="405.0" mnemonicParsing="false" onAction="#onAccessDataPacket" prefHeight="36.0" prefWidth="214.0" text="ACCESS DATA PACKET">
+      <Button fx:id="accessDataPacket" layoutX="551.0" layoutY="404.0" mnemonicParsing="false" onAction="#onAccessDataPacket" prefHeight="40.0" prefWidth="230.0" text="DECRYPT DATA PACKET">
          <font>
             <Font name="System Bold Italic" size="18.0" />
          </font>
       </Button>
-      <ImageView fitHeight="37.0" fitWidth="39.0" layoutX="441.0" layoutY="405.0">
-         <image>
-            <Image url="@../images/icons/archive.png" />
-         </image>
-      </ImageView>
       <AnchorPane fx:id="llog" layoutX="369.0" layoutY="136.0" prefHeight="356.0" prefWidth="624.0" visible="false">
          <children>
             <ImageView fx:id="logPopup" fitHeight="356.0" fitWidth="624.0" layoutX="-2.0">
@@ -60,5 +55,10 @@
             </ImageView>
          </children>
       </AnchorPane>
+      <TextField fx:id="textInputDataPacket" layoutX="394.0" layoutY="404.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="149.0" promptText="Enter Passkey" style="-fx-border-color: #05f9f9;">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </TextField>
    </children>
 </Pane>

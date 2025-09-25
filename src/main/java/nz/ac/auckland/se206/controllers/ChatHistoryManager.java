@@ -103,7 +103,8 @@ public class ChatHistoryManager {
             + " Witness the balance, and then the moment it was broken.\n\n";
       case "AI Witness":
         return "AI Witness: Displaying the record of my interaction with the Agri-Prime AI. The"
-            + " complete, time-stamped data packet is ready for access.\n\n";
+            + " complete, time-stamped data packet is ready for access, and can be decoded"
+            + " with the passcode #A26GB7.\n\n";
       default:
         return "";
     }

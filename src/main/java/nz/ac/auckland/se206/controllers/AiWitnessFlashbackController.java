@@ -27,6 +27,8 @@ public class AiWitnessFlashbackController implements Initializable {
 
   @FXML private Button accessDataPacket;
 
+  @FXML private TextField textInputDataPacket;
+
   @FXML private AnchorPane llog;
 
   @FXML private Pane aiDefendant;
@@ -38,6 +40,7 @@ public class AiWitnessFlashbackController implements Initializable {
   @FXML private TextField chatInputAiWitness;
 
   private ChatHelper chatHelper;
+  private boolean validatedInput = false;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -135,10 +138,39 @@ public class AiWitnessFlashbackController implements Initializable {
   @FXML
   private void onAccessDataPacket(ActionEvent event) {
     System.out.println("Access Data Packet clicked");
-    // Show the data packet popup
-    llog.setVisible(true);
+    if (!validatedInput) {
+      isValidDataPacketInput();
+    } else {
+      llog.setVisible(true);
+      System.out.println("Data packet popup shown");
+    }
+  }
+
+  @FXML
+  private void onSendInputDataPacket(ActionEvent event) {
+    System.out.println("Data Packet input submitted");
+    if (!validatedInput) {
+      isValidDataPacketInput();
+    }
+  }
+
+  private void isValidDataPacketInput() {
+    String input = textInputDataPacket.getText().trim();
+    String message = "";
+    input.matches("#A26GB7");
+    if (input.matches("#A26GB7")) {
+      System.out.println("Valid input");
+      message = "Valid passcode";
+      validatedInput = true;
+      textInputDataPacket.setVisible(false);
+      accessDataPacket.setText("ACCESS DATA PACKET");
+      llog.setVisible(true);
+    } else {
+      System.out.println("Invalid input");
+      message = "Invalid passcode";
+    }
     if (chatHelper != null) {
-      chatHelper.sendMessage("**ACCESSING DATA PACKET**");
+      chatHelper.sendMessage(message);
     }
   }
 }
