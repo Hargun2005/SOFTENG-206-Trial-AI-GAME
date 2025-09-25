@@ -317,9 +317,9 @@
                   <Image url="@../images/memory/humanmemory/book.gif" />
                </image>
             </ImageView>
-            <Text layoutX="71.0" layoutY="217.0" strokeType="OUTSIDE" strokeWidth="0.0" text="[Thinking....]">
+            <Text fill="WHITE" layoutX="71.0" layoutY="217.0" strokeType="OUTSIDE" strokeWidth="0.0" text="[Thinking....]">
                <font>
-                  <Font size="23.0" />
+                  <Font name="System Bold" size="23.0" />
                </font>
             </Text>
          </children>

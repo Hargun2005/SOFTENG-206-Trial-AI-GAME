@@ -139,6 +139,7 @@ public class HumanWitnessFlashbackController implements Initializable {
     if (!hasInteractedWithPuzzle) {
       hasInteractedWithPuzzle = true;
       if (chatHelper != null) {
+        showLoadingAnimation();
         chatHelper.sendInteractionMessage(
             "Started examining and manipulating the memory dial puzzle");
       }
@@ -166,18 +167,8 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     chatInputHumanWitness.clear();
 
-    // Show loading animation
-    loading.setVisible(true);
-
-    // Hide loading animation after 4 seconds
-    Timeline hideLoadingTimeline =
-        new Timeline(
-            new KeyFrame(
-                Duration.seconds(4),
-                e -> {
-                  loading.setVisible(false);
-                }));
-    hideLoadingTimeline.play();
+    // Show loading animation during API response
+    showLoadingAnimation();
 
     if (chatHelper != null) {
       chatHelper.sendMessage(userMessage);
@@ -279,6 +270,7 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Record this interaction for AI awareness using ChatHelper
     if (chatHelper != null) {
+      showLoadingAnimation();
       chatHelper.sendInteractionMessage(
           "Opened and is reading the letter that was hidden behind the puzzle");
     }
@@ -565,6 +557,7 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Record this interaction for AI awareness using ChatHelper
     if (chatHelper != null) {
+      showLoadingAnimation();
       chatHelper.sendInteractionMessage(
           "Successfully solved the memory dial puzzle, revealing the hidden letter");
     }
@@ -614,6 +607,7 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Record this failed attempt for AI awareness using ChatHelper
     if (chatHelper != null) {
+      showLoadingAnimation();
       chatHelper.sendInteractionMessage(
           "Attempted to solve the memory dial puzzle but the combination was incorrect");
     }
@@ -678,5 +672,24 @@ public class HumanWitnessFlashbackController implements Initializable {
     // Hide feedback message
     orderFeedback.setVisible(false);
     orderFeedback.setText("");
+  }
+
+  /**
+   * Shows the loading animation for 4 seconds to indicate AI is processing a response. Call this
+   * method whenever sending an interaction message to the AI.
+   */
+  private void showLoadingAnimation() {
+    // Show loading animation
+    loading.setVisible(true);
+
+    // Hide loading animation after 1.5 seconds
+    Timeline hideLoadingTimeline =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(1.5),
+                e -> {
+                  loading.setVisible(false);
+                }));
+    hideLoadingTimeline.play();
   }
 }
