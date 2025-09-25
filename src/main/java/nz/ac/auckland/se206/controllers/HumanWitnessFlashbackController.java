@@ -3,6 +3,8 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -16,6 +18,7 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import nz.ac.auckland.se206.ui.animations.GoldenGlowAnimator;
 
 public class HumanWitnessFlashbackController implements Initializable {
@@ -37,6 +40,8 @@ public class HumanWitnessFlashbackController implements Initializable {
   @FXML private AnchorPane openletter;
 
   @FXML private AnchorPane readLetter;
+
+  @FXML private AnchorPane loading;
 
   @FXML private Button openLetter;
 
@@ -160,6 +165,19 @@ public class HumanWitnessFlashbackController implements Initializable {
     }
 
     chatInputHumanWitness.clear();
+
+    // Show loading animation
+    loading.setVisible(true);
+
+    // Hide loading animation after 4 seconds
+    Timeline hideLoadingTimeline =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(4),
+                e -> {
+                  loading.setVisible(false);
+                }));
+    hideLoadingTimeline.play();
 
     if (chatHelper != null) {
       chatHelper.sendMessage(userMessage);
