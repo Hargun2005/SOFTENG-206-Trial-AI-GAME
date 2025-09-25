@@ -5,7 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.TextArea;
 
 public class VerdictController implements Initializable {
 
@@ -13,7 +13,7 @@ public class VerdictController implements Initializable {
   @FXML private Button buttonGuilty;
   @FXML private Button buttonNotGuilty;
   @FXML private Label timerVerdict;
-  @FXML private TextField chatInputVerdict;
+  @FXML private TextArea chatInputVerdict;
 
   private Timeline verdictTimer;
   private int timeLeft = 60;
