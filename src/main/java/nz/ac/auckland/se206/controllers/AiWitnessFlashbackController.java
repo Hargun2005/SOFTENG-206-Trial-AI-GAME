@@ -39,6 +39,8 @@ public class AiWitnessFlashbackController implements Initializable {
 
   @FXML private TextField chatInputAiWitness;
 
+  @FXML private AnchorPane loading;
+
   private ChatHelper chatHelper;
   private boolean validatedInput = false;
 
@@ -46,6 +48,9 @@ public class AiWitnessFlashbackController implements Initializable {
   public void initialize(URL location, ResourceBundle resources) {
     // Register the timer label with the global timer manager
     GlobalTimerManager.getInstance().registerTimerLabel(timerAiDefendant);
+
+    // Register loading pane with global loading manager
+    GlobalLoadingManager.getInstance().registerLoadingPane(loading);
 
     // Set up click handler for the main pane to hide popup when clicking outside
     aiDefendant.setOnMouseClicked(this::handleMainPaneClick);

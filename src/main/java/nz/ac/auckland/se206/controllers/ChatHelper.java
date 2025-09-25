@@ -180,6 +180,9 @@ public class ChatHelper {
     // Save the updated chat display immediately
     ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
 
+    // Start tracking the request for global loading animation
+    GlobalLoadingManager.getInstance().startRequest();
+
     sendMessageAsync(userMessage);
   }
 
@@ -216,6 +219,9 @@ public class ChatHelper {
 
             // Save the updated chat display
             ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+
+            // Complete the request to hide loading animation if visible
+            GlobalLoadingManager.getInstance().completeRequest();
           }
 
           @Override
@@ -225,6 +231,9 @@ public class ChatHelper {
 
             // Save the updated chat display even with error
             ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+
+            // Complete the request to hide loading animation if visible
+            GlobalLoadingManager.getInstance().completeRequest();
           }
         };
 
@@ -264,6 +273,9 @@ public class ChatHelper {
 
     // Save the updated chat display
     ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+
+    // Start tracking the request for global loading animation
+    GlobalLoadingManager.getInstance().startRequest();
 
     // Send as a regular message to the AI so they can respond
     sendMessageAsync("[INTERACTION] " + interactionMessage);

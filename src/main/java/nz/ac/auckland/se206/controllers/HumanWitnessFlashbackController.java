@@ -3,8 +3,6 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,7 +16,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import nz.ac.auckland.se206.ui.animations.GoldenGlowAnimator;
 
 public class HumanWitnessFlashbackController implements Initializable {
@@ -106,6 +103,9 @@ public class HumanWitnessFlashbackController implements Initializable {
     // Register the timer label with the global timer manager
     GlobalTimerManager.getInstance().registerTimerLabel(timerHumanWit);
 
+    // Register loading pane with global loading manager
+    GlobalLoadingManager.getInstance().registerLoadingPane(loading);
+
     // Initialize chat functionality
     try {
       // Start tracking this character's flashback for shared knowledge
@@ -139,7 +139,6 @@ public class HumanWitnessFlashbackController implements Initializable {
     if (!hasInteractedWithPuzzle) {
       hasInteractedWithPuzzle = true;
       if (chatHelper != null) {
-        showLoadingAnimation();
         chatHelper.sendInteractionMessage(
             "Started examining and manipulating the memory dial puzzle");
       }
@@ -166,9 +165,6 @@ public class HumanWitnessFlashbackController implements Initializable {
     }
 
     chatInputHumanWitness.clear();
-
-    // Show loading animation during API response
-    showLoadingAnimation();
 
     if (chatHelper != null) {
       chatHelper.sendMessage(userMessage);
@@ -270,7 +266,6 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Record this interaction for AI awareness using ChatHelper
     if (chatHelper != null) {
-      showLoadingAnimation();
       chatHelper.sendInteractionMessage(
           "Opened and is reading the letter that was hidden behind the puzzle");
     }
@@ -557,7 +552,6 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Record this interaction for AI awareness using ChatHelper
     if (chatHelper != null) {
-      showLoadingAnimation();
       chatHelper.sendInteractionMessage(
           "Successfully solved the memory dial puzzle, revealing the hidden letter");
     }
@@ -607,7 +601,6 @@ public class HumanWitnessFlashbackController implements Initializable {
 
     // Record this failed attempt for AI awareness using ChatHelper
     if (chatHelper != null) {
-      showLoadingAnimation();
       chatHelper.sendInteractionMessage(
           "Attempted to solve the memory dial puzzle but the combination was incorrect");
     }
@@ -672,24 +665,5 @@ public class HumanWitnessFlashbackController implements Initializable {
     // Hide feedback message
     orderFeedback.setVisible(false);
     orderFeedback.setText("");
-  }
-
-  /**
-   * Shows the loading animation for 4 seconds to indicate AI is processing a response. Call this
-   * method whenever sending an interaction message to the AI.
-   */
-  private void showLoadingAnimation() {
-    // Show loading animation
-    loading.setVisible(true);
-
-    // Hide loading animation after 1.5 seconds
-    Timeline hideLoadingTimeline =
-        new Timeline(
-            new KeyFrame(
-                Duration.seconds(1.5),
-                e -> {
-                  loading.setVisible(false);
-                }));
-    hideLoadingTimeline.play();
   }
 }
