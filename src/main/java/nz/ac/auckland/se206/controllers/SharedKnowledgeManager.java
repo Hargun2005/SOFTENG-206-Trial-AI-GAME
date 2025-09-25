@@ -80,9 +80,12 @@ public class SharedKnowledgeManager {
 
   /** Records a significant conversation exchange during a flashback */
   public void recordFlashbackExchange(String speaker, String message, String context) {
+    // Only record if we are currently in a flashback
     if (currentFlashbackCharacter != null && !message.trim().isEmpty()) {
+      // Create a new knowledge item and add to pending list
       KnowledgeItem knowledge = new KnowledgeItem(speaker, message, currentFlashbackCharacter);
       pendingKnowledge.add(knowledge);
+      // Debug output
       System.out.println(
           "SharedKnowledge: Recorded exchange from "
               + speaker
@@ -101,6 +104,7 @@ public class SharedKnowledgeManager {
       return "";
     }
 
+    // Format the knowledge into a readable context block
     StringBuilder context = new StringBuilder();
     context.append(
         "\n\n[BACKGROUND KNOWLEDGE - You are aware of the following from other conversations:]");
@@ -110,6 +114,7 @@ public class SharedKnowledgeManager {
       groupedBySource.computeIfAbsent(item.getSourceCharacter(), k -> new ArrayList<>()).add(item);
     }
 
+    // Add each source character's knowledge
     for (Map.Entry<String, List<KnowledgeItem>> entry : groupedBySource.entrySet()) {
       context.append(String.format("\n\nFrom %s's conversation:", entry.getKey()));
       for (KnowledgeItem item : entry.getValue()) {
@@ -117,6 +122,7 @@ public class SharedKnowledgeManager {
       }
     }
 
+    // Final note to indicate how to use this knowledge
     context.append(
         "\n\n"
             + "[You can reference this information naturally in your responses, as if you overheard"
@@ -132,6 +138,7 @@ public class SharedKnowledgeManager {
       return "No additional information from other conversations at this time.";
     }
 
+    // Format the knowledge into a readable content block
     StringBuilder content = new StringBuilder();
     Map<String, List<KnowledgeItem>> groupedBySource = new HashMap<>();
 
@@ -139,6 +146,7 @@ public class SharedKnowledgeManager {
       groupedBySource.computeIfAbsent(item.getSourceCharacter(), k -> new ArrayList<>()).add(item);
     }
 
+    // Add each source character's knowledge
     for (Map.Entry<String, List<KnowledgeItem>> entry : groupedBySource.entrySet()) {
       if (content.length() > 0) {
         content.append("\n\n");
@@ -148,12 +156,14 @@ public class SharedKnowledgeManager {
       for (KnowledgeItem item : entry.getValue()) {
         content.append(String.format("\n• %s: \"%s\"", item.getSpeaker(), item.getMessage()));
       }
+      // Append context for use
       content.append(
           "\n\n"
               + "You can reference this information naturally in your responses, as you were able"
               + " to overhear or become aware of these exchanges.");
     }
 
+    // Debug output
     System.out.println("=== SHARED KNOWLEDGE DEBUG ===");
     System.out.println("Character: " + characterName);
     System.out.println("Knowledge items: " + (knowledge != null ? knowledge.size() : 0));
@@ -192,9 +202,10 @@ public class SharedKnowledgeManager {
       System.out.println("SharedKnowledge: No pending knowledge to distribute");
       return;
     }
-
+    // For simplicity, assume we have a fixed list of all characters in the game
     List<String> allCharacters = List.of("AI Defendant", "Human Witness", "AI Witness");
 
+    // Distribute knowledge to all characters except the one whose flashback just ended
     System.out.println(
         "SharedKnowledge: Distributing "
             + pendingKnowledge.size()
@@ -210,7 +221,7 @@ public class SharedKnowledgeManager {
         awarenessMap
             .computeIfAbsent(characterName, k -> new ArrayList<>())
             .add(currentFlashbackCharacter);
-
+        // Debug output
         System.out.println(
             "SharedKnowledge: Distributed "
                 + pendingKnowledge.size()

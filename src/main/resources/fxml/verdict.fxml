@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
@@ -42,12 +41,12 @@
             <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
          </padding>
       </TextArea>
-      <Button fx:id="buttonNotGuilty" layoutX="487.0" layoutY="193.0" mnemonicParsing="false" onAction="#onNotGuilty" prefHeight="48.0" prefWidth="166.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="NOT GUILTY" textFill="#05f9f9">
+      <Button fx:id="buttonNotGuilty" layoutX="487.0" layoutY="193.0" mnemonicParsing="false" onAction="#onPressNotGuilty" prefHeight="48.0" prefWidth="166.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="NOT GUILTY" textFill="#05f9f9">
          <font>
             <Font size="21.0" />
          </font>
       </Button>
-      <Button fx:id="buttonGuilty" layoutX="341.0" layoutY="193.0" mnemonicParsing="false" onAction="#onGuilty" prefHeight="51.0" prefWidth="121.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="GUILTY" textFill="#05f9f9">
+      <Button fx:id="buttonGuilty" layoutX="341.0" layoutY="193.0" mnemonicParsing="false" onAction="#onPressGuilty" prefHeight="51.0" prefWidth="121.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="GUILTY" textFill="#05f9f9">
          <font>
             <Font size="21.0" />
          </font>

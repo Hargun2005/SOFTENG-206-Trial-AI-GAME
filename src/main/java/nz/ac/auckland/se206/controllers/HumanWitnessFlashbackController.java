@@ -154,13 +154,14 @@ public class HumanWitnessFlashbackController implements Initializable {
    */
   @FXML
   private void onSendMessageHumanWitness(ActionEvent event) {
+    // Get the user's message and trim whitespace
     String userMessage = chatInputHumanWitness.getText().trim();
     if (userMessage.isEmpty()) {
       return;
     }
-
+    // Clear the input field immediately for better UX
     chatInputHumanWitness.clear();
-
+    // Send the message via ChatHelper
     if (chatHelper != null) {
       chatHelper.sendMessage(userMessage);
     }
@@ -394,7 +395,7 @@ public class HumanWitnessFlashbackController implements Initializable {
   }
 
   @FXML
-  private void onDIal4Up(ActionEvent event) {
+  private void onDial4Up(ActionEvent event) {
     System.out.println("Dial 4 Up clicked");
     recordPuzzleInteraction(); // Record that player is interacting with puzzle
     animateButtonClick(dial4Up);
@@ -568,7 +569,7 @@ public class HumanWitnessFlashbackController implements Initializable {
         new javafx.animation.KeyFrame(
             javafx.util.Duration.seconds(1.5), // 1.5 second delay
             e -> {
-              // Hide feedback
+              // Hides the feedback
               hideAllFeedback();
 
               // Permanently hide dial puzzle for this session since it's solved

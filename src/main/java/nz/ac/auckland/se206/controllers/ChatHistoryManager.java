@@ -93,6 +93,7 @@ public class ChatHistoryManager {
    * @return the permanent intro message for the character
    */
   private String getPermanentIntroMessage(String characterName) {
+    // Define permanent intro messages for each character
     switch (characterName) {
       case "AI Defendant":
         return "AI Defendant: The core of the incident is displayed. A critical threat required a"

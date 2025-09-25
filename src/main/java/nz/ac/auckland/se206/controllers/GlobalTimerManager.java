@@ -110,6 +110,7 @@ public class GlobalTimerManager {
 
   /** Sets up the timer with a 1-second interval. */
   private void initializeTimer() {
+    // Create a timeline that increments every second
     timeline =
         new Timeline(
             new KeyFrame(
@@ -123,6 +124,7 @@ public class GlobalTimerManager {
                     handleTimeUp();
                   }
                 }));
+    // set to run indefinitely until stopped
     timeline.setCycleCount(Timeline.INDEFINITE);
   }
 

@@ -57,7 +57,7 @@ public class VerdictController implements Initializable {
   }
 
   @FXML
-  public void onGuilty(javafx.event.ActionEvent event) {
+  public void onPressGuilty(javafx.event.ActionEvent event) {
     isGuilty = true;
     isNotGuilty = false;
     buttonGuilty.setDisable(true);
@@ -65,7 +65,7 @@ public class VerdictController implements Initializable {
   }
 
   @FXML
-  public void onNotGuilty(javafx.event.ActionEvent event) {
+  public void onPressNotGuilty(javafx.event.ActionEvent event) {
     isGuilty = false;
     isNotGuilty = true;
     buttonNotGuilty.setDisable(true);

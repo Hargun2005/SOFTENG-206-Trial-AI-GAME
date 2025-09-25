@@ -89,14 +89,19 @@ public class AiWitnessFlashbackController implements Initializable {
     if (userMessage.isEmpty()) {
       return;
     }
-
+    // Clear input field immediately for better UX
     chatInputAiWitness.clear();
-
+    // Send the message via ChatHelper
     if (chatHelper != null) {
       chatHelper.sendMessage(userMessage);
     }
   }
 
+  /**
+   * Handles navigating back to the main scene from the AI Witness flashback.
+   *
+   * @param event the action event triggered when the user clicks the "Go Back" button
+   */
   @FXML
   private void onGoBackAiWit(ActionEvent event) {
     System.out.println("Go Back from AI Witness clicked");
@@ -127,7 +132,7 @@ public class AiWitnessFlashbackController implements Initializable {
       Scene scene = new Scene(root);
       stage.setScene(scene);
       stage.show();
-
+      // Debug message
       System.out.println("Successfully navigated back to main page");
     } catch (IOException e) {
       System.err.println("Failed to load main page: " + e.getMessage());
@@ -135,40 +140,64 @@ public class AiWitnessFlashbackController implements Initializable {
     }
   }
 
+  /**
+   * Handles showing the data packet popup when the "Decrypt Data Packet/Access Data Packet" button
+   * is clicked.
+   *
+   * @param event
+   */
   @FXML
   private void onAccessDataPacket(ActionEvent event) {
+    // Debug message
     System.out.println("Access Data Packet clicked");
+    // If the input has not been validated, check it
     if (!validatedInput) {
       isValidDataPacketInput();
     } else {
+      // If already validated, just show the popup
       llog.setVisible(true);
       System.out.println("Data packet popup shown");
     }
   }
 
+  /**
+   * Handles validating the data packet input when the user submits it by pressing enter in the text
+   * box.
+   *
+   * @param event the action event triggered when the user submits the input by pressing enter
+   */
   @FXML
   private void onSendInputDataPacket(ActionEvent event) {
+    // Debug message
     System.out.println("Data Packet input submitted");
+    // If not yet validated, check the input
     if (!validatedInput) {
       isValidDataPacketInput();
     }
   }
 
+  /** Validates the data packet input against the expected passcode. */
   private void isValidDataPacketInput() {
+    // Get and trim the input
     String input = textInputDataPacket.getText().trim();
     String message = "";
-    input.matches("#A26GB7");
+    // Check against the expected passcode
     if (input.matches("#A26GB7")) {
+      // Debug message
       System.out.println("Valid input");
+      // Update state to reflect successful validation
       message = "Valid passcode";
       validatedInput = true;
       textInputDataPacket.setVisible(false);
       accessDataPacket.setText("ACCESS DATA PACKET");
       llog.setVisible(true);
     } else {
+      // Debug Message
       System.out.println("Invalid input");
+      // Tell LLM the input was invalid
       message = "Invalid passcode";
     }
+    // Send the message via ChatHelper
     if (chatHelper != null) {
       chatHelper.sendMessage(message);
     }

@@ -66,14 +66,16 @@ public class MainController implements Initializable {
    * This method should be called whenever returning from a character interaction.
    */
   public void checkAndEnableVerdictButton() {
+    // Check that all three characters have been interacted with
     boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
     boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
     boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
-
+    // Enable the verdict button if all three have been interacted with
     if (aiDefendantInteracted && aiWitnessInteracted && humanWitnessInteracted) {
       verdictButton.setDisable(false);
       System.out.println("All characters interacted with - Verdict button enabled!");
     } else {
+      // Disable the verdict button if not all have been interacted with
       verdictButton.setDisable(true);
       System.out.println("Not all characters interacted with - Verdict button disabled");
     }
@@ -89,11 +91,18 @@ public class MainController implements Initializable {
     System.out.println("Verdict button state update requested");
   }
 
+  /**
+   * Handles the sound button click to toggle background music on and off.
+   *
+   * @param event the action event triggered by clicking the sound button
+   */
   @FXML
   private void onSoundButton(ActionEvent event) {
+    // Only toggle if mediaPlayer is initialized
     if (mediaPlayer == null) {
       return;
     }
+    // Toggle sound state
     if (mediaPlayer.getStatus() == javafx.scene.media.MediaPlayer.Status.PLAYING) {
       mediaPlayer.pause();
       soundOn.setVisible(false);
