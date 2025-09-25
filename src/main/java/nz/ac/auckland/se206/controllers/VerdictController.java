@@ -6,6 +6,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.input.KeyCode;
 
 public class VerdictController implements Initializable {
 
@@ -27,6 +28,17 @@ public class VerdictController implements Initializable {
 
     // Initialize new 60-second timer
     initializeTimer();
+
+    // Add Enter key handler for TextArea to submit verdict
+    chatInputVerdict.setOnKeyPressed(
+        event -> {
+          if (event.getCode() == KeyCode.ENTER && !event.isShiftDown()) {
+            // Prevent the Enter from adding a new line
+            event.consume();
+            // Trigger the same action as the send button
+            endTheGame(chatInputVerdict);
+          }
+        });
 
     // Set the userdata to this controller so that the global timer manager can access it
     // when switching to the verdict scene
