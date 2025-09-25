@@ -121,6 +121,8 @@ public class FeedbackController {
     MainController.hasShownHumanWitnessSlideshow = false;
     MainController.hasShownAiDefendantSlideshow = false;
     MainController.hasShownAiWitnessSlideshow = false;
+    // Reset all puzzle states for the new game in human mechanisim
+    GameSession.getInstance().resetSession();
     try {
       Parent root = FXMLLoader.load(getClass().getResource("/fxml/startgame.fxml"));
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
