@@ -5,7 +5,8 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextField;
+import javafx.scene.control.TextArea;
+import javafx.scene.input.KeyCode;
 
 public class VerdictController implements Initializable {
 
@@ -13,7 +14,7 @@ public class VerdictController implements Initializable {
   @FXML private Button buttonGuilty;
   @FXML private Button buttonNotGuilty;
   @FXML private Label timerVerdict;
-  @FXML private TextField chatInputVerdict;
+  @FXML private TextArea chatInputVerdict;
 
   private Timeline verdictTimer;
   private int timeLeft = 60;
@@ -27,6 +28,23 @@ public class VerdictController implements Initializable {
 
     // Initialize new 60-second timer
     initializeTimer();
+
+    // Add Enter key handler for TextArea to submit verdict
+    chatInputVerdict.setOnKeyPressed(
+        event -> {
+          if (event.getCode() == KeyCode.ENTER && !event.isShiftDown()) {
+            // Only submit if there's text and a verdict has been selected
+            if (!chatInputVerdict.getText().trim().isEmpty() && (isGuilty || isNotGuilty)) {
+              // Prevent the Enter from adding a new line
+              event.consume();
+              // Trigger the same action as the send button
+              endTheGame(chatInputVerdict);
+            } else {
+              // Prevent the Enter from adding a new line even when not submitting
+              event.consume();
+            }
+          }
+        });
 
     // Set the userdata to this controller so that the global timer manager can access it
     // when switching to the verdict scene

@@ -1,0 +1,37 @@
+/* Cyan-styled textarea for winner/lose screens */
+.cyan-textarea {
+  background-color: transparent;
+  -fx-background-color: transparent;
+  -fx-control-inner-background: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+  border-color: #05f9f9;
+  -fx-border-color: #05f9f9;
+  border-width: 2px;
+  -fx-border-width: 2px;
+  -fx-text-fill: #05f9f9;
+  -fx-prompt-text-fill: #05f9f9;
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
+  -fx-text-box-border: transparent;
+}
+
+.cyan-textarea .content {
+  background-color: transparent;
+  -fx-background-color: transparent;
+}
+
+.cyan-textarea .scroll-pane {
+  background-color: transparent;
+  -fx-background-color: transparent;
+}
+
+.cyan-textarea .scroll-pane .viewport {
+  background-color: transparent;
+  -fx-background-color: transparent;
+}
+
+.cyan-textarea .scroll-pane .content {
+  background-color: transparent;
+  -fx-background-color: transparent;
+}
