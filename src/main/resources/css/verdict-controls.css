@@ -1,0 +1,50 @@
+/* Rounded TextArea with glowing cyan border for verdict screen */
+.verdict-textarea {
+  -fx-control-inner-background: #081a1f;
+
+  background-color: #081a1f;
+  -fx-background-color: #081a1f;
+  border-color: #05f9f9;
+  -fx-border-color: #05f9f9;
+  border-width: 5px;
+  -fx-border-width: 5;
+  -fx-background-radius: 20;
+  -fx-border-radius: 20;
+  border-radius: 20px;
+  -fx-background-insets: 5;
+  -fx-text-fill: #05f9f9;
+  -fx-prompt-text-fill: #05f9f9;
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
+  -fx-text-box-border: transparent;
+  -fx-border-insets: 0;
+  -fx-effect: dropshadow(gaussian, #00ffff, 20, 0.5, 0, 0);
+}
+
+.verdict-textarea .content {
+  background-color: #081a1f;
+  -fx-background-color: #081a1f;
+  -fx-background-radius: 15;
+  -fx-background-insets: 0;
+}
+
+.verdict-textarea .scroll-pane {
+  background-color: #081a1f;
+  -fx-background-color: #081a1f;
+  -fx-background-radius: 15;
+  -fx-background-insets: 0;
+}
+
+.verdict-textarea .scroll-pane .viewport {
+  background-color: #081a1f;
+  -fx-background-color: #081a1f;
+  -fx-background-radius: 15;
+  -fx-background-insets: 0;
+}
+
+.verdict-textarea .scroll-pane .content {
+  background-color: #081a1f;
+  -fx-background-color: #081a1f;
+  -fx-background-radius: 15;
+  -fx-background-insets: 0;
+}

@@ -1,0 +1,15 @@
+/* Main CSS file that imports all component-specific stylesheets */
+
+/* Import all control stylesheets */
+@import "transparent-controls.css";
+@import "cyan-controls.css";
+@import "verdict-controls.css";
+
+/* 
+ * This file serves as the main entry point for all CSS styles.
+ * Individual component styles are organized in separate files:
+ * 
+ * - transparent-controls.css: Transparent textareas and textfields
+ * - cyan-controls.css: Cyan-themed controls for feedback screens
+ * - verdict-controls.css: Special rounded controls for verdict screen
+ */
