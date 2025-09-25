@@ -33,10 +33,16 @@ public class VerdictController implements Initializable {
     chatInputVerdict.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER && !event.isShiftDown()) {
-            // Prevent the Enter from adding a new line
-            event.consume();
-            // Trigger the same action as the send button
-            endTheGame(chatInputVerdict);
+            // Only submit if there's text and a verdict has been selected
+            if (!chatInputVerdict.getText().trim().isEmpty() && (isGuilty || isNotGuilty)) {
+              // Prevent the Enter from adding a new line
+              event.consume();
+              // Trigger the same action as the send button
+              endTheGame(chatInputVerdict);
+            } else {
+              // Prevent the Enter from adding a new line even when not submitting
+              event.consume();
+            }
           }
         });
 
