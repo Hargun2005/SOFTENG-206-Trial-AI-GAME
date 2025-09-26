@@ -26,38 +26,26 @@ import javafx.stage.Stage;
 
 public class AiDefendantFlashbackController implements Initializable {
 
-  @FXML private Button sendMessageAiDefendant;
-
-  @FXML private Button goBackAidDef;
-
-  @FXML private Button viewRiskAssesment;
-
-  @FXML private AnchorPane riskAssessmentPopup;
-
-  @FXML private Pane aiDefendant;
-
-  @FXML private Label timerAiDefendant;
-
-  @FXML private TextArea chatAreaAiDefendant;
-
-  @FXML private TextField chatInputAiDefendant;
-
-  @FXML private AnchorPane loading;
-
-  @FXML private Slider protocolSlider;
-
-  @FXML private Slider riskSlider;
-
-  @FXML private Slider threatSlider;
-
-  @FXML private ImageView decisionMatrix;
-
-  private ChatHelper chatHelper;
-
   private static final double CORRECT_THREAT_VALUE = 90.0;
   private static final double CORRECT_RISK_VALUE = 10.0;
   private static final double CORRECT_PROTOCOL_VALUE = 0.0;
   private static final String DEFAULT_ACCENT = "";
+
+  @FXML private Button sendMessageAiDefendant;
+  @FXML private Button goBackAidDef;
+  @FXML private Button viewRiskAssesment;
+  @FXML private AnchorPane riskAssessmentPopup;
+  @FXML private Pane aiDefendant;
+  @FXML private Label timerAiDefendant;
+  @FXML private TextArea chatAreaAiDefendant;
+  @FXML private TextField chatInputAiDefendant;
+  @FXML private AnchorPane loading;
+  @FXML private Slider protocolSlider;
+  @FXML private Slider riskSlider;
+  @FXML private Slider threatSlider;
+  @FXML private ImageView decisionMatrix;
+
+  private ChatHelper chatHelper;
   private boolean hasInteractedWithSliders = false;
   private boolean announcedAssessmentOnce = false;
   private boolean puzzleSolvedAnnounced = false;
