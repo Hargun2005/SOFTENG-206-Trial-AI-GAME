@@ -6,14 +6,6 @@ package nz.ac.auckland.se206.controllers;
  * navigating between different scenes.
  */
 public class GameSession {
-  private static GameSession instance;
-
-  // Puzzle states
-  private boolean humanMemoryPuzzleSolved = false;
-
-  // Private constructor to prevent instantiation
-  private GameSession() {}
-
   /**
    * Gets the singleton instance of the GameSession.
    *
@@ -25,6 +17,15 @@ public class GameSession {
     }
     return instance;
   }
+
+  // === Static fields ===
+  private static GameSession instance;
+
+  // Puzzle states
+  private boolean humanMemoryPuzzleSolved = false;
+
+  // Private constructor to prevent instantiation
+  private GameSession() {}
 
   /**
    * Checks if the human memory puzzle has been solved in this session.

@@ -31,6 +31,7 @@ public class AiDefendantSlideshowController {
   }
 
   private void setSlideVisible(int slideNumber) {
+    // Show only the specified slide, hide others
     aiDefendantSlide1.setVisible(slideNumber == 1);
     aiDefendantSlide2.setVisible(slideNumber == 2);
     aiDefendantSlide3.setVisible(slideNumber == 3);
@@ -38,6 +39,7 @@ public class AiDefendantSlideshowController {
   }
 
   public void startSlideshow(Runnable onFinished) {
+    // Store the callback to be invoked when the slideshow finishes
     this.onSlideshowFinished = onFinished;
     setSlideVisible(1);
   }

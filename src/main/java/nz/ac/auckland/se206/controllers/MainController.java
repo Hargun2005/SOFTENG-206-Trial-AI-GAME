@@ -16,6 +16,16 @@ import javafx.stage.Stage;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
+  /**
+   * Static method to update verdict button state when returning from character interactions. This
+   * can be called from other controllers without needing a reference to MainController.
+   */
+  public static void updateVerdictButtonState() {
+    // This method can be called from other controllers to trigger a check
+    // The actual implementation will be handled by the MainController instance
+    System.out.println("Verdict button state update requested");
+  }
+
   @FXML private Button verdictButton;
   @FXML private Button soundButton;
   @FXML private javafx.scene.image.ImageView soundOn;
@@ -79,16 +89,6 @@ public class MainController implements Initializable {
       verdictButton.setDisable(true);
       System.out.println("Not all characters interacted with - Verdict button disabled");
     }
-  }
-
-  /**
-   * Static method to update verdict button state when returning from character interactions. This
-   * can be called from other controllers without needing a reference to MainController.
-   */
-  public static void updateVerdictButtonState() {
-    // This method can be called from other controllers to trigger a check
-    // The actual implementation will be handled by the MainController instance
-    System.out.println("Verdict button state update requested");
   }
 
   /**
