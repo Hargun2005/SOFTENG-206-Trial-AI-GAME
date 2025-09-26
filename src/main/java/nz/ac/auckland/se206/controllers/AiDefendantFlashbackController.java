@@ -26,6 +26,16 @@ import javafx.stage.Stage;
 
 public class AiDefendantFlashbackController implements Initializable {
 
+  /** Listener that reacts to slider value changes and triggers validation and visuals. */
+  private class SliderChangeListener implements ChangeListener<Number> {
+    @Override
+    public void changed(ObservableValue<? extends Number> obs, Number o, Number n) {
+      recordSliderInteraction();
+      updateSliderColours();
+      validateSliderValues();
+    }
+  }
+
   private static final double CORRECT_THREAT_VALUE = 90.0;
   private static final double CORRECT_RISK_VALUE = 10.0;
   private static final double CORRECT_PROTOCOL_VALUE = 0.0;
@@ -146,16 +156,6 @@ public class AiDefendantFlashbackController implements Initializable {
             });
 
     updateSliderColours();
-  }
-
-  /** Listener that reacts to slider value changes and triggers validation and visuals. */
-  private class SliderChangeListener implements ChangeListener<Number> {
-    @Override
-    public void changed(ObservableValue<? extends Number> obs, Number o, Number n) {
-      recordSliderInteraction();
-      updateSliderColours();
-      validateSliderValues();
-    }
   }
 
   /** Records the first interaction with sliders and informs the chat helper once. */
