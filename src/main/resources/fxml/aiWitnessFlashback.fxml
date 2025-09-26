@@ -11,7 +11,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiWitnessFlashbackController">
+<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/transparent-controls.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiWitnessFlashbackController">
    <children>
       <ImageView fitHeight="600.0" fitWidth="1000.0">
          <image>
@@ -19,8 +19,8 @@
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="450.0" layoutX="21.0" layoutY="61.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="335.0" />
-      <TextArea fx:id="chatAreaAiWitness" layoutX="36.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9;" />
-      <TextField fx:id="chatInputAiWitness" layoutX="36.0" layoutY="449.0" onAction="#onSendMessageAiWitness" prefHeight="43.0" prefWidth="222.0" style="-fx-border-color: #05f9f9;" />
+      <TextArea fx:id="chatAreaAiWitness" layoutX="36.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" styleClass="transparent-textarea" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" />
+      <TextField fx:id="chatInputAiWitness" layoutX="36.0" layoutY="449.0" onAction="#onSendMessageAiWitness" prefHeight="43.0" prefWidth="222.0" styleClass="transparent-textfield" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" />
       <Button fx:id="sendMessageAiWitness" layoutX="267.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessageAiWitness" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
          <font>
             <Font size="18.0" />
@@ -55,7 +55,7 @@
             </ImageView>
          </children>
       </AnchorPane>
-      <TextField fx:id="textInputDataPacket" layoutX="394.0" layoutY="404.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="149.0" promptText="Enter Passkey" style="-fx-border-color: #05f9f9;">
+      <TextField fx:id="textInputDataPacket" layoutX="394.0" layoutY="404.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="149.0" promptText="Enter Passkey" styleClass="transparent-textfield" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9; -fx-prompt-text-fill: #05f9f9;">
          <font>
             <Font size="18.0" />
          </font>
