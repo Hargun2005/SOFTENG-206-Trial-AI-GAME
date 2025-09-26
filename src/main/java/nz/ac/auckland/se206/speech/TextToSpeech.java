@@ -135,7 +135,9 @@ public class TextToSpeech {
     String filename;
     // Increment the counter until a unique filename is found
     do {
-      filename = "newAudio" + counter + ".mp3";
+      StringBuilder sb = new StringBuilder();
+      sb.append("newAudio").append(counter).append(".mp3");
+      filename = sb.toString();
       counter++;
     } while (Files.exists(soundsDir.resolve(filename)));
 
