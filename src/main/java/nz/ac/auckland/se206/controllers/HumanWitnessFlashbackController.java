@@ -38,6 +38,8 @@ public class HumanWitnessFlashbackController implements Initializable {
 
   @FXML private AnchorPane readLetter;
 
+  @FXML private AnchorPane loading;
+
   @FXML private Button openLetter;
 
   @FXML private Button readLetterButton;
@@ -100,6 +102,9 @@ public class HumanWitnessFlashbackController implements Initializable {
   public void initialize(URL location, ResourceBundle resources) {
     // Register the timer label with the global timer manager
     GlobalTimerManager.getInstance().registerTimerLabel(timerHumanWit);
+
+    // Register loading pane with global loading manager
+    GlobalLoadingManager.getInstance().registerLoadingPane(loading);
 
     // Initialize chat functionality
     try {
