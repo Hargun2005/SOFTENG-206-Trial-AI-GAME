@@ -31,10 +31,9 @@ public class HumanWitnessSlideshowController {
   }
 
   private void setSlideVisible(int slideNumber) {
-    humanWitnessSlide1.setVisible(slideNumber == 1);
-    humanWitnessSlide2.setVisible(slideNumber == 2);
-    humanWitnessSlide3.setVisible(slideNumber == 3);
-    currentSlide = slideNumber;
+    currentSlide =
+        SlideshowUtils.setSlideVisible(
+            humanWitnessSlide1, humanWitnessSlide2, humanWitnessSlide3, slideNumber);
   }
 
   public void startSlideshow(Runnable onFinished) {
