@@ -3,6 +3,9 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.application.Platform;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -12,8 +15,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.Slider;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
@@ -39,7 +44,23 @@ public class AiDefendantFlashbackController implements Initializable {
 
   @FXML private AnchorPane loading;
 
+  @FXML private Slider protocol_slider;
+
+  @FXML private Slider risk_slider;
+
+  @FXML private Slider threat_slider;
+
+  @FXML private ImageView decision_matrix;
+
   private ChatHelper chatHelper;
+
+  private static final double CORRECT_THREAT_VALUE = 90.0;
+  private static final double CORRECT_RISK_VALUE = 10.0;
+  private static final double CORRECT_PROTOCOL_VALUE = 0.0;
+  private static final String DEFAULT_ACCENT = "";
+  private boolean hasInteractedWithSliders = false;
+  private boolean announcedAssessmentOnce = false;
+  private boolean puzzleSolvedAnnounced = false;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -58,6 +79,10 @@ public class AiDefendantFlashbackController implements Initializable {
           event.consume(); // Consume the event so it doesn't bubble up to the main pane
         });
 
+    if (protocol_slider != null && risk_slider != null && threat_slider != null) {
+      initializeSliders();
+    }
+
     // Initialize chat functionality
     try {
 
@@ -73,10 +98,179 @@ public class AiDefendantFlashbackController implements Initializable {
     }
   }
 
+  private void initializeSliders() {
+    protocol_slider.setMin(0);
+    protocol_slider.setMax(100);
+    protocol_slider.setValue(50);
+    protocol_slider.setBlockIncrement(10);
+    protocol_slider.setSnapToTicks(true);
+    protocol_slider.setMajorTickUnit(10);
+    protocol_slider.setMinorTickCount(0);
+
+    risk_slider.setMin(0);
+    risk_slider.setMax(100);
+    risk_slider.setValue(50);
+    risk_slider.setBlockIncrement(10);
+    risk_slider.setSnapToTicks(true);
+    risk_slider.setMajorTickUnit(10);
+    risk_slider.setMinorTickCount(0);
+
+    threat_slider.setMin(0);
+    threat_slider.setMax(100);
+    threat_slider.setValue(50);
+    threat_slider.setBlockIncrement(10);
+    threat_slider.setSnapToTicks(true);
+    threat_slider.setMajorTickUnit(10);
+    threat_slider.setMinorTickCount(0);
+
+    ChangeListener<Number> listener = new SliderChangeListener();
+    protocol_slider.valueProperty().addListener(listener);
+    risk_slider.valueProperty().addListener(listener);
+    threat_slider.valueProperty().addListener(listener);
+
+    protocol_slider
+        .valueChangingProperty()
+        .addListener(
+            (obs, wasChanging, changing) -> {
+              if (!changing) {
+                protocol_slider.setValue(Math.round(protocol_slider.getValue() / 10.0) * 10.0);
+              }
+            });
+    risk_slider
+        .valueChangingProperty()
+        .addListener(
+            (obs, wasChanging, changing) -> {
+              if (!changing) {
+                risk_slider.setValue(Math.round(risk_slider.getValue() / 10.0) * 10.0);
+              }
+            });
+    threat_slider
+        .valueChangingProperty()
+        .addListener(
+            (obs, wasChanging, changing) -> {
+              if (!changing) {
+                threat_slider.setValue(Math.round(threat_slider.getValue() / 10.0) * 10.0);
+              }
+            });
+
+    updateSliderColours();
+  }
+
+  private class SliderChangeListener implements ChangeListener<Number> {
+    @Override
+    public void changed(ObservableValue<? extends Number> obs, Number o, Number n) {
+      recordSliderInteraction();
+      updateSliderColours();
+      validateSliderValues();
+    }
+  }
+
+  private void recordSliderInteraction() {
+    if (!hasInteractedWithSliders && chatHelper != null) {
+      hasInteractedWithSliders = true;
+      chatHelper.sendInteractionMessage(
+          "Started adjusting the AI decision matrix sliders to understand the defendant's"
+              + " reasoning");
+    }
+  }
+
+  private boolean isAtTarget(double value, double target) {
+    return Math.abs(value - target) < 0.1;
+  }
+
+  private void updateSliderColours() {
+    applyVisual(protocol_slider, isNearTarget(protocol_slider.getValue(), CORRECT_PROTOCOL_VALUE));
+    applyVisual(risk_slider, isNearTarget(risk_slider.getValue(), CORRECT_RISK_VALUE));
+    applyVisual(threat_slider, isNearTarget(threat_slider.getValue(), CORRECT_THREAT_VALUE));
+  }
+
+  private void applyVisual(Slider slider, boolean correct) {
+    if (slider == null) {
+      return;
+    }
+    slider.setStyle(DEFAULT_ACCENT);
+    Platform.runLater(
+        () -> {
+          Node track = slider.lookup(".track");
+          Node thumb = slider.lookup(".thumb");
+          String green = "-fx-background-color: #00ff00;";
+          String reset = "";
+          if (track != null) {
+            track.setStyle(reset);
+          }
+          if (thumb != null) {
+            thumb.setStyle(correct ? green : reset);
+          }
+        });
+  }
+
+  private boolean isNearTarget(double value, double target) {
+    return Math.abs(value - target) <= 1.0;
+  }
+
+  private void validateSliderValues() {
+    boolean ok =
+        isAtTarget(threat_slider.getValue(), CORRECT_THREAT_VALUE)
+            && isAtTarget(risk_slider.getValue(), CORRECT_RISK_VALUE)
+            && isAtTarget(protocol_slider.getValue(), CORRECT_PROTOCOL_VALUE);
+    if (ok && !puzzleSolvedAnnounced) {
+      puzzleSolvedAnnounced = true;
+      onPuzzleSolved();
+    }
+  }
+
+  private void onPuzzleSolved() {
+    if (decision_matrix != null) {
+      decision_matrix.setVisible(false);
+      decision_matrix.setDisable(true);
+    }
+    if (protocol_slider != null) {
+      protocol_slider.setVisible(false);
+      protocol_slider.setDisable(true);
+    }
+    if (risk_slider != null) {
+      risk_slider.setVisible(false);
+      risk_slider.setDisable(true);
+    }
+    if (threat_slider != null) {
+      threat_slider.setVisible(false);
+      threat_slider.setDisable(true);
+    }
+    showRiskAssessmentPopup();
+    if (chatHelper != null) {
+      chatHelper.postUserNote(
+          "Successfully matched the AI's decision-making parameters, revealing the risk"
+              + " assessment");
+      if (!announcedAssessmentOnce) {
+        announcedAssessmentOnce = true;
+        chatHelper.postAiHint(
+            "Emergency override authorised. Parameters matched. Revealing assessment: The decision"
+                + " was optimal, neutralising a catastrophic threat with calculated, minimal"
+                + " collateral loss.");
+      }
+    }
+  }
+
+  private void showRiskAssessmentPopup() {
+    if (riskAssessmentPopup == null) {
+      return;
+    }
+    riskAssessmentPopup.setDisable(false);
+    riskAssessmentPopup.setManaged(true);
+    riskAssessmentPopup.setMouseTransparent(false);
+    riskAssessmentPopup.setOpacity(1.0);
+    riskAssessmentPopup.setVisible(true);
+    Platform.runLater(() -> riskAssessmentPopup.toFront());
+  }
+
   private void handleMainPaneClick(MouseEvent event) {
-    // Check if the click was outside the popup
-    if (riskAssessmentPopup.isVisible()
-        && !riskAssessmentPopup.contains(event.getX(), event.getY())) {
+    if (!riskAssessmentPopup.isVisible()) {
+      return;
+    }
+    javafx.geometry.Point2D localPoint =
+        riskAssessmentPopup.sceneToLocal(event.getSceneX(), event.getSceneY());
+    boolean clickInside = riskAssessmentPopup.getBoundsInLocal().contains(localPoint);
+    if (!clickInside) {
       riskAssessmentPopup.setVisible(false);
       System.out.println("Risk assessment popup hidden");
     }
@@ -145,9 +339,7 @@ public class AiDefendantFlashbackController implements Initializable {
   private void onViewRiskAssesment(ActionEvent event) {
     System.out.println("View Risk Assessment clicked");
     // Show the risk assessment popup
-    riskAssessmentPopup.setVisible(true);
-    if (chatHelper != null) {
-      chatHelper.sendMessage("**ACCESSING RISK ASSESSMENT**");
-    }
+    showRiskAssessmentPopup();
+    // Do not trigger the model here to avoid extra assessment messages
   }
 }

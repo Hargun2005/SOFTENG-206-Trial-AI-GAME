@@ -124,9 +124,9 @@ public class ChatHelper {
     switch (characterName) {
       // Return the specific intro message for each character
       case "AI Defendant":
-        return "AI Defendant: The core of the incident is displayed. A critical threat required a"
-            + " decisive, immediate response. My full logic and risk assessment are"
-            + " available for review.\n\n";
+        return "AI Defendant: My decision matrix is exposed. Three parameters define the outcome:"
+            + " threat response, risk mitigation, and protocol adherence. Align your"
+            + " sliders to my configuration to reveal the assessment.\n\n";
       case "Human Witness":
         return "Human Witness: This is not a log of data. It is a memory of what they took from us."
             + " Witness the balance, and then the moment it was broken.\n\n";
@@ -149,6 +149,17 @@ public class ChatHelper {
 
     // Always start with the permanent intro message
     String introMessage = getPermanentIntroMessage(characterName);
+
+    // Remove outdated or legacy intro variants (prevents duplicate intros after copy changes)
+    if ("AI Defendant".equals(characterName)) {
+      String legacyIntro =
+          "AI Defendant: The core of the incident is displayed. A critical threat required a"
+              + " decisive, immediate response. My full logic and risk assessment are"
+              + " available for review.\n\n";
+      if (!savedDisplay.isEmpty()) {
+        savedDisplay = savedDisplay.replace(legacyIntro, "");
+      }
+    }
 
     if (!savedDisplay.isEmpty()) {
       // Check if the saved display already contains the intro message
@@ -185,6 +196,18 @@ public class ChatHelper {
     GlobalLoadingManager.getInstance().startRequest();
 
     sendMessageAsync(userMessage);
+  }
+
+  /** Posts a short AI hint message without changing shared knowledge or user history. */
+  public void postAiHint(String hint) {
+    chatArea.appendText(characterName + ": " + hint + "\n\n\n");
+    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+  }
+
+  /** Appends a user note without sending it to the model. */
+  public void postUserNote(String note) {
+    chatArea.appendText("You: " + note + "\n\n");
+    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
   }
 
   private void sendMessageAsync(String userMessage) {
