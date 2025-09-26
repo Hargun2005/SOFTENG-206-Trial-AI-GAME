@@ -185,7 +185,7 @@ public class AiWitnessFlashbackController implements Initializable {
   private void isValidDataPacketInput() {
     // Get and trim the input
     String input = textInputDataPacket.getText().trim();
-    String message = "";
+    String message;
     // Check against the expected passcode
     if (input.matches("#A26GB7")) {
       // Debug message

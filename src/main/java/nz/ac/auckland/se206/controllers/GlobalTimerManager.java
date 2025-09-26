@@ -224,8 +224,7 @@ public class GlobalTimerManager {
                       "Loss due to not interacting with all characters",
                       "Time expired or incomplete interactions.");
                 }
-                javafx.stage.Stage loseStage =
-                    (javafx.stage.Stage) ((javafx.scene.Node) anyLabel).getScene().getWindow();
+                javafx.stage.Stage loseStage = (javafx.stage.Stage) anyLabel.getScene().getWindow();
                 javafx.scene.Scene loseScene = new javafx.scene.Scene(root);
                 loseStage.setScene(loseScene);
                 loseStage.show();
