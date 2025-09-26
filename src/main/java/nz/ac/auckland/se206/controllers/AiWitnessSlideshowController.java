@@ -35,9 +35,10 @@ public class AiWitnessSlideshowController {
 
   // Handler for left slide button click
   private void setSlideVisible(int slideNumber) {
-    currentSlide =
-        SlideshowUtils.setSlideVisible(
-            aiWitnessSlide1, aiWitnessSlide2, aiWitnessSlide3, slideNumber);
+    aiWitnessSlide1.setVisible(slideNumber == 1);
+    aiWitnessSlide2.setVisible(slideNumber == 2);
+    aiWitnessSlide3.setVisible(slideNumber == 3);
+    currentSlide = slideNumber;
   }
 
   // Start the slideshow from the first slide and set the callback for when it finishes
