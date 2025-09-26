@@ -16,6 +16,10 @@ import javafx.stage.Stage;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
+  public static boolean hasShownHumanWitnessSlideshow = false;
+  public static boolean hasShownAiDefendantSlideshow = false;
+  public static boolean hasShownAiWitnessSlideshow = false;
+
   /**
    * Static method to update verdict button state when returning from character interactions. This
    * can be called from other controllers without needing a reference to MainController.
@@ -25,10 +29,6 @@ public class MainController implements Initializable {
     // The actual implementation will be handled by the MainController instance
     System.out.println("Verdict button state update requested");
   }
-
-  public static boolean hasShownHumanWitnessSlideshow = false;
-  public static boolean hasShownAiDefendantSlideshow = false;
-  public static boolean hasShownAiWitnessSlideshow = false;
 
   @FXML private Button verdictButton;
   @FXML private Button soundButton;
