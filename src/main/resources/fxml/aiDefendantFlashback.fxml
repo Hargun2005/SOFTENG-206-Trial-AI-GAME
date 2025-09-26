@@ -77,6 +77,21 @@
             <Slider fx:id="protocol_slider" layoutX="182.0" layoutY="327.0" majorTickUnit="10.0" prefHeight="33.0" prefWidth="416.0" snapToTicks="true" />
             <Slider fx:id="risk_slider" layoutX="182.0" layoutY="298.0" prefHeight="33.0" prefWidth="416.0" />
             <Slider fx:id="threat_slider" layoutX="182.0" layoutY="269.0" prefHeight="33.0" prefWidth="416.0" />
+            <Text fill="#75c2c7" layoutX="352.0" layoutY="274.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PRIORITY">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Text>
+            <Text fill="#75c2c7" layoutX="203.0" layoutY="274.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0%">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Text>
+            <Text fill="#75c2c7" layoutX="541.0" layoutY="274.0" strokeType="OUTSIDE" strokeWidth="0.0" text="100%" wrappingWidth="56.25347900390625">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Text>
          </children>
       </AnchorPane>
    </children>
