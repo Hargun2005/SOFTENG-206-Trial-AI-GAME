@@ -15,12 +15,6 @@ import javafx.util.Duration;
 public class GlobalLoadingManager {
 
   private static GlobalLoadingManager instance;
-  private List<AnchorPane> loadingPanes = new ArrayList<>();
-  private List<Label> loadingLabels = new ArrayList<>();
-  private Timeline loadingTimeline;
-  private boolean isLoadingVisible = false;
-  private long requestStartTime = 0;
-  private long animationStartTime = 0;
   private static final long LOADING_THRESHOLD_MS = 2000; // 2 seconds
   private static final long MINIMUM_DISPLAY_TIME_MS = 1000; // 1 second minimum display time
 
@@ -35,6 +29,13 @@ public class GlobalLoadingManager {
     }
     return instance;
   }
+
+  private List<AnchorPane> loadingPanes = new ArrayList<>();
+  private List<Label> loadingLabels = new ArrayList<>();
+  private Timeline loadingTimeline;
+  private boolean isLoadingVisible = false;
+  private long requestStartTime = 0;
+  private long animationStartTime = 0;
 
   private GlobalLoadingManager() {
     initializeLoadingTimeline();

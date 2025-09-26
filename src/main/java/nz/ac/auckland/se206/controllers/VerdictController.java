@@ -108,29 +108,38 @@ public class VerdictController implements Initializable {
   }
 
   private void endTheGame(Object source) {
+    // Stop the timer if it's still running
     if (verdictTimer != null) {
       verdictTimer.stop();
     }
-
+    // If no verdict or rationale entered, load lose scene
     if (chatInputVerdict.getText().isEmpty() || (!isGuilty && !isNotGuilty)) {
       System.out.println("No verdict message entered, automatic loss.");
       loadLoseScene(source);
       return;
     }
-
+    // If Guilty selected and Not Guilty not selected, load win scene
     if (isGuilty && !isNotGuilty) {
       loadWinScene(source);
     } else {
+      // Otherwise, load lose scene
       loadLoseScene(source);
     }
   }
 
+  /**
+   * Loads the win scene when the user selects the correct option.
+   *
+   * @param source
+   */
   private void loadWinScene(Object source) {
+    // Load the win scene
     try {
       javafx.fxml.FXMLLoader loader =
           new javafx.fxml.FXMLLoader(getClass().getResource("/fxml/feedback.fxml"));
       javafx.scene.Parent root = loader.load();
       FeedbackController controller = loader.getController();
+      // Set win mode and verdict details
       if (controller != null) {
         controller.setLoseMode(false);
         String rationale = chatInputVerdict != null ? chatInputVerdict.getText() : "";
