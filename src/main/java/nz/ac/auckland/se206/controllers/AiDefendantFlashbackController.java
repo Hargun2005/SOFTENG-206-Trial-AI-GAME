@@ -86,6 +86,10 @@ public class AiDefendantFlashbackController implements Initializable {
     }
   }
 
+  /**
+   * Initialises the three sliders with bounds, tick configuration, listeners and colour feedback.
+   * Ensures values snap to tens and triggers validation on change.
+   */
   private void initializeSliders() {
     protocolSlider.setMin(0);
     protocolSlider.setMax(100);
@@ -144,6 +148,7 @@ public class AiDefendantFlashbackController implements Initializable {
     updateSliderColours();
   }
 
+  /** Listener that reacts to slider value changes and triggers validation and visuals. */
   private class SliderChangeListener implements ChangeListener<Number> {
     @Override
     public void changed(ObservableValue<? extends Number> obs, Number o, Number n) {
@@ -153,6 +158,7 @@ public class AiDefendantFlashbackController implements Initializable {
     }
   }
 
+  /** Records the first interaction with sliders and informs the chat helper once. */
   private void recordSliderInteraction() {
     if (!hasInteractedWithSliders && chatHelper != null) {
       hasInteractedWithSliders = true;
@@ -162,16 +168,19 @@ public class AiDefendantFlashbackController implements Initializable {
     }
   }
 
+  /** Returns true if a value matches a target within a small tolerance. */
   private boolean isAtTarget(double value, double target) {
     return Math.abs(value - target) < 0.1;
   }
 
+  /** Updates slider thumb colours to give immediate correctness feedback. */
   private void updateSliderColours() {
     applyVisual(protocolSlider, isNearTarget(protocolSlider.getValue(), CORRECT_PROTOCOL_VALUE));
     applyVisual(riskSlider, isNearTarget(riskSlider.getValue(), CORRECT_RISK_VALUE));
     applyVisual(threatSlider, isNearTarget(threatSlider.getValue(), CORRECT_THREAT_VALUE));
   }
 
+  /** Applies visual style to the slider thumb indicating correctness state. */
   private void applyVisual(Slider slider, boolean correct) {
     if (slider == null) {
       return;
@@ -192,10 +201,12 @@ public class AiDefendantFlashbackController implements Initializable {
         });
   }
 
+  /** Returns true if value is within one unit of the target. */
   private boolean isNearTarget(double value, double target) {
     return Math.abs(value - target) <= 1.0;
   }
 
+  /** Validates all three sliders against target values and announces success once. */
   private void validateSliderValues() {
     boolean ok =
         isAtTarget(threatSlider.getValue(), CORRECT_THREAT_VALUE)
@@ -207,6 +218,7 @@ public class AiDefendantFlashbackController implements Initializable {
     }
   }
 
+  /** Handles UI state and messaging when the slider puzzle is solved. */
   private void onPuzzleSolved() {
     if (decisionMatrix != null) {
       decisionMatrix.setVisible(false);
@@ -239,6 +251,7 @@ public class AiDefendantFlashbackController implements Initializable {
     }
   }
 
+  /** Shows the risk assessment popup pane and brings it to front. */
   private void showRiskAssessmentPopup() {
     if (riskAssessmentPopup == null) {
       return;
@@ -251,6 +264,7 @@ public class AiDefendantFlashbackController implements Initializable {
     Platform.runLater(() -> riskAssessmentPopup.toFront());
   }
 
+  /** Hides the popup when clicking outside of it on the main pane. */
   private void handleMainPaneClick(MouseEvent event) {
     if (!riskAssessmentPopup.isVisible()) {
       return;
