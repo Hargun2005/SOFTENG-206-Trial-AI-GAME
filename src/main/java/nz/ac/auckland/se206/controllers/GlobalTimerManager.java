@@ -201,15 +201,15 @@ public class GlobalTimerManager {
               return;
             }
 
-            // Require at least one hand-typed user message to each participant
-            boolean aiDefendantTyped =
-                ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
-            boolean aiWitnessTyped =
-                ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
-            boolean humanWitnessTyped =
-                ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
+            // check if each character has been interacted with using HasHstory from
+            // ChatHistoryManager
+            boolean aiDefendantInteracted =
+                ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+            boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+            boolean humanWitnessInteracted =
+                ChatHistoryManager.getInstance().hasHistory("Human Witness");
 
-            if (!aiDefendantTyped || !aiWitnessTyped || !humanWitnessTyped) {
+            if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
               // If not all characters have been interacted with, go to lose scene
               System.out.println("Not all characters interacted with, automatic loss.");
               // switch to lose scene

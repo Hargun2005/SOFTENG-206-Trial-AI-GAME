@@ -79,12 +79,12 @@ public class MainController implements Initializable {
    */
   /** Checks interaction history and enables the verdict button when all three are completed. */
   public void checkAndEnableVerdictButton() {
-    // Require at least one hand-typed user message to each participant
-    boolean aiDefendantTyped = ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
-    boolean aiWitnessTyped = ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
-    boolean humanWitnessTyped =
-        ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
-    if (aiDefendantTyped && aiWitnessTyped && humanWitnessTyped) {
+    // Check that all three characters have been interacted with
+    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
+    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
+    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
+    // Enable the verdict button if all three have been interacted with
+    if (aiDefendantInteracted && aiWitnessInteracted && humanWitnessInteracted) {
       verdictButton.setDisable(false);
       System.out.println("All characters interacted with - Verdict button enabled!");
     } else {
