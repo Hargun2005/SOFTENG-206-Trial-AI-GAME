@@ -37,16 +37,8 @@ public class TextToSpeech {
           @Override
           protected Void call() {
             try {
-              ApiProxyConfig config = ApiProxyConfig.readConfig();
-              Provider provider = Provider.GOOGLE;
-              Voice voice = Voice.GOOGLE_EN_US_STANDARD_H;
-
-              TextToSpeechRequest ttsRequest = new TextToSpeechRequest(config);
-              ttsRequest.setText(text).setProvider(provider).setVoice(voice);
-
-              TextToSpeechResult ttsResult = ttsRequest.execute();
-              String audioUrl = ttsResult.getAudioUrl();
-
+              String audioUrl = getTtsRequest(text);
+              // Play the audio from the URL
               try (InputStream inputStream =
                   new BufferedInputStream(URI.create(audioUrl).toURL().openStream())) {
                 Player player = new Player(inputStream);
@@ -84,15 +76,7 @@ public class TextToSpeech {
           @Override
           protected Void call() {
             try {
-              ApiProxyConfig config = ApiProxyConfig.readConfig();
-              Provider provider = Provider.GOOGLE;
-              Voice voice = Voice.GOOGLE_EN_US_STANDARD_H;
-              // Create and execute the TTS request
-              TextToSpeechRequest ttsRequest = new TextToSpeechRequest(config);
-              ttsRequest.setText(text).setProvider(provider).setVoice(voice);
-              // Get the result
-              TextToSpeechResult ttsResult = ttsRequest.execute();
-              String audioUrl = ttsResult.getAudioUrl();
+              String audioUrl = getTtsRequest(text);
               // Generate a unique filename and prepare the path
               String filename = generateUniqueFilename();
               Path soundsDir = Paths.get("src/main/resources/sounds");
@@ -140,5 +124,25 @@ public class TextToSpeech {
     } while (Files.exists(soundsDir.resolve(filename)));
 
     return filename;
+  }
+
+  /**
+   * Sends a TTS request and returns the audio URL.
+   *
+   * @param text
+   * @return
+   * @throws ApiProxyException
+   */
+  private static String getTtsRequest(String text) throws ApiProxyException {
+    ApiProxyConfig config = ApiProxyConfig.readConfig();
+    Provider provider = Provider.GOOGLE;
+    Voice voice = Voice.GOOGLE_EN_US_STANDARD_H;
+    // Create and execute the TTS request
+    TextToSpeechRequest ttsRequest = new TextToSpeechRequest(config);
+    ttsRequest.setText(text).setProvider(provider).setVoice(voice);
+    // Get the result
+    TextToSpeechResult ttsResult = ttsRequest.execute();
+    String audioUrl = ttsResult.getAudioUrl();
+    return audioUrl;
   }
 }
