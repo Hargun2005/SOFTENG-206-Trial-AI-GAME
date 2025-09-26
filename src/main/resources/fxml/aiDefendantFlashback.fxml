@@ -12,17 +12,17 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiDefendantFlashbackController">
+<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/transparent-controls.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiDefendantFlashbackController">
    <children>
       <ImageView fx:id="aiDefendantFlashbackAndChat" fitHeight="600.0" fitWidth="1000.0">
          <image>
             <Image url="@../images/memory/aidefendantflashback.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="500.0" layoutX="20.0" layoutY="50.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="350.0" />
-      <TextArea fx:id="chatAreaAiDefendant" layoutX="42.0" layoutY="79.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9;" />
-      <TextField fx:id="chatInputAiDefendant" layoutX="42.0" layoutY="469.0" onAction="#onSendMessageAiDefendant" prefHeight="43.0" prefWidth="212.0" style="-fx-border-color: #05f9f9;" />
-      <Button fx:id="sendMessageAiDefendant" layoutX="273.0" layoutY="470.0" mnemonicParsing="false" onAction="#onSendMessageAiDefendant" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="460.0" layoutX="14.0" layoutY="54.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="343.0" />
+      <TextArea fx:id="chatAreaAiDefendant" layoutX="33.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" styleClass="transparent-textarea" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" />
+      <TextField fx:id="chatInputAiDefendant" layoutX="33.0" layoutY="449.0" onAction="#onSendMessageAiDefendant" prefHeight="43.0" prefWidth="220.0" styleClass="transparent-textfield" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" />
+      <Button fx:id="sendMessageAiDefendant" layoutX="264.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessageAiDefendant" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
          <font>
             <Font size="18.0" />
          </font>
