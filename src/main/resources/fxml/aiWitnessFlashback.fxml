@@ -64,9 +64,9 @@
       <AnchorPane fx:id="loading" layoutX="42.0" layoutY="79.0" prefHeight="356.0" prefWidth="305.0" visible="false">
          <children>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0000006f" height="356.0" stroke="TRANSPARENT" strokeType="INSIDE" width="305.0" />
-            <ImageView fitHeight="113.0" fitWidth="167.0" layoutX="69.0" layoutY="121.0">
+            <ImageView fitHeight="156.0" fitWidth="158.0" layoutX="74.0" layoutY="98.0" preserveRatio="true">
                <image>
-                  <Image url="@../images/memory/humanmemory/book.gif" />
+                  <Image url="@../images/memory/humanmemory/hud_loading.gif" />
                </image>
             </ImageView>
             <Text fill="WHITE" layoutX="98.0" layoutY="252.0" strokeType="OUTSIDE" strokeWidth="0.0" text="[Thinking....]">
