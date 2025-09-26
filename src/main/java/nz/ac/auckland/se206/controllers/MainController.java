@@ -63,6 +63,7 @@ public class MainController implements Initializable {
     checkAndEnableVerdictButton();
   }
 
+  /** Plays the introduction audio if sound is enabled. */
   private void playIntroductionAudio() {
     if (isSoundOn) {
       String audioPath = getClass().getResource("/sounds/newIntroduction.mp3").toExternalForm();
@@ -76,6 +77,7 @@ public class MainController implements Initializable {
    * Checks if all three characters have been interacted with and enables the verdict button if so.
    * This method should be called whenever returning from a character interaction.
    */
+  /** Checks interaction history and enables the verdict button when all three are completed. */
   public void checkAndEnableVerdictButton() {
     // Check that all three characters have been interacted with
     boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
@@ -166,6 +168,7 @@ public class MainController implements Initializable {
     }
   }
 
+  /** Loads the given chat FXML and sets it on the provided stage. */
   private void showChatScene(Stage stage, String chatFxml) {
     try {
       Parent chatRoot = FXMLLoader.load(getClass().getResource(chatFxml));

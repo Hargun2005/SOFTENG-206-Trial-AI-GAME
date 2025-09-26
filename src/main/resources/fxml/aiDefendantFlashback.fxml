@@ -69,14 +69,14 @@
       </AnchorPane>
       <AnchorPane layoutX="359.0" layoutY="108.0" prefHeight="403.0" prefWidth="654.0">
          <children>
-            <ImageView fx:id="decision_matrix" fitHeight="445.0" fitWidth="661.0" layoutX="-10.0" layoutY="-34.0" pickOnBounds="true">
+            <ImageView fx:id="decisionMatrix" fitHeight="445.0" fitWidth="661.0" layoutX="-10.0" layoutY="-34.0" pickOnBounds="true">
                <image>
                   <Image url="@../images/memory/aidefmemory/panel.png" />
                </image>
             </ImageView>
-            <Slider fx:id="protocol_slider" layoutX="182.0" layoutY="327.0" majorTickUnit="10.0" prefHeight="33.0" prefWidth="416.0" snapToTicks="true" />
-            <Slider fx:id="risk_slider" layoutX="182.0" layoutY="298.0" prefHeight="33.0" prefWidth="416.0" />
-            <Slider fx:id="threat_slider" layoutX="182.0" layoutY="269.0" prefHeight="33.0" prefWidth="416.0" />
+            <Slider fx:id="protocolSlider" layoutX="182.0" layoutY="327.0" majorTickUnit="10.0" prefHeight="33.0" prefWidth="416.0" snapToTicks="true" />
+            <Slider fx:id="riskSlider" layoutX="182.0" layoutY="298.0" prefHeight="33.0" prefWidth="416.0" />
+            <Slider fx:id="threatSlider" layoutX="182.0" layoutY="269.0" prefHeight="33.0" prefWidth="416.0" />
             <Text fill="#75c2c7" layoutX="352.0" layoutY="274.0" strokeType="OUTSIDE" strokeWidth="0.0" text="PRIORITY">
                <font>
                   <Font size="20.0" />
