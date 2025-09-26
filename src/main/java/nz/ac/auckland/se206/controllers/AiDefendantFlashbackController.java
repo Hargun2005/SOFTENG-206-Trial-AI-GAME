@@ -89,13 +89,14 @@ public class AiDefendantFlashbackController implements Initializable {
    */
   @FXML
   private void onSendMessageAiDefendant(ActionEvent event) {
+    // Get the user's message and trim whitespace
     String userMessage = chatInputAiDefendant.getText().trim();
     if (userMessage.isEmpty()) {
       return;
     }
-
+    // Clear the input field immediately for better UX
     chatInputAiDefendant.clear();
-
+    // Send the message via ChatHelper
     if (chatHelper != null) {
       chatHelper.sendMessage(userMessage);
     }

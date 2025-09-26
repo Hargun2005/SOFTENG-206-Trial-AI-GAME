@@ -274,7 +274,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Button fx:id="dial4Up" layoutX="471.0" layoutY="128.0" mnemonicParsing="false" onAction="#onDIal4Up" style="-fx-background-color: transparent;">
+            <Button fx:id="dial4Up" layoutX="471.0" layoutY="128.0" mnemonicParsing="false" onAction="#onDial4Up" style="-fx-background-color: transparent;">
                <graphic>
                   <ImageView fitHeight="42.0" fitWidth="52.0">
                      <image>

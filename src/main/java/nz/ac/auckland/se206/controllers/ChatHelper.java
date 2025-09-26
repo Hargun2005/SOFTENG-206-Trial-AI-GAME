@@ -122,6 +122,7 @@ public class ChatHelper {
    */
   private String getPermanentIntroMessage(String characterName) {
     switch (characterName) {
+      // Return the specific intro message for each character
       case "AI Defendant":
         return "AI Defendant: The core of the incident is displayed. A critical threat required a"
             + " decisive, immediate response. My full logic and risk assessment are"

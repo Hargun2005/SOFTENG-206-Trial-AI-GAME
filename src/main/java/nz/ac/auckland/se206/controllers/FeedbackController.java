@@ -27,49 +27,67 @@ public class FeedbackController {
   private String playerVerdict;
   private String playerRationale;
 
+  /**
+   * Sets the lose mode for the feedback display.
+   *
+   * @param lose
+   */
   public void setLoseMode(boolean lose) {
     loseMode = lose;
     updateResultImage();
   }
 
+  /** Initializes the controller, updating the result image based on the lose mode. */
   @FXML
   private void initialize() {
     updateResultImage();
   }
 
+  /** Updates the result image based on the lose mode. */
   private void updateResultImage() {
     if (resultCardImageView == null) {
       return;
     }
+    // Set the image based on which mode is active
     String path = loseMode ? "/images/popup/losecard.png" : "/images/popup/wincard.png";
     resultCardImageView.setImage(new Image(getClass().getResourceAsStream(path)));
   }
 
+  /**
+   * Sets the player's verdict and rationale, then requests feedback asynchronously.
+   *
+   * @param verdict
+   * @param rationale
+   */
   public void setVerdictAndRationale(String verdict, String rationale) {
     playerVerdict = verdict;
     playerRationale = rationale == null ? "" : rationale;
     requestFeedbackAsync();
   }
 
+  /** Requests feedback from the language model asynchronously and updates the feedback area. */
   private void requestFeedbackAsync() {
+    // Formats the feedback area
     if (feedbackArea != null) {
       feedbackArea.setWrapText(true);
       feedbackArea.setEditable(false);
       feedbackArea.setText("Generating feedback...");
     }
 
+    // Create a background task to call the API
     Task<String> task =
         new Task<String>() {
           @Override
           protected String call() throws Exception {
             ApiProxyConfig config = ApiProxyConfig.readConfig();
+            // Load and fill the verdict prompt template
             String template = loadVerdictTemplate();
             String filled =
                 template
                     .replace("{VERDICT_PLACEHOLDER}", playerVerdict == null ? "" : playerVerdict)
                     .replace(
                         "{RATIONALE_PLACEHOLDER}", playerRationale == null ? "" : playerRationale);
-
+            // Create and execute the chat completion request
             ChatCompletionRequest req =
                 new ChatCompletionRequest(config)
                     .setN(1)
@@ -79,12 +97,13 @@ public class FeedbackController {
                     .setMaxTokens(250)
                     .addMessage("system", filled)
                     .addMessage("user", "Provide a concise, constructive evaluation.");
-
+            // Get the response
             ChatCompletionResult result = req.execute();
             ChatMessage response = result.getChoices().iterator().next().getChatMessage();
             return response.getContent();
           }
 
+          /** Called when the task succeeds, updating the feedback area with the response. */
           @Override
           protected void succeeded() {
             String response = getValue();
@@ -93,6 +112,7 @@ public class FeedbackController {
             }
           }
 
+          /** Called when the task fails, updating the feedback area with an error message. */
           @Override
           protected void failed() {
             if (feedbackArea != null) {
@@ -101,12 +121,18 @@ public class FeedbackController {
             getException().printStackTrace();
           }
         };
-
+    // Run the task in a background thread
     Thread t = new Thread(task);
     t.setDaemon(true);
     t.start();
   }
 
+  /**
+   * Loads the verdict prompt from resources/prompts/
+   *
+   * @return
+   * @throws Exception
+   */
   private String loadVerdictTemplate() throws Exception {
     try (InputStream is = getClass().getResourceAsStream("/prompts/verdict.txt")) {
       if (is == null) {
@@ -116,6 +142,9 @@ public class FeedbackController {
     }
   }
 
+  /**
+   * @param event
+   */
   @FXML
   private void onPlayAgain(ActionEvent event) {
     MainController.hasShownHumanWitnessSlideshow = false;
@@ -123,6 +152,7 @@ public class FeedbackController {
     MainController.hasShownAiWitnessSlideshow = false;
     // Reset all puzzle states for the new game in human mechanisim
     GameSession.getInstance().resetSession();
+    // Navigate back to the startgame scene
     try {
       Parent root = FXMLLoader.load(getClass().getResource("/fxml/startgame.fxml"));
       Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();

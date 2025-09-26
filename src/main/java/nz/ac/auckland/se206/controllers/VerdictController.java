@@ -57,7 +57,7 @@ public class VerdictController implements Initializable {
   }
 
   @FXML
-  public void onGuilty(javafx.event.ActionEvent event) {
+  private void onPressGuilty(javafx.event.ActionEvent event) {
     isGuilty = true;
     isNotGuilty = false;
     buttonGuilty.setDisable(true);
@@ -65,7 +65,7 @@ public class VerdictController implements Initializable {
   }
 
   @FXML
-  public void onNotGuilty(javafx.event.ActionEvent event) {
+  private void onPressNotGuilty(javafx.event.ActionEvent event) {
     isGuilty = false;
     isNotGuilty = true;
     buttonNotGuilty.setDisable(true);
@@ -73,12 +73,12 @@ public class VerdictController implements Initializable {
   }
 
   @FXML
-  void onChatInputVerdict(javafx.event.ActionEvent event) {
+  private void onChatInputVerdict(javafx.event.ActionEvent event) {
     endTheGame(event.getSource());
   }
 
   @FXML
-  public void onSendMessageVerdict(javafx.event.ActionEvent event) {
+  private void onSendMessageVerdict(javafx.event.ActionEvent event) {
     endTheGame(event.getSource());
   }
 

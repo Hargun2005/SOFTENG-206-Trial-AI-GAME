@@ -74,10 +74,11 @@ public class TextToSpeech {
    * @throws IllegalArgumentException if the text is null or empty
    */
   public static void downloadAudio(String text) {
+    // Validate input
     if (text == null || text.isEmpty()) {
       throw new IllegalArgumentException("Text should not be null or empty");
     }
-
+    // Run the TTS and download in a background task
     Task<Void> backgroundTask =
         new Task<>() {
           @Override
@@ -86,17 +87,17 @@ public class TextToSpeech {
               ApiProxyConfig config = ApiProxyConfig.readConfig();
               Provider provider = Provider.GOOGLE;
               Voice voice = Voice.GOOGLE_EN_US_STANDARD_H;
-
+              // Create and execute the TTS request
               TextToSpeechRequest ttsRequest = new TextToSpeechRequest(config);
               ttsRequest.setText(text).setProvider(provider).setVoice(voice);
-
+              // Get the result
               TextToSpeechResult ttsResult = ttsRequest.execute();
               String audioUrl = ttsResult.getAudioUrl();
-
+              // Generate a unique filename and prepare the path
               String filename = generateUniqueFilename();
               Path soundsDir = Paths.get("src/main/resources/sounds");
               Path filePath = soundsDir.resolve(filename);
-
+              // Download and save the audio file
               try (InputStream inputStream =
                       new BufferedInputStream(URI.create(audioUrl).toURL().openStream());
                   FileOutputStream outputStream = new FileOutputStream(filePath.toFile())) {
@@ -107,7 +108,7 @@ public class TextToSpeech {
                   outputStream.write(buffer, 0, bytesRead);
                 }
               }
-
+              // debug message
               System.out.println("Audio saved as: " + filename);
 
             } catch (ApiProxyException | IOException e) {
@@ -128,10 +129,11 @@ public class TextToSpeech {
    * @return a unique filename in the format "newAudioN.mp3"
    */
   private static String generateUniqueFilename() {
+    // set the directory to save the audio files
     Path soundsDir = Paths.get("src/main/resources/sounds");
     int counter = 1;
     String filename;
-
+    // Increment the counter until a unique filename is found
     do {
       filename = "newAudio" + counter + ".mp3";
       counter++;
