@@ -6,6 +6,9 @@ package nz.ac.auckland.se206.controllers;
  * navigating between different scenes.
  */
 public class GameSession {
+  // === Static fields ===
+  private static GameSession instance;
+
   /**
    * Gets the singleton instance of the GameSession.
    *
@@ -17,9 +20,6 @@ public class GameSession {
     }
     return instance;
   }
-
-  // === Static fields ===
-  private static GameSession instance;
 
   // Puzzle states
   private boolean humanMemoryPuzzleSolved = false;

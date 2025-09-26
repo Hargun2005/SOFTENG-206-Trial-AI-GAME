@@ -16,6 +16,10 @@ import javafx.stage.Stage;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
+  public static boolean hasShownHumanWitnessSlideshow = false;
+  public static boolean hasShownAiDefendantSlideshow = false;
+  public static boolean hasShownAiWitnessSlideshow = false;
+
   /**
    * Static method to update verdict button state when returning from character interactions. This
    * can be called from other controllers without needing a reference to MainController.
@@ -25,10 +29,6 @@ public class MainController implements Initializable {
     // The actual implementation will be handled by the MainController instance
     System.out.println("Verdict button state update requested");
   }
-
-  public static boolean hasShownHumanWitnessSlideshow = false;
-  public static boolean hasShownAiDefendantSlideshow = false;
-  public static boolean hasShownAiWitnessSlideshow = false;
 
   @FXML private Button verdictButton;
   @FXML private Button soundButton;
@@ -115,6 +115,17 @@ public class MainController implements Initializable {
     }
   }
 
+  /**
+   * Generic method to handle flashback button clicks for all character types. Determines whether to
+   * show the character's slideshow (first time) or directly navigate to the chat interface
+   * (subsequent times).
+   *
+   * @param event the ActionEvent triggered by clicking a flashback button
+   * @param hasShownSlideshow boolean flag indicating if the slideshow has been shown before
+   * @param slideshowFxml the FXML file path for the character's slideshow scene
+   * @param chatFxml the FXML file path for the character's chat interface
+   * @param setHasShownSlideshow Consumer function to update the slideshow shown flag
+   */
   private void handleFlashbackButton(
       ActionEvent event,
       boolean hasShownSlideshow,
@@ -165,6 +176,13 @@ public class MainController implements Initializable {
     }
   }
 
+  /**
+   * Handles the AI Defendant flashback button click. On first click, shows the AI Defendant
+   * slideshow introduction before navigating to chat. On subsequent clicks, directly navigates to
+   * the AI Defendant chat interface.
+   *
+   * @param event the ActionEvent triggered by clicking the AI Defendant flashback button
+   */
   @FXML
   private void onAiDefendantFlashbackPressed(ActionEvent event) {
     handleFlashbackButton(
@@ -175,6 +193,13 @@ public class MainController implements Initializable {
         value -> hasShownAiDefendantSlideshow = value);
   }
 
+  /**
+   * Handles the AI Witness flashback button click. On first click, shows the AI Witness slideshow
+   * introduction before navigating to chat. On subsequent clicks, directly navigates to the AI
+   * Witness chat interface.
+   *
+   * @param event the ActionEvent triggered by clicking the AI Witness flashback button
+   */
   @FXML
   private void onAiWitnessFlashback(ActionEvent event) {
     handleFlashbackButton(
@@ -185,6 +210,13 @@ public class MainController implements Initializable {
         value -> hasShownAiWitnessSlideshow = value);
   }
 
+  /**
+   * Handles the Human Witness flashback button click. On first click, shows the Human Witness
+   * slideshow introduction before navigating to chat. On subsequent clicks, directly navigates to
+   * the Human Witness chat interface.
+   *
+   * @param event the ActionEvent triggered by clicking the Human Witness flashback button
+   */
   @FXML
   private void onHumanWitnessFlashback(ActionEvent event) {
     handleFlashbackButton(
