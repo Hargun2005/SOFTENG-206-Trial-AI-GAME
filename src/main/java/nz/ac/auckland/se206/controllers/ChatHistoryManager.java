@@ -87,6 +87,29 @@ public class ChatHistoryManager {
   }
 
   /**
+   * Checks if a character has at least one hand-typed user message (excludes automated interaction
+   * messages which are prefixed with "[INTERACTION]").
+   *
+   * @param characterName the name of the character
+   * @return true if there is at least one user-authored message not starting with "[INTERACTION]"
+   */
+  public boolean hasUserTypedMessage(String characterName) {
+    List<ChatMessage> messages = conversationHistory.get(characterName);
+    if (messages == null || messages.isEmpty()) {
+      return false;
+    }
+    for (ChatMessage msg : messages) {
+      if (msg != null
+          && "user".equalsIgnoreCase(msg.getRole())
+          && msg.getContent() != null
+          && !msg.getContent().startsWith("[INTERACTION]")) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
    * Gets the permanent introduction message for each character.
    *
    * @param characterName the name of the character
