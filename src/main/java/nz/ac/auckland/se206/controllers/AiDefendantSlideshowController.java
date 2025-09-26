@@ -31,9 +31,11 @@ public class AiDefendantSlideshowController {
   }
 
   private void setSlideVisible(int slideNumber) {
-    currentSlide =
-        SlideshowUtils.setSlideVisible(
-            aiDefendantSlide1, aiDefendantSlide2, aiDefendantSlide3, slideNumber);
+    // Show only the specified slide, hide others
+    aiDefendantSlide1.setVisible(slideNumber == 1);
+    aiDefendantSlide2.setVisible(slideNumber == 2);
+    aiDefendantSlide3.setVisible(slideNumber == 3);
+    currentSlide = slideNumber;
   }
 
   public void startSlideshow(Runnable onFinished) {
