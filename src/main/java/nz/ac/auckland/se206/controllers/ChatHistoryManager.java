@@ -26,11 +26,17 @@ public class ChatHistoryManager {
   // === Instance fields ===
   private Map<String, List<ChatMessage>> conversationHistory;
   private Map<String, String> chatDisplayHistory;
+  // Track characters that have received user-typed messages (not just interactables)
+  private Map<String, Boolean> userTypedMessageSent;
+  // Track characters that have sent responses back to user-typed messages
+  private Map<String, Boolean> responseReceivedFromCharacter;
 
   // === Constructors ===
   private ChatHistoryManager() {
     conversationHistory = new HashMap<>();
     chatDisplayHistory = new HashMap<>();
+    userTypedMessageSent = new HashMap<>();
+    responseReceivedFromCharacter = new HashMap<>();
   }
 
   // === Instance methods ===
@@ -87,6 +93,42 @@ public class ChatHistoryManager {
   }
 
   /**
+   * Records that a user has typed and sent a message to a character. This is different from
+   * interactable messages and is required for verdict eligibility.
+   *
+   * @param characterName the name of the character that received the user-typed message
+   */
+  public void recordUserTypedMessage(String characterName) {
+    userTypedMessageSent.put(characterName, true);
+    System.out.println("Recorded user-typed message for: " + characterName);
+  }
+
+  /**
+   * Records that a character has sent a response to a user-typed message. This is called when the
+   * AI responds to a user's typed message.
+   *
+   * @param characterName the name of the character that sent the response
+   */
+  public void recordResponseReceived(String characterName) {
+    responseReceivedFromCharacter.put(characterName, true);
+    System.out.println("Recorded response received from: " + characterName);
+  }
+
+  /**
+   * Checks if the user has completed a full conversation exchange with a character. This means they
+   * have both sent a typed message AND received a response back. This is the method that should be
+   * used for verdict button eligibility.
+   *
+   * @param characterName the name of the character
+   * @return true if the user has sent a message and received a response from this character
+   */
+  public boolean hasUserTypedMessage(String characterName) {
+    boolean messageSent = userTypedMessageSent.getOrDefault(characterName, false);
+    boolean responseReceived = responseReceivedFromCharacter.getOrDefault(characterName, false);
+    return messageSent && responseReceived;
+  }
+
+  /**
    * Gets the permanent introduction message for each character.
    *
    * @param characterName the name of the character
@@ -118,6 +160,8 @@ public class ChatHistoryManager {
   public void clearAllHistory() {
     conversationHistory.clear();
     chatDisplayHistory.clear();
+    userTypedMessageSent.clear(); // Also clear user-typed message tracking
+    responseReceivedFromCharacter.clear(); // Also clear response tracking
 
     // Clear shared knowledge as well when starting a new game
     SharedKnowledgeManager.getInstance().clearAllKnowledge();

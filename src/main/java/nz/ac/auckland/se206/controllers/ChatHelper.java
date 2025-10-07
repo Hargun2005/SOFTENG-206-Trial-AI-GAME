@@ -189,6 +189,9 @@ public class ChatHelper {
     SharedKnowledgeManager.getInstance()
         .recordFlashbackExchange("You", userMessage, "User question/statement");
 
+    // Record that the user has typed and sent a message to this character
+    ChatHistoryManager.getInstance().recordUserTypedMessage(characterName);
+
     // Save the updated chat display immediately
     ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
 
@@ -240,6 +243,9 @@ public class ChatHelper {
             // Record AI response in shared knowledge system
             SharedKnowledgeManager.getInstance()
                 .recordFlashbackExchange(characterName, response, "Character response");
+
+            // Record that the user received a response from this character
+            ChatHistoryManager.getInstance().recordResponseReceived(characterName);
 
             // Save the updated chat display
             ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());

@@ -202,16 +202,19 @@ public class GlobalTimerManager {
             }
 
             // check if each character has been interacted with using HasHstory from
-            // ChatHistoryManager
-            boolean aiDefendantInteracted =
-                ChatHistoryManager.getInstance().hasHistory("AI Defendant");
-            boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
-            boolean humanWitnessInteracted =
-                ChatHistoryManager.getInstance().hasHistory("Human Witness");
+            // Check if user has completed conversations with all characters (sent message +
+            // received response)
+            boolean aiDefendantMessaged =
+                ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
+            boolean aiWitnessMessaged =
+                ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
+            boolean humanWitnessMessaged =
+                ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
 
-            if (!aiDefendantInteracted || !aiWitnessInteracted || !humanWitnessInteracted) {
-              // If not all characters have been interacted with, go to lose scene
-              System.out.println("Not all characters interacted with, automatic loss.");
+            if (!aiDefendantMessaged || !aiWitnessMessaged || !humanWitnessMessaged) {
+              // If user hasn't completed conversations with all characters, go to lose scene
+              System.out.println(
+                  "User hasn't completed conversations with all characters, automatic loss.");
               // switch to lose scene
               try {
                 javafx.fxml.FXMLLoader loader =
@@ -221,8 +224,9 @@ public class GlobalTimerManager {
                 if (controller != null) {
                   controller.setLoseMode(true);
                   controller.setVerdictAndRationale(
-                      "Loss due to not interacting with all characters",
-                      "Time expired or incomplete interactions.");
+                      "Loss due to not sending messages to all characters",
+                      "You must ask questions and receive responses from all three characters"
+                          + " before making your verdict.");
                 }
                 javafx.stage.Stage loseStage = (javafx.stage.Stage) anyLabel.getScene().getWindow();
                 javafx.scene.Scene loseScene = new javafx.scene.Scene(root);

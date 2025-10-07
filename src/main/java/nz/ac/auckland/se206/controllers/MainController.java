@@ -77,20 +77,35 @@ public class MainController implements Initializable {
    * Checks if all three characters have been interacted with and enables the verdict button if so.
    * This method should be called whenever returning from a character interaction.
    */
-  /** Checks interaction history and enables the verdict button when all three are completed. */
+  /**
+   * Checks if user has completed full conversations with all characters and enables verdict button
+   * accordingly. A complete conversation means sending a typed message AND receiving a response.
+   */
   public void checkAndEnableVerdictButton() {
-    // Check that all three characters have been interacted with
-    boolean aiDefendantInteracted = ChatHistoryManager.getInstance().hasHistory("AI Defendant");
-    boolean aiWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("AI Witness");
-    boolean humanWitnessInteracted = ChatHistoryManager.getInstance().hasHistory("Human Witness");
-    // Enable the verdict button if all three have been interacted with
-    if (aiDefendantInteracted && aiWitnessInteracted && humanWitnessInteracted) {
+    // Check that the user has completed full conversations with all three characters
+    boolean aiDefendantMessaged =
+        ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
+    boolean aiWitnessMessaged = ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
+    boolean humanWitnessMessaged =
+        ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
+
+    // Enable the verdict button only if user has completed conversations with all three characters
+    if (aiDefendantMessaged && aiWitnessMessaged && humanWitnessMessaged) {
       verdictButton.setDisable(false);
-      System.out.println("All characters interacted with - Verdict button enabled!");
+      System.out.println(
+          "User has completed conversations with all characters - Verdict button enabled!");
     } else {
-      // Disable the verdict button if not all have been interacted with
+      // Disable the verdict button if user hasn't completed conversations with all characters
       verdictButton.setDisable(true);
-      System.out.println("Not all characters interacted with - Verdict button disabled");
+      System.out.println(
+          "User hasn't completed conversations with all characters - Verdict button disabled");
+      System.out.println(
+          "Full conversations completed - AI Defendant: "
+              + aiDefendantMessaged
+              + ", AI Witness: "
+              + aiWitnessMessaged
+              + ", Human Witness: "
+              + humanWitnessMessaged);
     }
   }
 
