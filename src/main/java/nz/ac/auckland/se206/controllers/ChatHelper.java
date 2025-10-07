@@ -189,6 +189,9 @@ public class ChatHelper {
     SharedKnowledgeManager.getInstance()
         .recordFlashbackExchange("You", userMessage, "User question/statement");
 
+    // Record that the user has typed and sent a message to this character
+    ChatHistoryManager.getInstance().recordUserTypedMessage(characterName);
+
     // Save the updated chat display immediately
     ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
 
