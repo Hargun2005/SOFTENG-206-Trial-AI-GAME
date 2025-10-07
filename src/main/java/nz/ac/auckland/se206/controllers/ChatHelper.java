@@ -244,6 +244,9 @@ public class ChatHelper {
             SharedKnowledgeManager.getInstance()
                 .recordFlashbackExchange(characterName, response, "Character response");
 
+            // Record that the user received a response from this character
+            ChatHistoryManager.getInstance().recordResponseReceived(characterName);
+
             // Save the updated chat display
             ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
 

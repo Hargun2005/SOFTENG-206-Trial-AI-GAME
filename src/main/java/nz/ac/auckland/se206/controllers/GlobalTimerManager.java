@@ -202,7 +202,8 @@ public class GlobalTimerManager {
             }
 
             // check if each character has been interacted with using HasHstory from
-            // Check if user has typed messages to all characters (not just interactables)
+            // Check if user has completed conversations with all characters (sent message +
+            // received response)
             boolean aiDefendantMessaged =
                 ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
             boolean aiWitnessMessaged =
@@ -211,8 +212,9 @@ public class GlobalTimerManager {
                 ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
 
             if (!aiDefendantMessaged || !aiWitnessMessaged || !humanWitnessMessaged) {
-              // If user hasn't typed messages to all characters, go to lose scene
-              System.out.println("User hasn't typed messages to all characters, automatic loss.");
+              // If user hasn't completed conversations with all characters, go to lose scene
+              System.out.println(
+                  "User hasn't completed conversations with all characters, automatic loss.");
               // switch to lose scene
               try {
                 javafx.fxml.FXMLLoader loader =

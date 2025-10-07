@@ -78,27 +78,29 @@ public class MainController implements Initializable {
    * This method should be called whenever returning from a character interaction.
    */
   /**
-   * Checks if user has typed and sent messages to all characters and enables verdict button
-   * accordingly.
+   * Checks if user has completed full conversations with all characters and enables verdict button
+   * accordingly. A complete conversation means sending a typed message AND receiving a response.
    */
   public void checkAndEnableVerdictButton() {
-    // Check that the user has typed and sent messages to all three characters
+    // Check that the user has completed full conversations with all three characters
     boolean aiDefendantMessaged =
         ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
     boolean aiWitnessMessaged = ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
     boolean humanWitnessMessaged =
         ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
 
-    // Enable the verdict button only if user has typed messages to all three characters
+    // Enable the verdict button only if user has completed conversations with all three characters
     if (aiDefendantMessaged && aiWitnessMessaged && humanWitnessMessaged) {
       verdictButton.setDisable(false);
-      System.out.println("User has typed messages to all characters - Verdict button enabled!");
-    } else {
-      // Disable the verdict button if user hasn't typed messages to all characters
-      verdictButton.setDisable(true);
-      System.out.println("User hasn't typed messages to all characters - Verdict button disabled");
       System.out.println(
-          "AI Defendant: "
+          "User has completed conversations with all characters - Verdict button enabled!");
+    } else {
+      // Disable the verdict button if user hasn't completed conversations with all characters
+      verdictButton.setDisable(true);
+      System.out.println(
+          "User hasn't completed conversations with all characters - Verdict button disabled");
+      System.out.println(
+          "Full conversations completed - AI Defendant: "
               + aiDefendantMessaged
               + ", AI Witness: "
               + aiWitnessMessaged
