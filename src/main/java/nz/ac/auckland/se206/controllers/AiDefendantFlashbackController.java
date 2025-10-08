@@ -63,6 +63,7 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
    * Handles puzzle solved event.
    */
   private void onPuzzleSolved() {
+    // Disable sliders and decision matrix to prevent further interaction
     if (decisionMatrix != null) {
       decisionMatrix.setVisible(false);
       decisionMatrix.setDisable(true);
@@ -79,11 +80,13 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
       threatSlider.setVisible(false);
       threatSlider.setDisable(true);
     }
+    // Show the risk assessment popup
     showRiskAssessmentPopup();
     if (chatHelper != null) {
       chatHelper.postUserNote(
           "Successfully matched the AI's decision-making parameters, revealing the risk"
               + " assessment");
+      // Give the hint only once
       if (!announcedAssessmentOnce) {
         announcedAssessmentOnce = true;
         chatHelper.postAiHint(
@@ -97,25 +100,31 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
 
   /** Shows the risk assessment popup pane and brings it to front. */
   private void showRiskAssessmentPopup() {
+    // Safety check in case called before initialization
     if (riskAssessmentPopup == null) {
       return;
     }
+    // Make the popup visible and interactive
     riskAssessmentPopup.setDisable(false);
     riskAssessmentPopup.setManaged(true);
     riskAssessmentPopup.setMouseTransparent(false);
     riskAssessmentPopup.setOpacity(1.0);
     riskAssessmentPopup.setVisible(true);
+    // Bring to front on the JavaFX Application Thread
     Platform.runLater(() -> riskAssessmentPopup.toFront());
   }
 
   /** Hides the popup when clicking outside of it on the main pane. */
   private void handleMainPaneClick(MouseEvent event) {
+    // Only hide if the popup is currently visible
     if (!riskAssessmentPopup.isVisible()) {
       return;
     }
+    // Check if the click was outside the popup bounds
     javafx.geometry.Point2D localPoint =
         riskAssessmentPopup.sceneToLocal(event.getSceneX(), event.getSceneY());
     boolean clickInside = riskAssessmentPopup.getBoundsInLocal().contains(localPoint);
+    // If the click was outside, hide the popup
     if (!clickInside) {
       riskAssessmentPopup.setVisible(false);
       System.out.println("Risk assessment popup hidden");
