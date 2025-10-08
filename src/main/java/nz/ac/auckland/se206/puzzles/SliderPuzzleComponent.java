@@ -12,6 +12,17 @@ import nz.ac.auckland.se206.controllers.ChatHelper;
  * for reusability.
  */
 public class SliderPuzzleComponent implements PuzzleComponent {
+
+  /** Listener that reacts to slider value changes and triggers validation and visuals. */
+  private class SliderChangeListener implements ChangeListener<Number> {
+    @Override
+    public void changed(ObservableValue<? extends Number> obs, Number oldVal, Number newVal) {
+      recordSliderInteraction();
+      updateSliderColours();
+      validateSliderValues();
+    }
+  }
+
   private static final String DEFAULT_ACCENT = "";
   private static final String GREEN_COLOR = "-fx-background-color: #00ff00;";
 
@@ -152,16 +163,6 @@ public class SliderPuzzleComponent implements PuzzleComponent {
       if (onSolvedCallback != null) {
         onSolvedCallback.run();
       }
-    }
-  }
-
-  /** Listener that reacts to slider value changes and triggers validation and visuals. */
-  private class SliderChangeListener implements ChangeListener<Number> {
-    @Override
-    public void changed(ObservableValue<? extends Number> obs, Number oldVal, Number newVal) {
-      recordSliderInteraction();
-      updateSliderColours();
-      validateSliderValues();
     }
   }
 }
