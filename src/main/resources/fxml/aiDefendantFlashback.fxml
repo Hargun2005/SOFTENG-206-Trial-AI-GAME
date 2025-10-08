@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/transparent-controls.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiDefendantFlashbackController">
+<Pane fx:id="mainPane" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/transparent-controls.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiDefendantFlashbackController">
    <children>
       <ImageView fx:id="aiDefendantFlashbackAndChat" fitHeight="609.0" fitWidth="1007.0">
          <image>
@@ -21,14 +21,14 @@
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="460.0" layoutX="14.0" layoutY="54.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="343.0" />
-      <TextArea fx:id="chatAreaAiDefendant" layoutX="33.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textarea" />
-      <TextField fx:id="chatInputAiDefendant" layoutX="33.0" layoutY="449.0" onAction="#onSendMessageAiDefendant" prefHeight="43.0" prefWidth="220.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textfield" />
-      <Button fx:id="sendMessageAiDefendant" layoutX="264.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessageAiDefendant" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
+      <TextArea fx:id="chatArea" layoutX="33.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textarea" />
+      <TextField fx:id="chatInput" layoutX="33.0" layoutY="449.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="220.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textfield" />
+      <Button fx:id="sendMessage" layoutX="264.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
          <font>
             <Font size="18.0" />
          </font>
       </Button>
-      <Button fx:id="goBackAidDef" layoutX="802.0" layoutY="516.0" mnemonicParsing="false" onAction="#onGoBackAiDef" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #05f9f9;" text="Go Back">
+      <Button fx:id="goBack" layoutX="802.0" layoutY="516.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #05f9f9;" text="Go Back">
          <font>
             <Font size="20.0" />
          </font>
@@ -38,7 +38,7 @@
             <Font size="28.0" />
          </font>
       </Label>
-      <Label fx:id="timerAiDefendant" layoutX="872.0" layoutY="40.0" text="5:00" textFill="#05f9f9">
+      <Label fx:id="timer" layoutX="872.0" layoutY="40.0" text="5:00" textFill="#05f9f9">
          <font>
             <Font size="40.0" />
          </font>

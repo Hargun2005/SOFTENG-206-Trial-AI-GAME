@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="aiDefendant" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
+<Pane fx:id="mainPane" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
    <children>
       <ImageView fitHeight="603.0" fitWidth="1006.0">
          <image>
@@ -24,9 +24,9 @@
             <Image url="@../images/memory/humanmemory/huamwitmemeorychat.png" />
          </image>
       </ImageView>
-      <TextArea fx:id="chatAreaHumanWitness" layoutX="68.0" layoutY="117.0" prefHeight="317.0" prefWidth="266.0" styleClass="transparent-textarea" />
-      <TextField fx:id="chatInputHumanWitness" layoutX="68.0" layoutY="446.0" onAction="#onSendMessageHumanWitness" prefHeight="40.0" prefWidth="201.0" styleClass="transparent-textfield" />
-      <Button fx:id="sendMessageHumanWitness" layoutX="277.0" layoutY="446.0" mnemonicParsing="false" onAction="#onSendMessageHumanWitness" prefHeight="40.0" prefWidth="72.0" style="-fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 2;" text="SEND">
+      <TextArea fx:id="chatArea" layoutX="68.0" layoutY="117.0" prefHeight="317.0" prefWidth="266.0" styleClass="transparent-textarea" />
+      <TextField fx:id="chatInput" layoutX="68.0" layoutY="446.0" onAction="#onSendMessage" prefHeight="40.0" prefWidth="201.0" styleClass="transparent-textfield" />
+      <Button fx:id="sendMessage" layoutX="277.0" layoutY="446.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="40.0" prefWidth="72.0" style="-fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 2;" text="SEND">
          <font>
             <Font name="System Bold" size="16.0" />
          </font>
@@ -36,7 +36,7 @@
             <Image url="@../images/memory/humanmemory/timer.png" />
          </image>
       </ImageView>
-      <Button fx:id="goBackHumanWit" layoutX="822.0" layoutY="509.0" mnemonicParsing="false" onAction="#onGoBackHumanWit" prefHeight="48.0" prefWidth="127.0" style="-fx-background-color: transparent;" text="Go Back">
+      <Button fx:id="goBack" layoutX="822.0" layoutY="509.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="48.0" prefWidth="127.0" style="-fx-background-color: transparent;" text="Go Back">
          <font>
             <Font size="20.0" />
          </font>
@@ -51,7 +51,7 @@
             <Image url="@../images/memory/humanmemory/timer.png" />
          </image>
       </ImageView>
-      <Label fx:id="timerHumanWit" layoutX="872.0" layoutY="40.0" text="5:00">
+      <Label fx:id="timer" layoutX="872.0" layoutY="40.0" text="5:00">
          <font>
             <Font size="40.0" />
          </font>

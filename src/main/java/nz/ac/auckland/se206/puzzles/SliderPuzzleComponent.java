@@ -8,8 +8,8 @@ import javafx.scene.control.Slider;
 import nz.ac.auckland.se206.controllers.ChatHelper;
 
 /**
- * Puzzle component for handling slider-based puzzles.
- * Extracted from AiDefendantFlashbackController for reusability.
+ * Puzzle component for handling slider-based puzzles. Extracted from AiDefendantFlashbackController
+ * for reusability.
  */
 public class SliderPuzzleComponent implements PuzzleComponent {
   private final Slider[] sliders;
@@ -39,7 +39,7 @@ public class SliderPuzzleComponent implements PuzzleComponent {
   public void initialize() {
     for (int i = 0; i < sliders.length; i++) {
       Slider slider = sliders[i];
-      
+
       // Set up slider properties
       slider.setMin(0);
       slider.setMax(100);
@@ -54,12 +54,14 @@ public class SliderPuzzleComponent implements PuzzleComponent {
       slider.valueProperty().addListener(listener);
 
       // Add value changing listener for snap-to-ticks
-      slider.valueChangingProperty().addListener(
-          (obs, wasChanging, changing) -> {
-            if (!changing) {
-              slider.setValue(Math.round(slider.getValue() / 10.0) * 10.0);
-            }
-          });
+      slider
+          .valueChangingProperty()
+          .addListener(
+              (obs, wasChanging, changing) -> {
+                if (!changing) {
+                  slider.setValue(Math.round(slider.getValue() / 10.0) * 10.0);
+                }
+              });
     }
 
     updateSliderColours();
@@ -80,9 +82,7 @@ public class SliderPuzzleComponent implements PuzzleComponent {
     this.onSolvedCallback = callback;
   }
 
-  /**
-   * Listener that reacts to slider value changes and triggers validation and visuals.
-   */
+  /** Listener that reacts to slider value changes and triggers validation and visuals. */
   private class SliderChangeListener implements ChangeListener<Number> {
     @Override
     public void changed(ObservableValue<? extends Number> obs, Number oldVal, Number newVal) {
@@ -92,36 +92,29 @@ public class SliderPuzzleComponent implements PuzzleComponent {
     }
   }
 
-  /**
-   * Records the first interaction with sliders and informs the chat helper once.
-   */
+  /** Records the first interaction with sliders and informs the chat helper once. */
   private void recordSliderInteraction() {
     if (!hasInteracted && chatHelper != null) {
       hasInteracted = true;
       chatHelper.sendInteractionMessage(
-          "Started adjusting the AI decision matrix sliders to understand the defendant's reasoning");
+          "Started adjusting the AI decision matrix sliders to understand the defendant's"
+              + " reasoning");
     }
   }
 
-  /**
-   * Returns true if a value matches a target within a small tolerance.
-   */
+  /** Returns true if a value matches a target within a small tolerance. */
   private boolean isAtTarget(double value, double target) {
     return Math.abs(value - target) < 0.1;
   }
 
-  /**
-   * Updates slider thumb colours to give immediate correctness feedback.
-   */
+  /** Updates slider thumb colours to give immediate correctness feedback. */
   private void updateSliderColours() {
     for (int i = 0; i < sliders.length; i++) {
       applyVisual(sliders[i], isNearTarget(sliders[i].getValue(), targetValues[i]));
     }
   }
 
-  /**
-   * Applies visual style to the slider thumb indicating correctness state.
-   */
+  /** Applies visual style to the slider thumb indicating correctness state. */
   private void applyVisual(Slider slider, boolean correct) {
     if (slider == null) {
       return;
@@ -141,16 +134,12 @@ public class SliderPuzzleComponent implements PuzzleComponent {
         });
   }
 
-  /**
-   * Returns true if value is within one unit of the target.
-   */
+  /** Returns true if value is within one unit of the target. */
   private boolean isNearTarget(double value, double target) {
     return Math.abs(value - target) <= 1.0;
   }
 
-  /**
-   * Validates all sliders against target values and announces success once.
-   */
+  /** Validates all sliders against target values and announces success once. */
   private void validateSliderValues() {
     boolean allCorrect = true;
     for (int i = 0; i < sliders.length; i++) {

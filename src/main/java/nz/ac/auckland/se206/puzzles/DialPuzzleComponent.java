@@ -108,7 +108,7 @@ public class DialPuzzleComponent implements PuzzleComponent {
   /**
    * Handles dial up button click.
    */
-  private void onDialUp(int dialIndex) {
+  public void onDialUp(int dialIndex) {
     recordPuzzleInteraction();
     animateButtonClick(dialButtons[dialIndex][0]);
     
@@ -121,7 +121,7 @@ public class DialPuzzleComponent implements PuzzleComponent {
   /**
    * Handles dial down button click.
    */
-  private void onDialDown(int dialIndex) {
+  public void onDialDown(int dialIndex) {
     recordPuzzleInteraction();
     animateButtonClick(dialButtons[dialIndex][1]);
     
