@@ -33,34 +33,34 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   @FXML private Button dial4Down;
 
   // Dial 1 images
-  @FXML private javafx.scene.image.ImageView organic;
-  @FXML private javafx.scene.image.ImageView money;
-  @FXML private javafx.scene.image.ImageView house;
+  @FXML private ImageView organic;
+  @FXML private ImageView money;
+  @FXML private ImageView house;
 
   // Dial 2 images
-  @FXML private javafx.scene.image.ImageView drone;
-  @FXML private javafx.scene.image.ImageView chemical;
-  @FXML private javafx.scene.image.ImageView robot;
+  @FXML private ImageView drone;
+  @FXML private ImageView chemical;
+  @FXML private ImageView robot;
 
   // Dial 3 images
-  @FXML private javafx.scene.image.ImageView wind;
-  @FXML private javafx.scene.image.ImageView fence;
-  @FXML private javafx.scene.image.ImageView night;
+  @FXML private ImageView wind;
+  @FXML private ImageView fence;
+  @FXML private ImageView night;
 
   // Dial 4 images
-  @FXML private javafx.scene.image.ImageView brokenheart;
-  @FXML private javafx.scene.image.ImageView deadleaf;
-  @FXML private javafx.scene.image.ImageView loss;
+  @FXML private ImageView brokenheart;
+  @FXML private ImageView deadleaf;
+  @FXML private ImageView loss;
 
   // Feedback indicators
-  @FXML private javafx.scene.image.ImageView correctDial1;
-  @FXML private javafx.scene.image.ImageView wrongDial1;
-  @FXML private javafx.scene.image.ImageView correctDial2;
-  @FXML private javafx.scene.image.ImageView wrongDial2;
-  @FXML private javafx.scene.image.ImageView correctDial3;
-  @FXML private javafx.scene.image.ImageView wrongDial3;
-  @FXML private javafx.scene.image.ImageView correctDial4;
-  @FXML private javafx.scene.image.ImageView wrongDial4;
+  @FXML private ImageView correctDial1;
+  @FXML private ImageView wrongDial1;
+  @FXML private ImageView correctDial2;
+  @FXML private ImageView wrongDial2;
+  @FXML private ImageView correctDial3;
+  @FXML private ImageView wrongDial3;
+  @FXML private ImageView correctDial4;
+  @FXML private ImageView wrongDial4;
 
   @FXML private Label orderFeedback;
 
