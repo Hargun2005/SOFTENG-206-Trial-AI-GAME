@@ -166,15 +166,6 @@ public class MainController implements Initializable {
         controller.registerWithGlobalTimer();
         // Start the correct slideshow and navigate to memory chat scene on completion
         controller.startSlideshow(() -> showChatScene(stage, participant.getPuzzleFxmlPath()));
-        // Register timer with slideshow controller
-        Object controller = loader.getController();
-        
-        if (controller instanceof AiDefendantSlideshowController) {
-          ((AiDefendantSlideshowController) controller).registerWithGlobalTimer();
-          ((AiDefendantSlideshowController) controller)
-              .startSlideshow(() -> showChatScene(stage, chatFxml));
-        } else if (controller instanceof AiWitnessSlideshowController) {
- 
         // Set the slideshow scene on the stage
         stage.setScene(new Scene(root));
         stage.show();
