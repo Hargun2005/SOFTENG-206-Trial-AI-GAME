@@ -8,18 +8,19 @@ import java.util.Map;
  */
 public class ParticipantRegistry {
   private static ParticipantRegistry instance;
-  private final Map<ParticipantType, Participant> participants;
 
-  private ParticipantRegistry() {
-    participants = new HashMap<>();
-    initializeParticipants();
-  }
+  private final Map<ParticipantType, Participant> participants;
 
   public static ParticipantRegistry getInstance() {
     if (instance == null) {
       instance = new ParticipantRegistry();
     }
     return instance;
+  }
+
+  private ParticipantRegistry() {
+    participants = new HashMap<>();
+    initializeParticipants();
   }
 
   private void initializeParticipants() {

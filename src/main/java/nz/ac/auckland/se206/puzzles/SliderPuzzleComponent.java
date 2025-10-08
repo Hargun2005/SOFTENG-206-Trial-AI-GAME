@@ -12,15 +12,15 @@ import nz.ac.auckland.se206.controllers.ChatHelper;
  * for reusability.
  */
 public class SliderPuzzleComponent implements PuzzleComponent {
+  private static final String DEFAULT_ACCENT = "";
+  private static final String GREEN_COLOR = "-fx-background-color: #00ff00;";
+
   private final Slider[] sliders;
   private final double[] targetValues;
   private final ChatHelper chatHelper;
   private Runnable onSolvedCallback;
   private boolean solved = false;
   private boolean hasInteracted = false;
-
-  private static final String DEFAULT_ACCENT = "";
-  private static final String GREEN_COLOR = "-fx-background-color: #00ff00;";
 
   /**
    * Creates a new slider puzzle component.
@@ -69,7 +69,7 @@ public class SliderPuzzleComponent implements PuzzleComponent {
 
   @Override
   public void cleanUp() {
-    // Cleanp is handled by JavaFX automatically when the component is destroyed
+    // Cleanup is handled by JavaFX automatically when the component is destroyed
   }
 
   @Override
@@ -80,16 +80,6 @@ public class SliderPuzzleComponent implements PuzzleComponent {
   @Override
   public void onPuzzleSolved(Runnable callback) {
     this.onSolvedCallback = callback;
-  }
-
-  /** Listener that reacts to slider value changes and triggers validation and visuals. */
-  private class SliderChangeListener implements ChangeListener<Number> {
-    @Override
-    public void changed(ObservableValue<? extends Number> obs, Number oldVal, Number newVal) {
-      recordSliderInteraction();
-      updateSliderColours();
-      validateSliderValues();
-    }
   }
 
   /** Records the first interaction with sliders and informs the chat helper once. */
@@ -162,6 +152,16 @@ public class SliderPuzzleComponent implements PuzzleComponent {
       if (onSolvedCallback != null) {
         onSolvedCallback.run();
       }
+    }
+  }
+
+  /** Listener that reacts to slider value changes and triggers validation and visuals. */
+  private class SliderChangeListener implements ChangeListener<Number> {
+    @Override
+    public void changed(ObservableValue<? extends Number> obs, Number oldVal, Number newVal) {
+      recordSliderInteraction();
+      updateSliderColours();
+      validateSliderValues();
     }
   }
 }
