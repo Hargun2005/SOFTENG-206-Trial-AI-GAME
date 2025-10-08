@@ -18,12 +18,12 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
   @FXML private Button accessDataPacket;
   @FXML private TextField textInputDataPacket;
   @FXML private AnchorPane llog;
-  @FXML private Pane aiDefendant;
+  @FXML private Pane aiWitness;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     // Set up click handler for the main pane to hide popup when clicking outside
-    aiDefendant.setOnMouseClicked(this::handleMainPaneClick);
+    aiWitness.setOnMouseClicked(this::handleMainPaneClick);
 
     // Set up click handler for the popup to prevent it from closing when clicked
     llog.setOnMouseClicked(
@@ -38,8 +38,9 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
   @Override
   protected void setupPuzzleElements() {
     if (textInputDataPacket != null && accessDataPacket != null && llog != null) {
-      puzzleComponent = currentParticipant.createPuzzleComponent(
-          textInputDataPacket, accessDataPacket, "#A26GB7", llog, chatHelper);
+      puzzleComponent =
+          currentParticipant.createPuzzleComponent(
+              textInputDataPacket, accessDataPacket, "#A26GB7", llog, chatHelper);
       if (puzzleComponent != null) {
         puzzleComponent.initialize();
       }
@@ -58,7 +59,6 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
       System.out.println("Data packet popup hidden");
     }
   }
-
 
   /**
    * Handles showing the data packet popup when the "Decrypt Data Packet/Access Data Packet" button
