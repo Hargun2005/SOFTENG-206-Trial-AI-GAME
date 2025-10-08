@@ -126,7 +126,7 @@ public abstract class BaseFlashbackController implements Initializable {
 
     // Clean up puzzle component
     if (puzzleComponent != null) {
-      puzzleComponent.cleanup();
+      puzzleComponent.cleanUp();
     }
 
     try {
