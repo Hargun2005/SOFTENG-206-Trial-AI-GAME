@@ -13,6 +13,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import nz.ac.auckland.se206.participants.Participant;
+import nz.ac.auckland.se206.participants.ParticipantRegistry;
+import nz.ac.auckland.se206.participants.ParticipantType;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
@@ -138,53 +141,41 @@ public class MainController implements Initializable {
    * (subsequent times).
    *
    * @param event the ActionEvent triggered by clicking a flashback button
+   * @param participant the participant whose flashback is being accessed
    * @param hasShownSlideshow boolean flag indicating if the slideshow has been shown before
-   * @param slideshowFxml the FXML file path for the character's slideshow scene
-   * @param chatFxml the FXML file path for the character's chat interface
    * @param setHasShownSlideshow Consumer function to update the slideshow shown flag
    */
   private void handleFlashbackButton(
       ActionEvent event,
+      Participant participant,
       boolean hasShownSlideshow,
-      String slideshowFxml,
-      String chatFxml,
       java.util.function.Consumer<Boolean> setHasShownSlideshow) {
     // Debug message to indicate which button was clicked
-    System.out.println(chatFxml + " flashback button clicked!");
+    System.out.println(participant.getDisplayName() + " flashback button clicked!");
     // Get the current stage from the event source
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     // If slideshow hasn't been shown yet, load and show it
     if (!hasShownSlideshow) {
       setHasShownSlideshow.accept(true);
       try {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(slideshowFxml));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/slideshow.fxml"));
         Parent root = loader.load();
-        // Register timer with slideshow controller
-        Object controller = loader.getController();
-        // Start the correct slideshow and navigate to memory scene on completion
-        if (controller instanceof AiDefendantSlideshowController) {
-          ((AiDefendantSlideshowController) controller).registerWithGlobalTimer();
-          ((AiDefendantSlideshowController) controller)
-              .startSlideshow(() -> showChatScene(stage, chatFxml));
-        } else if (controller instanceof AiWitnessSlideshowController) {
-          ((AiWitnessSlideshowController) controller).registerWithGlobalTimer();
-          ((AiWitnessSlideshowController) controller)
-              .startSlideshow(() -> showChatScene(stage, chatFxml));
-        } else if (controller instanceof HumanWitnessSlideshowController) {
-          ((HumanWitnessSlideshowController) controller).registerWithGlobalTimer();
-          ((HumanWitnessSlideshowController) controller)
-              .startSlideshow(() -> showChatScene(stage, chatFxml));
-        }
+
+        BaseSlideshowController controller = loader.getController();
+        controller.setParticipant(participant);
+        controller.registerWithGlobalTimer();
+        // Start the correct slideshow and navigate to memory chat scene on completion
+        controller.startSlideshow(() -> showChatScene(stage, participant.getPuzzleFxmlPath()));
         // Set the slideshow scene on the stage
         stage.setScene(new Scene(root));
         stage.show();
       } catch (IOException e) {
-        System.err.println("Failed to load the slideshow FXML file: " + slideshowFxml);
+        System.err.println("Failed to load the slideshow FXML file");
         e.printStackTrace();
       }
       // If slideshow has already been shown, directly navigate to chat interface
     } else {
-      showChatScene(stage, chatFxml);
+      showChatScene(stage, participant.getPuzzleFxmlPath());
     }
   }
 
@@ -210,12 +201,12 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onAiDefendantFlashbackPressed(ActionEvent event) {
+    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_DEFENDANT);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
+        participant,
         hasShownAiDefendantSlideshow,
-        "/fxml/aiDefendantSlideshow.fxml",
-        "/fxml/aiDefendantFlashback.fxml",
         value -> hasShownAiDefendantSlideshow = value);
   }
 
@@ -228,12 +219,12 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onAiWitnessFlashback(ActionEvent event) {
+    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_WITNESS);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
+        participant,
         hasShownAiWitnessSlideshow,
-        "/fxml/aiWitnessSlideshow.fxml",
-        "/fxml/aiWitnessFlashback.fxml",
         value -> hasShownAiWitnessSlideshow = value);
   }
 
@@ -246,12 +237,12 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onHumanWitnessFlashback(ActionEvent event) {
+    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.HUMAN_WITNESS);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
+        participant,
         hasShownHumanWitnessSlideshow,
-        "/fxml/humanWitnessSlideshow.fxml",
-        "/fxml/humanWitnessFlashback.fxml",
         value -> hasShownHumanWitnessSlideshow = value);
   }
 

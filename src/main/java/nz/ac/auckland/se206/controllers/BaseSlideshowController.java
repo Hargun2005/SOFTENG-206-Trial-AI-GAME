@@ -1,0 +1,103 @@
+package nz.ac.auckland.se206.controllers;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import nz.ac.auckland.se206.participants.Participant;
+
+/**
+ * Base controller for all slideshow scenes.
+ * Handles common slideshow functionality with dynamic participant-specific content.
+ */
+public class BaseSlideshowController {
+  @FXML private ImageView slide1;
+  @FXML private ImageView slide2;
+  @FXML private ImageView slide3;
+  @FXML private Label slideshowTimer;
+  @FXML private Button rightSlideButton;
+
+  private Runnable onSlideshowFinished;
+  private int currentSlide = 1;
+  private Participant currentParticipant;
+
+  /**
+   * Sets the participant for this slideshow and loads their slide images.
+   *
+   * @param participant the participant whose slides to display
+   */
+  public void setParticipant(Participant participant) {
+    this.currentParticipant = participant;
+    loadSlideImages();
+  }
+
+  /**
+   * Loads the slide images for the current participant.
+   */
+  private void loadSlideImages() {
+    if (currentParticipant == null) {
+      return;
+    }
+
+    String[] slideImages = currentParticipant.getSlideImages();
+    String basePath = "/images/flashback/";
+
+    if (slideImages.length >= 1) {
+      slide1.setImage(new Image(getClass().getResourceAsStream(basePath + slideImages[0])));
+    }
+    if (slideImages.length >= 2) {
+      slide2.setImage(new Image(getClass().getResourceAsStream(basePath + slideImages[1])));
+    }
+    if (slideImages.length >= 3) {
+      slide3.setImage(new Image(getClass().getResourceAsStream(basePath + slideImages[2])));
+    }
+  }
+
+  /**
+   * Handles the right slide button click to advance through slides.
+   */
+  @FXML
+  private void onRightSlide() {
+    System.out.println("Right slide button clicked. Current slide: " + currentSlide);
+    // Move to the next slide or finish the slideshow
+    if (currentSlide < 3) {
+      setSlideVisible(currentSlide + 1);
+    } else if (currentSlide == 3) {
+      // Redirect to chat scene
+      if (onSlideshowFinished != null) {
+        onSlideshowFinished.run();
+      }
+    }
+  }
+
+  /**
+   * Sets which slide is visible and hides the others.
+   *
+   * @param slideNumber the slide number to show (1, 2, or 3)
+   */
+  private void setSlideVisible(int slideNumber) {
+    slide1.setVisible(slideNumber == 1);
+    slide2.setVisible(slideNumber == 2);
+    slide3.setVisible(slideNumber == 3);
+    currentSlide = slideNumber;
+  }
+
+  /**
+   * Starts the slideshow from the first slide and sets the callback for when it finishes.
+   *
+   * @param onFinished callback to execute when slideshow completes
+   */
+  public void startSlideshow(Runnable onFinished) {
+    this.onSlideshowFinished = onFinished;
+    setSlideVisible(1);
+  }
+
+  /**
+   * Registers the slideshow timer label with the global timer manager
+   * so it stays in sync with the main game timer.
+   */
+  public void registerWithGlobalTimer() {
+    GlobalTimerManager.getInstance().registerTimerLabel(slideshowTimer);
+  }
+}

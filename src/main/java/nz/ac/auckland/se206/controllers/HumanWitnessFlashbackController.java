@@ -1,47 +1,25 @@
 package nz.ac.auckland.se206.controllers;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
+import nz.ac.auckland.se206.participants.HumanWitnessParticipant;
+import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 import nz.ac.auckland.se206.ui.animations.GoldenGlowAnimator;
 
-public class HumanWitnessFlashbackController implements Initializable {
+public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
-  @FXML private Button sendMessageHumanWitness;
-
-  @FXML private Button goBackHumanWit;
-
+  // Human Witness specific FXML elements
   @FXML private Button letter;
-
-  @FXML private Label timerHumanWit;
-
-  @FXML private TextArea chatAreaHumanWitness;
-
-  @FXML private TextField chatInputHumanWitness;
-
   @FXML private AnchorPane dialpuzzzle;
-
   @FXML private AnchorPane openletter;
-
   @FXML private AnchorPane readLetter;
-
-  @FXML private AnchorPane loading;
-
   @FXML private Button openLetter;
-
   @FXML private Button readLetterButton;
 
   // Dial buttons
@@ -95,35 +73,107 @@ public class HumanWitnessFlashbackController implements Initializable {
   private ChatHelper chatHelper;
   private GoldenGlowAnimator glowAnimator;
 
-  // Track if player has interacted with puzzle (to record it only once)
-  private boolean hasInteractedWithPuzzle = false;
-
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Register the timer label with the global timer manager
-    GlobalTimerManager.getInstance().registerTimerLabel(timerHumanWit);
-
-    // Register loading pane with global loading manager
-    GlobalLoadingManager.getInstance().registerLoadingPane(loading);
-
-    // Initialize chat functionality
-    try {
-      // Start tracking this character's flashback for shared knowledge
-      SharedKnowledgeManager.getInstance().startFlashback("Human Witness");
-
-      chatHelper = new ChatHelper("humanwitness.txt", "Human Witness", chatAreaHumanWitness);
-
-      // Refresh shared knowledge in case other characters have had conversations
-      chatHelper.refreshSharedKnowledge();
-    } catch (Exception e) {
-      e.printStackTrace();
-    }
-
     // Add pulsing golden glow effect to the button
     setupGoldenGlowAnimation();
 
+    // Initialize common functionality
+    initializeCommon(new HumanWitnessParticipant());
+
     // Initialize dial displays to show the starting images
     initializeDials();
+  }
+
+  @Override
+  protected void setupPuzzleElements() {
+    if (dial1Up != null && dial2Up != null && dial3Up != null && dial4Up != null) {
+      // Create dial buttons array
+      Button[][] dialButtons = {
+        {dial1Up, dial1Down},
+        {dial2Up, dial2Down},
+        {dial3Up, dial3Down},
+        {dial4Up, dial4Down}
+      };
+
+      // Create dial images array
+      ImageView[][] dialImages = {
+        {organic, money, house},
+        {drone, chemical, robot},
+        {wind, fence, night},
+        {brokenheart, deadleaf, loss}
+      };
+
+      // Target positions: organic(0), drone(0), wind(0), brokenheart(0) OR deadleaf(1)
+      int[] targetPositions = {0, 0, 0, 0};
+
+      // Correct and wrong indicators
+      ImageView[] correctIndicators = {correctDial1, correctDial2, correctDial3, correctDial4};
+      ImageView[] wrongIndicators = {wrongDial1, wrongDial2, wrongDial3, wrongDial4};
+
+      puzzleComponent =
+          currentParticipant.createPuzzleComponent(
+              dialButtons,
+              dialImages,
+              targetPositions,
+              correctIndicators,
+              wrongIndicators,
+              orderFeedback,
+              chatHelper);
+      if (puzzleComponent != null) {
+        puzzleComponent.initialize();
+        puzzleComponent.onPuzzleSolved(this::onPuzzleSolved);
+      }
+    }
+  }
+
+  @Override
+  protected PuzzleComponent getPuzzleComponent() {
+    return puzzleComponent;
+  }
+
+  /** Handles puzzle solved event. */
+  private void onPuzzleSolved() {
+    // Mark puzzle as solved in global session state
+    GameSession session = GameSession.getInstance();
+    session.setHumanMemoryPuzzleSolved();
+
+    // Show checkmarks on all dials
+    correctDial1.setVisible(true);
+    correctDial2.setVisible(true);
+    correctDial3.setVisible(true);
+    correctDial4.setVisible(true);
+
+    // Show "SOLVED" message in green with larger font
+    orderFeedback.setText("SOLVED");
+    orderFeedback.setStyle("-fx-text-fill: green; -fx-font-size: 30px; -fx-font-weight: bold;");
+    orderFeedback.setVisible(true);
+
+    // Create a timeline to delay the transition
+    javafx.animation.Timeline successTimeline = new javafx.animation.Timeline();
+    javafx.animation.KeyFrame delayFrame =
+        new javafx.animation.KeyFrame(
+            javafx.util.Duration.seconds(1.5), // 1.5 second delay
+            e -> {
+              // Hides the feedback
+              hideAllFeedback();
+
+              // Permanently hide dial puzzle for this session since it's solved
+              if (dialpuzzzle != null) {
+                dialpuzzzle.setVisible(false);
+                dialpuzzzle.setDisable(true); // Also disable it to prevent any interaction
+                System.out.println("Dial puzzle permanently hidden for this session");
+              }
+
+              // Proceed to open letter
+              if (openletter != null) {
+                openletter.setVisible(true);
+                openletter.toFront();
+                System.out.println("Letter opened successfully!");
+              }
+            });
+    successTimeline.getKeyFrames().add(delayFrame);
+    successTimeline.play();
   }
 
   /** Initialize all dials to their starting positions. */
@@ -134,81 +184,10 @@ public class HumanWitnessFlashbackController implements Initializable {
     updateDial4Display();
   }
 
-  /** Records player interaction with puzzle (called only once per session). */
-  private void recordPuzzleInteraction() {
-    if (!hasInteractedWithPuzzle) {
-      hasInteractedWithPuzzle = true;
-      if (chatHelper != null) {
-        chatHelper.sendInteractionMessage(
-            "Started examining and manipulating the memory dial puzzle");
-      }
-      System.out.println("Recorded puzzle interaction for AI awareness");
-    }
-  }
-
   /** Sets up a flickering golden glow animation for the letter button. */
   private void setupGoldenGlowAnimation() {
     glowAnimator = new GoldenGlowAnimator(letter);
     glowAnimator.startAnimation();
-  }
-
-  /**
-   * Handles sending messages to the Human Witness.
-   *
-   * @param event the action event triggered when the user presses Enter or clicks Send
-   */
-  @FXML
-  private void onSendMessageHumanWitness(ActionEvent event) {
-    // Get the user's message and trim whitespace
-    String userMessage = chatInputHumanWitness.getText().trim();
-    if (userMessage.isEmpty()) {
-      return;
-    }
-    // Clear the input field immediately for better UX
-    chatInputHumanWitness.clear();
-    // Send the message via ChatHelper
-    if (chatHelper != null) {
-      chatHelper.sendMessage(userMessage);
-    }
-  }
-
-  @FXML
-  private void onGoBackHumanWit(ActionEvent event) {
-    System.out.println("Go Back from Human Witness clicked");
-
-    // End the flashback knowledge tracking
-    SharedKnowledgeManager.getInstance().endFlashback();
-
-    // Save current chat state before navigating away
-    if (chatHelper != null) {
-      ChatHistoryManager.getInstance()
-          .saveChatDisplay("Human Witness", chatAreaHumanWitness.getText());
-    }
-
-    try {
-      // Load the main.fxml page
-      FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
-      Parent root = loader.load();
-
-      // Get the MainController instance to update verdict button state
-      MainController mainController = loader.getController();
-      if (mainController != null) {
-        mainController.checkAndEnableVerdictButton();
-      }
-
-      // Get the current stage
-      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-      // Set the new scene
-      Scene scene = new Scene(root);
-      stage.setScene(scene);
-      stage.show();
-
-      System.out.println("Successfully navigated back to main page");
-    } catch (IOException e) {
-      System.err.println("Failed to load main page: " + e.getMessage());
-      e.printStackTrace();
-    }
   }
 
   @FXML
@@ -257,8 +236,10 @@ public class HumanWitnessFlashbackController implements Initializable {
   private void onOpenLetter(ActionEvent event) {
     System.out.println("Open Letter button clicked");
 
-    // Validate the puzzle pattern
-    validatePuzzlePattern();
+    // Validate the puzzle pattern using puzzle component
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).validatePuzzlePattern();
+    }
   }
 
   @FXML
@@ -282,152 +263,62 @@ public class HumanWitnessFlashbackController implements Initializable {
     }
   }
 
-  /**
-   * Provides visual feedback for button clicks by briefly reducing the opacity of the button's
-   * arrow image.
-   */
-  private void animateButtonClick(Button button) {
-    javafx.scene.image.ImageView imageView = (javafx.scene.image.ImageView) button.getGraphic();
-    if (imageView != null) {
-      // Create a brief opacity animation
-      javafx.animation.Timeline timeline = new javafx.animation.Timeline();
-      javafx.animation.KeyFrame keyFrame1 =
-          new javafx.animation.KeyFrame(
-              javafx.util.Duration.millis(0),
-              new javafx.animation.KeyValue(imageView.opacityProperty(), 1.0));
-      javafx.animation.KeyFrame keyFrame2 =
-          new javafx.animation.KeyFrame(
-              javafx.util.Duration.millis(100),
-              new javafx.animation.KeyValue(imageView.opacityProperty(), 0.3));
-      javafx.animation.KeyFrame keyFrame3 =
-          new javafx.animation.KeyFrame(
-              javafx.util.Duration.millis(200),
-              new javafx.animation.KeyValue(imageView.opacityProperty(), 1.0));
-      timeline.getKeyFrames().addAll(keyFrame1, keyFrame2, keyFrame3);
-      timeline.play();
-    }
-  }
-
-  // Dial control methods with image cycling functionality
+  // Dial control methods - now handled by puzzle component
   @FXML
   private void onDial1Up(ActionEvent event) {
-    System.out.println("Dial 1 Up clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial1Up);
-
-    // Move up only if not at the top (position 2)
-    if (dial1Position < 2) {
-      dial1Position++;
-      updateDial1Display();
-    } else {
-      System.out.println("Dial 1 already at top position (house)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(0);
     }
   }
 
   @FXML
   private void onDial1Down(ActionEvent event) {
-    System.out.println("Dial 1 Down clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial1Down);
-
-    // Move down only if not at the bottom (position 0)
-    if (dial1Position > 0) {
-      dial1Position--;
-      updateDial1Display();
-    } else {
-      System.out.println("Dial 1 already at bottom position (organic)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(0);
     }
   }
 
   @FXML
   private void onDial2Up(ActionEvent event) {
-    System.out.println("Dial 2 Up clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial2Up);
-
-    // Move up only if not at the top (position 2)
-    if (dial2Position < 2) {
-      dial2Position++;
-      updateDial2Display();
-    } else {
-      System.out.println("Dial 2 already at top position (robot)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(1);
     }
   }
 
   @FXML
   private void onDial2Down(ActionEvent event) {
-    System.out.println("Dial 2 Down clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial2Down);
-
-    // Move down only if not at the bottom (position 0)
-    if (dial2Position > 0) {
-      dial2Position--;
-      updateDial2Display();
-    } else {
-      System.out.println("Dial 2 already at bottom position (drone)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(1);
     }
   }
 
   @FXML
   private void onDial3Up(ActionEvent event) {
-    System.out.println("Dial 3 Up clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial3Up);
-
-    // Move up only if not at the top (position 2)
-    if (dial3Position < 2) {
-      dial3Position++;
-      updateDial3Display();
-    } else {
-      System.out.println("Dial 3 already at top position (night)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(2);
     }
   }
 
   @FXML
   private void onDial3Down(ActionEvent event) {
-    System.out.println("Dial 3 Down clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial3Down);
-
-    // Move down only if not at the bottom (position 0)
-    if (dial3Position > 0) {
-      dial3Position--;
-      updateDial3Display();
-    } else {
-      System.out.println("Dial 3 already at bottom position (wind)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(2);
     }
   }
 
   @FXML
   private void onDial4Up(ActionEvent event) {
-    System.out.println("Dial 4 Up clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial4Up);
-
-    // Move up only if not at the top (position 2)
-    if (dial4Position < 2) {
-      dial4Position++;
-      updateDial4Display();
-    } else {
-      System.out.println("Dial 4 already at top position (loss)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(3);
     }
   }
 
   @FXML
   private void onDial4Down(ActionEvent event) {
-    System.out.println("Dial 4 Down clicked");
-    recordPuzzleInteraction(); // Record that player is interacting with puzzle
-    animateButtonClick(dial4Down);
-
-    // Move down only if not at the bottom (position 0)
-    if (dial4Position > 0) {
-      dial4Position--;
-      updateDial4Display();
-    } else {
-      System.out.println("Dial 4 already at bottom position (brokenheart)");
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(3);
     }
-  } // Helper methods to update dial displays
+  }
 
   private void updateDial1Display() {
     // Hide all dial 1 images
@@ -519,134 +410,6 @@ public class HumanWitnessFlashbackController implements Initializable {
         System.out.println("Dial 4 showing: loss");
         break;
     }
-  }
-
-  /**
-   * Validates the current puzzle pattern and provides feedback. Correct pattern: organic(0),
-   * drone(0), wind(0), brokenheart(0) OR deadleaf(1)
-   */
-  private void validatePuzzlePattern() {
-    // Define the correct pattern: organic, drone, wind, and (brokenheart OR deadleaf)
-    boolean dial1Correct = (dial1Position == 0); // organic
-    boolean dial2Correct = (dial2Position == 0); // drone
-    boolean dial3Correct = (dial3Position == 0); // wind
-    boolean dial4Correct = (dial4Position == 0 || dial4Position == 1); // brokenheart OR deadleaf
-
-    boolean puzzleSolved = dial1Correct && dial2Correct && dial3Correct && dial4Correct;
-
-    if (puzzleSolved) {
-      // Show success feedback and proceed to next stage
-      showSuccessFeedback();
-    } else {
-      // Show failure feedback with specific indicators
-      showFailureFeedback(dial1Correct, dial2Correct, dial3Correct, dial4Correct);
-    }
-  }
-
-  /** Shows success feedback with checkmarks and proceeds to open the letter. */
-  private void showSuccessFeedback() {
-    System.out.println("Puzzle solved correctly!");
-
-    // Mark puzzle as solved in global session state
-    GameSession session = GameSession.getInstance();
-    session.setHumanMemoryPuzzleSolved();
-
-    // Record this interaction for AI awareness using ChatHelper
-    if (chatHelper != null) {
-      chatHelper.sendInteractionMessage(
-          "Successfully solved the memory dial puzzle, revealing the hidden letter");
-    }
-
-    // Show checkmarks on all dials
-    correctDial1.setVisible(true);
-    correctDial2.setVisible(true);
-    correctDial3.setVisible(true);
-    correctDial4.setVisible(true);
-
-    // Show "SOLVED" message in green with larger font
-    orderFeedback.setText("SOLVED");
-    orderFeedback.setStyle("-fx-text-fill: green; -fx-font-size: 30px; -fx-font-weight: bold;");
-    orderFeedback.setVisible(true);
-
-    // Create a timeline to delay the transition
-    javafx.animation.Timeline successTimeline = new javafx.animation.Timeline();
-    javafx.animation.KeyFrame delayFrame =
-        new javafx.animation.KeyFrame(
-            javafx.util.Duration.seconds(1.5), // 1.5 second delay
-            e -> {
-              // Hides the feedback
-              hideAllFeedback();
-
-              // Permanently hide dial puzzle for this session since it's solved
-              if (dialpuzzzle != null) {
-                dialpuzzzle.setVisible(false);
-                dialpuzzzle.setDisable(true); // Also disable it to prevent any interaction
-                System.out.println("Dial puzzle permanently hidden for this session");
-              }
-
-              // Proceed to open letter
-              if (openletter != null) {
-                openletter.setVisible(true);
-                openletter.toFront();
-                System.out.println("Letter opened successfully!");
-              }
-            });
-    successTimeline.getKeyFrames().add(delayFrame);
-    successTimeline.play();
-  }
-
-  /** Shows failure feedback with wrong/correct indicators and try again message. */
-  private void showFailureFeedback(
-      boolean dial1Correct, boolean dial2Correct, boolean dial3Correct, boolean dial4Correct) {
-    System.out.println("Puzzle pattern incorrect!");
-
-    // Record this failed attempt for AI awareness using ChatHelper
-    if (chatHelper != null) {
-      chatHelper.sendInteractionMessage(
-          "Attempted to solve the memory dial puzzle but the combination was incorrect");
-    }
-
-    // Show appropriate feedback for each dial
-    if (dial1Correct) {
-      correctDial1.setVisible(true);
-    } else {
-      wrongDial1.setVisible(true);
-    }
-
-    if (dial2Correct) {
-      correctDial2.setVisible(true);
-    } else {
-      wrongDial2.setVisible(true);
-    }
-
-    if (dial3Correct) {
-      correctDial3.setVisible(true);
-    } else {
-      wrongDial3.setVisible(true);
-    }
-
-    if (dial4Correct) {
-      correctDial4.setVisible(true);
-    } else {
-      wrongDial4.setVisible(true);
-    }
-
-    // Show "TRY AGAIN" message
-    orderFeedback.setText("TRY AGAIN");
-    orderFeedback.setStyle("-fx-text-fill: red; -fx-font-size: 30px; -fx-font-weight: bold;");
-    orderFeedback.setVisible(true);
-
-    // Create a timeline to hide feedback after delay
-    javafx.animation.Timeline failureTimeline = new javafx.animation.Timeline();
-    javafx.animation.KeyFrame delayFrame =
-        new javafx.animation.KeyFrame(
-            javafx.util.Duration.seconds(2.0), // 2 second delay
-            e -> {
-              hideAllFeedback();
-              System.out.println("Feedback cleared - try again!");
-            });
-    failureTimeline.getKeyFrames().add(delayFrame);
-    failureTimeline.play();
   }
 
   /** Hides all feedback indicators and messages. */
