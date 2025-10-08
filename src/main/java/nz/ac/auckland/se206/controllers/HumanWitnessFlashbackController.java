@@ -87,13 +87,10 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
     // Add pulsing golden glow effect to the button
     setupGoldenGlowAnimation();
 
-    // Initialize common functionality
     initializeCommon(new HumanWitnessParticipant());
 
-    // Initialize dial arrays
     initializeDialArrays();
 
-    // Initialize dial displays to show the starting images
     initializeDials();
   }
 
