@@ -1,15 +1,13 @@
 package nz.ac.auckland.se206.participants;
 
-import nz.ac.auckland.se206.puzzles.PuzzleComponent;
-import nz.ac.auckland.se206.puzzles.PasscodePuzzleComponent;
-import nz.ac.auckland.se206.controllers.ChatHelper;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import nz.ac.auckland.se206.controllers.ChatHelper;
+import nz.ac.auckland.se206.puzzles.PasscodePuzzleComponent;
+import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
-/**
- * Participant representing the AI Witness character.
- */
+/** Participant representing the AI Witness character. */
 public class AiWitnessParticipant extends Participant {
 
   public AiWitnessParticipant() {
@@ -35,7 +33,8 @@ public class AiWitnessParticipant extends Participant {
       String correctPasscode = (String) puzzleElements[2];
       AnchorPane popup = (AnchorPane) puzzleElements[3];
       ChatHelper chatHelper = (ChatHelper) puzzleElements[4];
-      return new PasscodePuzzleComponent(inputField, submitButton, correctPasscode, popup, chatHelper);
+      return new PasscodePuzzleComponent(
+          inputField, submitButton, correctPasscode, popup, chatHelper);
     }
     return null;
   }

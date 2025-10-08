@@ -201,7 +201,8 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onAiDefendantFlashbackPressed(ActionEvent event) {
-    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_DEFENDANT);
+    Participant participant =
+        ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_DEFENDANT);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
@@ -219,7 +220,8 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onAiWitnessFlashback(ActionEvent event) {
-    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_WITNESS);
+    Participant participant =
+        ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_WITNESS);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
@@ -237,7 +239,8 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onHumanWitnessFlashback(ActionEvent event) {
-    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.HUMAN_WITNESS);
+    Participant participant =
+        ParticipantRegistry.getInstance().getParticipant(ParticipantType.HUMAN_WITNESS);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,

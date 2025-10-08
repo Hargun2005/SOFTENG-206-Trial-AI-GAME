@@ -21,8 +21,8 @@ import nz.ac.auckland.se206.participants.Participant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
 /**
- * Base controller for all flashback scenes.
- * Handles common flashback functionality including chat, timer, and navigation.
+ * Base controller for all flashback scenes. Handles common flashback functionality including chat,
+ * timer, and navigation.
  */
 public abstract class BaseFlashbackController implements Initializable {
   // Common FXML elements
@@ -63,7 +63,8 @@ public abstract class BaseFlashbackController implements Initializable {
       // Start tracking this character's flashback for shared knowledge
       SharedKnowledgeManager.getInstance().startFlashback(participant.getDisplayName());
 
-      chatHelper = new ChatHelper(participant.getPromptFile(), participant.getDisplayName(), chatArea);
+      chatHelper =
+          new ChatHelper(participant.getPromptFile(), participant.getDisplayName(), chatArea);
 
       // Refresh shared knowledge in case other characters have had conversations
       chatHelper.refreshSharedKnowledge();
@@ -75,15 +76,11 @@ public abstract class BaseFlashbackController implements Initializable {
     setupPuzzleElements();
   }
 
-  /**
-   * Sets up participant-specific puzzle elements.
-   * Must be implemented by subclasses.
-   */
+  /** Sets up participant-specific puzzle elements. Must be implemented by subclasses. */
   protected abstract void setupPuzzleElements();
 
   /**
-   * Gets the puzzle component for this flashback.
-   * Must be implemented by subclasses.
+   * Gets the puzzle component for this flashback. Must be implemented by subclasses.
    *
    * @return the puzzle component
    */

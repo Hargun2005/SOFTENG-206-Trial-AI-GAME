@@ -1,13 +1,11 @@
 package nz.ac.auckland.se206.participants;
 
+import javafx.scene.control.Slider;
+import nz.ac.auckland.se206.controllers.ChatHelper;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 import nz.ac.auckland.se206.puzzles.SliderPuzzleComponent;
-import nz.ac.auckland.se206.controllers.ChatHelper;
-import javafx.scene.control.Slider;
 
-/**
- * Participant representing the AI Defendant character.
- */
+/** Participant representing the AI Defendant character. */
 public class AiDefendantParticipant extends Participant {
 
   public AiDefendantParticipant() {
@@ -28,7 +26,9 @@ public class AiDefendantParticipant extends Participant {
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
     if (puzzleElements.length >= 4) {
-      Slider[] sliders = {(Slider) puzzleElements[0], (Slider) puzzleElements[1], (Slider) puzzleElements[2]};
+      Slider[] sliders = {
+        (Slider) puzzleElements[0], (Slider) puzzleElements[1], (Slider) puzzleElements[2]
+      };
       ChatHelper chatHelper = (ChatHelper) puzzleElements[3];
       double[] targetValues = {0.0, 10.0, 90.0}; // protocol, risk, threat
       return new SliderPuzzleComponent(sliders, targetValues, chatHelper);

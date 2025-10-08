@@ -10,8 +10,8 @@ import javafx.util.Duration;
 import nz.ac.auckland.se206.controllers.ChatHelper;
 
 /**
- * Puzzle component for handling dial-based puzzles.
- * Extracted from HumanWitnessFlashbackController for reusability.
+ * Puzzle component for handling dial-based puzzles. Extracted from HumanWitnessFlashbackController
+ * for reusability.
  */
 public class DialPuzzleComponent implements PuzzleComponent {
   private final Button[][] dialButtons; // [dial][up/down]
@@ -53,7 +53,7 @@ public class DialPuzzleComponent implements PuzzleComponent {
     this.feedbackLabel = feedbackLabel;
     this.chatHelper = chatHelper;
     this.currentPositions = new int[targetPositions.length];
-    
+
     // Initialize starting positions (middle position for each dial)
     for (int i = 0; i < currentPositions.length; i++) {
       currentPositions[i] = 1; // Start at middle position
@@ -65,18 +65,18 @@ public class DialPuzzleComponent implements PuzzleComponent {
     // Set up button handlers
     for (int dial = 0; dial < dialButtons.length; dial++) {
       final int dialIndex = dial;
-      
+
       // Up button
       if (dialButtons[dial].length > 0 && dialButtons[dial][0] != null) {
         dialButtons[dial][0].setOnAction(event -> onDialUp(dialIndex));
       }
-      
+
       // Down button
       if (dialButtons[dial].length > 1 && dialButtons[dial][1] != null) {
         dialButtons[dial][1].setOnAction(event -> onDialDown(dialIndex));
       }
     }
-    
+
     // Initialize dial displays
     for (int i = 0; i < currentPositions.length; i++) {
       updateDialDisplay(i);
@@ -105,35 +105,29 @@ public class DialPuzzleComponent implements PuzzleComponent {
     this.onSolvedCallback = callback;
   }
 
-  /**
-   * Handles dial up button click.
-   */
+  /** Handles dial up button click. */
   public void onDialUp(int dialIndex) {
     recordPuzzleInteraction();
     animateButtonClick(dialButtons[dialIndex][0]);
-    
+
     if (currentPositions[dialIndex] < 2) {
       currentPositions[dialIndex]++;
       updateDialDisplay(dialIndex);
     }
   }
 
-  /**
-   * Handles dial down button click.
-   */
+  /** Handles dial down button click. */
   public void onDialDown(int dialIndex) {
     recordPuzzleInteraction();
     animateButtonClick(dialButtons[dialIndex][1]);
-    
+
     if (currentPositions[dialIndex] > 0) {
       currentPositions[dialIndex]--;
       updateDialDisplay(dialIndex);
     }
   }
 
-  /**
-   * Records player interaction with puzzle (called only once per session).
-   */
+  /** Records player interaction with puzzle (called only once per session). */
   private void recordPuzzleInteraction() {
     if (!hasInteracted) {
       hasInteracted = true;
@@ -144,56 +138,48 @@ public class DialPuzzleComponent implements PuzzleComponent {
     }
   }
 
-  /**
-   * Updates the display for a specific dial.
-   */
+  /** Updates the display for a specific dial. */
   private void updateDialDisplay(int dialIndex) {
-    if (dialIndex >= dialImages.length) return;
-    
+    if (dialIndex >= dialImages.length) {
+      return;
+    }
     ImageView[] images = dialImages[dialIndex];
     int position = currentPositions[dialIndex];
-    
+
     // Hide all images for this dial
     for (ImageView image : images) {
       if (image != null) {
         image.setVisible(false);
       }
     }
-    
+
     // Show the current image
     if (position < images.length && images[position] != null) {
       images[position].setVisible(true);
     }
   }
 
-  /**
-   * Provides visual feedback for button clicks by briefly reducing the opacity.
-   */
+  /** Provides visual feedback for button clicks by briefly reducing the opacity. */
   private void animateButtonClick(Button button) {
     ImageView imageView = (ImageView) button.getGraphic();
     if (imageView != null) {
       Timeline timeline = new Timeline();
-      KeyFrame keyFrame1 = new KeyFrame(
-          Duration.millis(0),
-          new KeyValue(imageView.opacityProperty(), 1.0));
-      KeyFrame keyFrame2 = new KeyFrame(
-          Duration.millis(100),
-          new KeyValue(imageView.opacityProperty(), 0.3));
-      KeyFrame keyFrame3 = new KeyFrame(
-          Duration.millis(200),
-          new KeyValue(imageView.opacityProperty(), 1.0));
+      KeyFrame keyFrame1 =
+          new KeyFrame(Duration.millis(0), new KeyValue(imageView.opacityProperty(), 1.0));
+      KeyFrame keyFrame2 =
+          new KeyFrame(Duration.millis(100), new KeyValue(imageView.opacityProperty(), 0.3));
+      KeyFrame keyFrame3 =
+          new KeyFrame(Duration.millis(200), new KeyValue(imageView.opacityProperty(), 1.0));
       timeline.getKeyFrames().addAll(keyFrame1, keyFrame2, keyFrame3);
       timeline.play();
     }
   }
 
-  /**
-   * Validates the current puzzle pattern and provides feedback.
-   */
+  /** Validates the current puzzle pattern and provides feedback. */
   public void validatePuzzlePattern() {
     boolean allCorrect = true;
     boolean[] dialCorrect = new boolean[targetPositions.length];
-    
+
     for (int i = 0; i < targetPositions.length; i++) {
       // For the last dial, allow multiple correct positions
       if (i == targetPositions.length - 1) {
@@ -201,7 +187,7 @@ public class DialPuzzleComponent implements PuzzleComponent {
       } else {
         dialCorrect[i] = (currentPositions[i] == targetPositions[i]);
       }
-      
+
       if (!dialCorrect[i]) {
         allCorrect = false;
       }
@@ -214,14 +200,12 @@ public class DialPuzzleComponent implements PuzzleComponent {
     }
   }
 
-  /**
-   * Shows success feedback and marks puzzle as solved.
-   */
+  /** Shows success feedback and marks puzzle as solved. */
   private void showSuccessFeedback() {
     System.out.println("Puzzle solved correctly!");
-    
+
     solved = true;
-    
+
     if (chatHelper != null) {
       chatHelper.sendInteractionMessage(
           "Successfully solved the memory dial puzzle, revealing the hidden letter");
@@ -246,9 +230,7 @@ public class DialPuzzleComponent implements PuzzleComponent {
     }
   }
 
-  /**
-   * Shows failure feedback with specific indicators.
-   */
+  /** Shows failure feedback with specific indicators. */
   private void showFailureFeedback(boolean[] dialCorrect) {
     System.out.println("Puzzle pattern incorrect!");
 
@@ -279,23 +261,19 @@ public class DialPuzzleComponent implements PuzzleComponent {
 
     // Create a timeline to hide feedback after delay
     Timeline failureTimeline = new Timeline();
-    KeyFrame delayFrame = new KeyFrame(
-        Duration.seconds(2.0),
-        e -> hideAllFeedback());
+    KeyFrame delayFrame = new KeyFrame(Duration.seconds(2.0), e -> hideAllFeedback());
     failureTimeline.getKeyFrames().add(delayFrame);
     failureTimeline.play();
   }
 
-  /**
-   * Hides all feedback indicators and messages.
-   */
+  /** Hides all feedback indicators and messages. */
   private void hideAllFeedback() {
     for (ImageView indicator : correctIndicators) {
       if (indicator != null) {
         indicator.setVisible(false);
       }
     }
-    
+
     for (ImageView indicator : wrongIndicators) {
       if (indicator != null) {
         indicator.setVisible(false);

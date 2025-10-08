@@ -4,8 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Registry for managing participant instances.
- * Provides singleton access to all participant types.
+ * Registry for managing participant instances. Provides singleton access to all participant types.
  */
 public class ParticipantRegistry {
   private static ParticipantRegistry instance;

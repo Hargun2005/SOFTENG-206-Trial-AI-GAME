@@ -46,7 +46,8 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
   protected void setupPuzzleElements() {
     if (protocolSlider != null && riskSlider != null && threatSlider != null) {
       Slider[] sliders = {protocolSlider, riskSlider, threatSlider};
-      puzzleComponent = currentParticipant.createPuzzleComponent(sliders[0], sliders[1], sliders[2], chatHelper);
+      puzzleComponent =
+          currentParticipant.createPuzzleComponent(sliders[0], sliders[1], sliders[2], chatHelper);
       if (puzzleComponent != null) {
         puzzleComponent.initialize();
         puzzleComponent.onPuzzleSolved(this::onPuzzleSolved);
@@ -59,9 +60,7 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
     return puzzleComponent;
   }
 
-  /**
-   * Handles puzzle solved event.
-   */
+  /** Handles puzzle solved event. */
   private void onPuzzleSolved() {
     // Disable sliders and decision matrix to prevent further interaction
     if (decisionMatrix != null) {
@@ -97,7 +96,6 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
     }
   }
 
-
   /** Shows the risk assessment popup pane and brings it to front. */
   private void showRiskAssessmentPopup() {
     // Safety check in case called before initialization
@@ -130,7 +128,6 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
       System.out.println("Risk assessment popup hidden");
     }
   }
-
 
   @FXML
   private void onViewRiskAssesment(ActionEvent event) {

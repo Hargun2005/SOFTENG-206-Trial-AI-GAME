@@ -1,15 +1,13 @@
 package nz.ac.auckland.se206.participants;
 
-import nz.ac.auckland.se206.puzzles.PuzzleComponent;
-import nz.ac.auckland.se206.puzzles.DialPuzzleComponent;
-import nz.ac.auckland.se206.controllers.ChatHelper;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import nz.ac.auckland.se206.controllers.ChatHelper;
+import nz.ac.auckland.se206.puzzles.DialPuzzleComponent;
+import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
-/**
- * Participant representing the Human Witness character.
- */
+/** Participant representing the Human Witness character. */
 public class HumanWitnessParticipant extends Participant {
 
   public HumanWitnessParticipant() {
@@ -37,7 +35,14 @@ public class HumanWitnessParticipant extends Participant {
       ImageView[] wrongIndicators = (ImageView[]) puzzleElements[4];
       Label feedbackLabel = (Label) puzzleElements[5];
       ChatHelper chatHelper = (ChatHelper) puzzleElements[6];
-      return new DialPuzzleComponent(dialButtons, dialImages, targetPositions, correctIndicators, wrongIndicators, feedbackLabel, chatHelper);
+      return new DialPuzzleComponent(
+          dialButtons,
+          dialImages,
+          targetPositions,
+          correctIndicators,
+          wrongIndicators,
+          feedbackLabel,
+          chatHelper);
     }
     return null;
   }
