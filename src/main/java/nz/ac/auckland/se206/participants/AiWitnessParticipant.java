@@ -27,15 +27,19 @@ public class AiWitnessParticipant extends Participant {
 
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
+    // Ensure we have all required elements for the passcode puzzle
     if (puzzleElements.length >= 5) {
+      // Extract and cast puzzle elements to their expected types
       TextField inputField = (TextField) puzzleElements[0];
       Button submitButton = (Button) puzzleElements[1];
       String correctPasscode = (String) puzzleElements[2];
       AnchorPane popup = (AnchorPane) puzzleElements[3];
       ChatHelper chatHelper = (ChatHelper) puzzleElements[4];
+      // Create and return the passcode puzzle component
       return new PasscodePuzzleComponent(
           inputField, submitButton, correctPasscode, popup, chatHelper);
     }
+    // Return null if insufficient elements provided
     return null;
   }
 }

@@ -34,13 +34,16 @@ public class BaseSlideshowController {
 
   /** Loads the slide images for the current participant. */
   private void loadSlideImages() {
+    // Ensure participant is set before attempting to load images
     if (currentParticipant == null) {
       return;
     }
 
+    // Get the participant-specific slide image filenames
     String[] slideImages = currentParticipant.getSlideImages();
     String basePath = "/images/flashback/";
 
+    // Load each slide image if available, checking array bounds
     if (slideImages.length >= 1) {
       slide1.setImage(new Image(getClass().getResourceAsStream(basePath + slideImages[0])));
     }

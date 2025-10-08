@@ -161,15 +161,19 @@ public class DialPuzzleComponent implements PuzzleComponent {
 
   /** Provides visual feedback for button clicks by briefly reducing the opacity. */
   private void animateButtonClick(Button button) {
+    // Get the image view from the button's graphic for animation
     ImageView imageView = (ImageView) button.getGraphic();
     if (imageView != null) {
+      // Create timeline for smooth opacity animation
       Timeline timeline = new Timeline();
+      // Define keyframes for opacity changes: normal -> dim -> normal
       KeyFrame keyFrame1 =
           new KeyFrame(Duration.millis(0), new KeyValue(imageView.opacityProperty(), 1.0));
       KeyFrame keyFrame2 =
           new KeyFrame(Duration.millis(100), new KeyValue(imageView.opacityProperty(), 0.3));
       KeyFrame keyFrame3 =
           new KeyFrame(Duration.millis(200), new KeyValue(imageView.opacityProperty(), 1.0));
+      // Add all keyframes and start the animation
       timeline.getKeyFrames().addAll(keyFrame1, keyFrame2, keyFrame3);
       timeline.play();
     }
@@ -268,18 +272,21 @@ public class DialPuzzleComponent implements PuzzleComponent {
 
   /** Hides all feedback indicators and messages. */
   private void hideAllFeedback() {
+    // Hide all correct indicators if they exist
     for (ImageView indicator : correctIndicators) {
       if (indicator != null) {
         indicator.setVisible(false);
       }
     }
 
+    // Hide all wrong indicators if they exist
     for (ImageView indicator : wrongIndicators) {
       if (indicator != null) {
         indicator.setVisible(false);
       }
     }
 
+    // Clear and hide the feedback label if it exists
     if (feedbackLabel != null) {
       feedbackLabel.setVisible(false);
       feedbackLabel.setText("");

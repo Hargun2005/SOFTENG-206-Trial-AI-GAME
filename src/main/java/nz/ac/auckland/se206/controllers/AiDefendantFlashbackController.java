@@ -44,10 +44,14 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void setupPuzzleElements() {
+    // Check if all required sliders are available before creating puzzle
     if (protocolSlider != null && riskSlider != null && threatSlider != null) {
+      // Create array of sliders for the puzzle component
       Slider[] sliders = {protocolSlider, riskSlider, threatSlider};
+      // Create slider puzzle component with the three sliders and chat helper
       puzzleComponent =
           currentParticipant.createPuzzleComponent(sliders[0], sliders[1], sliders[2], chatHelper);
+      // Initialize puzzle and set up solved callback if creation successful
       if (puzzleComponent != null) {
         puzzleComponent.initialize();
         puzzleComponent.onPuzzleSolved(this::onPuzzleSolved);

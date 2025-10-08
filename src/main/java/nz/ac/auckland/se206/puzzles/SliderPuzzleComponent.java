@@ -116,18 +116,24 @@ public class SliderPuzzleComponent implements PuzzleComponent {
 
   /** Applies visual style to the slider thumb indicating correctness state. */
   private void applyVisual(Slider slider, boolean correct) {
+    // Skip if slider is null to prevent null pointer exceptions
     if (slider == null) {
       return;
     }
+    // Reset slider to default styling first
     slider.setStyle(DEFAULT_ACCENT);
+    // Use Platform.runLater to ensure UI updates happen on JavaFX thread
     Platform.runLater(
         () -> {
+          // Look up the track and thumb nodes for direct styling
           Node track = slider.lookup(".track");
           Node thumb = slider.lookup(".thumb");
           String reset = "";
+          // Reset track styling if track exists
           if (track != null) {
             track.setStyle(reset);
           }
+          // Apply green colour to thumb if correct, otherwise reset
           if (thumb != null) {
             thumb.setStyle(correct ? GREEN_COLOR : reset);
           }
@@ -141,14 +147,16 @@ public class SliderPuzzleComponent implements PuzzleComponent {
 
   /** Validates all sliders against target values and announces success once. */
   private void validateSliderValues() {
+    // Check if all sliders are at their target values
     boolean allCorrect = true;
     for (int i = 0; i < sliders.length; i++) {
       if (!isAtTarget(sliders[i].getValue(), targetValues[i])) {
         allCorrect = false;
-        break;
+        break; // Exit early if any slider is incorrect
       }
     }
 
+    // Only trigger success callback once when all sliders are correct
     if (allCorrect && !solved) {
       solved = true;
       if (onSolvedCallback != null) {

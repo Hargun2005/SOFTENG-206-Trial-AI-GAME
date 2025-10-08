@@ -37,10 +37,13 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void setupPuzzleElements() {
+    // Check if all required UI elements are available before creating puzzle
     if (textInputDataPacket != null && accessDataPacket != null && llog != null) {
+      // Create passcode puzzle component with specific colour scheme for AI witness
       puzzleComponent =
           currentParticipant.createPuzzleComponent(
               textInputDataPacket, accessDataPacket, "#A26GB7", llog, chatHelper);
+      // Initialize the puzzle component if creation was successful
       if (puzzleComponent != null) {
         puzzleComponent.initialize();
       }

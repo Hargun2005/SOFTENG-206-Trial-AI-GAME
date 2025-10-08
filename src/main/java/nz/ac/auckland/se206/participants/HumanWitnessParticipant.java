@@ -27,7 +27,9 @@ public class HumanWitnessParticipant extends Participant {
 
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
+    // Ensure we have all required elements for the dial puzzle
     if (puzzleElements.length >= 7) {
+      // Extract and cast puzzle elements to their expected types
       Button[][] dialButtons = (Button[][]) puzzleElements[0];
       ImageView[][] dialImages = (ImageView[][]) puzzleElements[1];
       int[] targetPositions = (int[]) puzzleElements[2];
@@ -35,6 +37,7 @@ public class HumanWitnessParticipant extends Participant {
       ImageView[] wrongIndicators = (ImageView[]) puzzleElements[4];
       Label feedbackLabel = (Label) puzzleElements[5];
       ChatHelper chatHelper = (ChatHelper) puzzleElements[6];
+      // Create and return the dial puzzle component
       return new DialPuzzleComponent(
           dialButtons,
           dialImages,
@@ -44,6 +47,7 @@ public class HumanWitnessParticipant extends Participant {
           feedbackLabel,
           chatHelper);
     }
+    // Return null if insufficient elements provided
     return null;
   }
 }
