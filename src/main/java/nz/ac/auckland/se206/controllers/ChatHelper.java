@@ -86,7 +86,7 @@ public class ChatHelper {
     }
   }
 
-  /** Builds the complete system prompt including character prompt and shared knowledge */
+  /** Builds the complete system prompt including character prompt and shared knowledge. */
   private String buildSystemPrompt() {
     String prompt = characterPrompt;
 
@@ -273,8 +273,8 @@ public class ChatHelper {
   }
 
   /**
-   * Refreshes the system prompt with updated shared knowledge This should be called when returning
-   * to a character after other flashbacks have occurred
+   * Refreshes the system prompt with updated shared knowledge. This should be called when returning
+   * to a character after other flashbacks have occurred.
    */
   public void refreshSharedKnowledge() {
     try {

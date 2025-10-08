@@ -1,18 +1,12 @@
 package nz.ac.auckland.se206.puzzles;
 
-/**
- * Interface for puzzle components that handle participant-specific interactive elements.
- */
+/** Interface for puzzle components that handle participant-specific interactive elements. */
 public interface PuzzleComponent {
-  /**
-   * Initializes the puzzle component.
-   */
+  /** Initializes the puzzle component. */
   void initialize();
 
-  /**
-   * Cleans up resources when the puzzle is no longer needed.
-   */
-  void cleanup();
+  /** Cleans up resources when the puzzle is no longer needed. */
+  void cleanUp();
 
   /**
    * Checks if the puzzle has been solved.

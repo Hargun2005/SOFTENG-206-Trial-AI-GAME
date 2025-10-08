@@ -33,34 +33,34 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   @FXML private Button dial4Down;
 
   // Dial 1 images
-  @FXML private javafx.scene.image.ImageView organic;
-  @FXML private javafx.scene.image.ImageView money;
-  @FXML private javafx.scene.image.ImageView house;
+  @FXML private ImageView organic;
+  @FXML private ImageView money;
+  @FXML private ImageView house;
 
   // Dial 2 images
-  @FXML private javafx.scene.image.ImageView drone;
-  @FXML private javafx.scene.image.ImageView chemical;
-  @FXML private javafx.scene.image.ImageView robot;
+  @FXML private ImageView drone;
+  @FXML private ImageView chemical;
+  @FXML private ImageView robot;
 
   // Dial 3 images
-  @FXML private javafx.scene.image.ImageView wind;
-  @FXML private javafx.scene.image.ImageView fence;
-  @FXML private javafx.scene.image.ImageView night;
+  @FXML private ImageView wind;
+  @FXML private ImageView fence;
+  @FXML private ImageView night;
 
   // Dial 4 images
-  @FXML private javafx.scene.image.ImageView brokenheart;
-  @FXML private javafx.scene.image.ImageView deadleaf;
-  @FXML private javafx.scene.image.ImageView loss;
+  @FXML private ImageView brokenheart;
+  @FXML private ImageView deadleaf;
+  @FXML private ImageView loss;
 
   // Feedback indicators
-  @FXML private javafx.scene.image.ImageView correctDial1;
-  @FXML private javafx.scene.image.ImageView wrongDial1;
-  @FXML private javafx.scene.image.ImageView correctDial2;
-  @FXML private javafx.scene.image.ImageView wrongDial2;
-  @FXML private javafx.scene.image.ImageView correctDial3;
-  @FXML private javafx.scene.image.ImageView wrongDial3;
-  @FXML private javafx.scene.image.ImageView correctDial4;
-  @FXML private javafx.scene.image.ImageView wrongDial4;
+  @FXML private ImageView correctDial1;
+  @FXML private ImageView wrongDial1;
+  @FXML private ImageView correctDial2;
+  @FXML private ImageView wrongDial2;
+  @FXML private ImageView correctDial3;
+  @FXML private ImageView wrongDial3;
+  @FXML private ImageView correctDial4;
+  @FXML private ImageView wrongDial4;
 
   @FXML private Label orderFeedback;
 
@@ -73,6 +73,15 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   private ChatHelper chatHelper;
   private GoldenGlowAnimator glowAnimator;
 
+  // Dial images arrays for easier management
+  private ImageView[][] dialImages;
+  private int[] dialPositions;
+  private String[][] dialImageNames;
+
+  // Feedback indicators arrays
+  private ImageView[] correctIndicators;
+  private ImageView[] wrongIndicators;
+
   @Override
   public void initialize(URL location, ResourceBundle resources) {
     // Add pulsing golden glow effect to the button
@@ -80,6 +89,9 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
     // Initialize common functionality
     initializeCommon(new HumanWitnessParticipant());
+
+    // Initialize dial arrays
+    initializeDialArrays();
 
     // Initialize dial displays to show the starting images
     initializeDials();
@@ -176,12 +188,39 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
     successTimeline.play();
   }
 
+  /** Initialize dial arrays for easier management. */
+  private void initializeDialArrays() {
+    // Initialize dial images array
+    dialImages =
+        new ImageView[][] {
+          {organic, money, house},
+          {drone, chemical, robot},
+          {wind, fence, night},
+          {brokenheart, deadleaf, loss}
+        };
+
+    // Initialize dial positions array
+    dialPositions = new int[] {dial1Position, dial2Position, dial3Position, dial4Position};
+
+    // Initialize dial image names for logging
+    dialImageNames =
+        new String[][] {
+          {"organic", "money", "house"},
+          {"drone", "chemical", "robot"},
+          {"wind", "fence", "night"},
+          {"brokenheart", "deadleaf", "loss"}
+        };
+
+    // Initialize feedback indicators arrays
+    correctIndicators = new ImageView[] {correctDial1, correctDial2, correctDial3, correctDial4};
+    wrongIndicators = new ImageView[] {wrongDial1, wrongDial2, wrongDial3, wrongDial4};
+  }
+
   /** Initialize all dials to their starting positions. */
   private void initializeDials() {
-    updateDial1Display();
-    updateDial2Display();
-    updateDial3Display();
-    updateDial4Display();
+    for (int i = 0; i < 4; i++) {
+      updateDialDisplay(i);
+    }
   }
 
   /** Sets up a flickering golden glow animation for the letter button. */
@@ -266,165 +305,82 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   // Dial control methods - now handled by puzzle component
   @FXML
   private void onDial1Up(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(0);
-    }
+    handleDialUp(0);
   }
 
   @FXML
   private void onDial1Down(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(0);
-    }
+    handleDialDown(0);
   }
 
   @FXML
   private void onDial2Up(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(1);
-    }
+    handleDialUp(1);
   }
 
   @FXML
   private void onDial2Down(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(1);
-    }
+    handleDialDown(1);
   }
 
   @FXML
   private void onDial3Up(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(2);
-    }
+    handleDialUp(2);
   }
 
   @FXML
   private void onDial3Down(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(2);
-    }
+    handleDialDown(2);
   }
 
   @FXML
   private void onDial4Up(ActionEvent event) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(3);
-    }
+    handleDialUp(3);
   }
 
   @FXML
   private void onDial4Down(ActionEvent event) {
+    handleDialDown(3);
+  }
+
+  private void handleDialUp(int dialIndex) {
     if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(3);
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(dialIndex);
     }
   }
 
-  private void updateDial1Display() {
-    // Hide all dial 1 images
-    organic.setVisible(false);
-    money.setVisible(false);
-    house.setVisible(false);
-
-    // Show the current image based on position
-    switch (dial1Position) {
-      case 0:
-        organic.setVisible(true);
-        System.out.println("Dial 1 showing: organic");
-        break;
-      case 1:
-        money.setVisible(true);
-        System.out.println("Dial 1 showing: money");
-        break;
-      case 2:
-        house.setVisible(true);
-        System.out.println("Dial 1 showing: house");
-        break;
+  private void handleDialDown(int dialIndex) {
+    if (puzzleComponent != null) {
+      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(dialIndex);
     }
   }
 
-  private void updateDial2Display() {
-    // Hide all dial 2 images
-    drone.setVisible(false);
-    chemical.setVisible(false);
-    robot.setVisible(false);
-
-    // Show the current image based on position
-    switch (dial2Position) {
-      case 0:
-        drone.setVisible(true);
-        System.out.println("Dial 2 showing: drone");
-        break;
-      case 1:
-        chemical.setVisible(true);
-        System.out.println("Dial 2 showing: chemical");
-        break;
-      case 2:
-        robot.setVisible(true);
-        System.out.println("Dial 2 showing: robot");
-        break;
+  private void updateDialDisplay(int dialIndex) {
+    // Hide all images for this dial
+    for (ImageView image : dialImages[dialIndex]) {
+      image.setVisible(false);
     }
-  }
-
-  private void updateDial3Display() {
-    // Hide all dial 3 images
-    wind.setVisible(false);
-    fence.setVisible(false);
-    night.setVisible(false);
 
     // Show the current image based on position
-    switch (dial3Position) {
-      case 0:
-        wind.setVisible(true);
-        System.out.println("Dial 3 showing: wind");
-        break;
-      case 1:
-        fence.setVisible(true);
-        System.out.println("Dial 3 showing: fence");
-        break;
-      case 2:
-        night.setVisible(true);
-        System.out.println("Dial 3 showing: night");
-        break;
-    }
-  }
-
-  private void updateDial4Display() {
-    // Hide all dial 4 images
-    brokenheart.setVisible(false);
-    deadleaf.setVisible(false);
-    loss.setVisible(false);
-
-    // Show the current image based on position
-    switch (dial4Position) {
-      case 0:
-        brokenheart.setVisible(true);
-        System.out.println("Dial 4 showing: brokenheart");
-        break;
-      case 1:
-        deadleaf.setVisible(true);
-        System.out.println("Dial 4 showing: deadleaf");
-        break;
-      case 2:
-        loss.setVisible(true);
-        System.out.println("Dial 4 showing: loss");
-        break;
+    int position = dialPositions[dialIndex];
+    if (position >= 0 && position < dialImages[dialIndex].length) {
+      dialImages[dialIndex][position].setVisible(true);
+      System.out.println(
+          "Dial " + (dialIndex + 1) + " showing: " + dialImageNames[dialIndex][position]);
     }
   }
 
   /** Hides all feedback indicators and messages. */
   private void hideAllFeedback() {
     // Hide all correct indicators
-    correctDial1.setVisible(false);
-    correctDial2.setVisible(false);
-    correctDial3.setVisible(false);
-    correctDial4.setVisible(false);
+    for (ImageView indicator : correctIndicators) {
+      indicator.setVisible(false);
+    }
 
     // Hide all wrong indicators
-    wrongDial1.setVisible(false);
-    wrongDial2.setVisible(false);
-    wrongDial3.setVisible(false);
-    wrongDial4.setVisible(false);
+    for (ImageView indicator : wrongIndicators) {
+      indicator.setVisible(false);
+    }
 
     // Hide feedback message
     orderFeedback.setVisible(false);

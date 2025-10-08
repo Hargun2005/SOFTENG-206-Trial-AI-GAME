@@ -130,7 +130,7 @@ public class VerdictController implements Initializable {
   /**
    * Loads the win scene when the user selects the correct option.
    *
-   * @param source
+   * @param source the source object that triggered the win
    */
   private void loadWinScene(Object source) {
     // Load the win scene

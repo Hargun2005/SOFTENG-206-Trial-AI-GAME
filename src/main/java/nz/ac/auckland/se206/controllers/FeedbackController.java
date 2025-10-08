@@ -30,7 +30,7 @@ public class FeedbackController {
   /**
    * Sets the lose mode for the feedback display.
    *
-   * @param lose
+   * @param lose whether to display lose mode
    */
   public void setLoseMode(boolean lose) {
     loseMode = lose;
@@ -56,8 +56,8 @@ public class FeedbackController {
   /**
    * Sets the player's verdict and rationale, then requests feedback asynchronously.
    *
-   * @param verdict
-   * @param rationale
+   * @param verdict the player's verdict
+   * @param rationale the player's rationale
    */
   public void setVerdictAndRationale(String verdict, String rationale) {
     playerVerdict = verdict;
@@ -128,10 +128,10 @@ public class FeedbackController {
   }
 
   /**
-   * Loads the verdict prompt from resources/prompts/
+   * Loads the verdict prompt from resources/prompts/.
    *
-   * @return
-   * @throws Exception
+   * @return the loaded verdict template
+   * @throws Exception if the template cannot be loaded
    */
   private String loadVerdictTemplate() throws Exception {
     try (InputStream is = getClass().getResourceAsStream("/prompts/verdict.txt")) {
@@ -143,7 +143,9 @@ public class FeedbackController {
   }
 
   /**
-   * @param event
+   * Handles the play again button click.
+   *
+   * @param event the action event
    */
   @FXML
   private void onPlayAgain(ActionEvent event) {

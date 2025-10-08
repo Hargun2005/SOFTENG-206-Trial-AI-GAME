@@ -77,10 +77,6 @@ public class MainController implements Initializable {
   }
 
   /**
-   * Checks if all three characters have been interacted with and enables the verdict button if so.
-   * This method should be called whenever returning from a character interaction.
-   */
-  /**
    * Checks if user has completed full conversations with all characters and enables verdict button
    * accordingly. A complete conversation means sending a typed message AND receiving a response.
    */
@@ -201,7 +197,8 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onAiDefendantFlashbackPressed(ActionEvent event) {
-    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_DEFENDANT);
+    Participant participant =
+        ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_DEFENDANT);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
@@ -219,7 +216,8 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onAiWitnessFlashback(ActionEvent event) {
-    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_WITNESS);
+    Participant participant =
+        ParticipantRegistry.getInstance().getParticipant(ParticipantType.AI_WITNESS);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,
@@ -237,7 +235,8 @@ public class MainController implements Initializable {
    */
   @FXML
   private void onHumanWitnessFlashback(ActionEvent event) {
-    Participant participant = ParticipantRegistry.getInstance().getParticipant(ParticipantType.HUMAN_WITNESS);
+    Participant participant =
+        ParticipantRegistry.getInstance().getParticipant(ParticipantType.HUMAN_WITNESS);
     // Use the generic handler for flashback buttons
     handleFlashbackButton(
         event,

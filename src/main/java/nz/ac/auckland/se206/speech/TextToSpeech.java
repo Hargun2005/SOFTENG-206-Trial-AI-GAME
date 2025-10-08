@@ -131,9 +131,9 @@ public class TextToSpeech {
   /**
    * Sends a TTS request and returns the audio URL.
    *
-   * @param text
-   * @return
-   * @throws ApiProxyException
+   * @param text the text to convert to speech
+   * @return the audio URL
+   * @throws ApiProxyException if the TTS request fails
    */
   private static String getTtsRequest(String text) throws ApiProxyException {
     ApiProxyConfig config = ApiProxyConfig.readConfig();

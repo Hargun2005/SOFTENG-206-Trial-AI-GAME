@@ -8,8 +8,8 @@ import javafx.scene.image.ImageView;
 import nz.ac.auckland.se206.participants.Participant;
 
 /**
- * Base controller for all slideshow scenes.
- * Handles common slideshow functionality with dynamic participant-specific content.
+ * Base controller for all slideshow scenes. Handles common slideshow functionality with dynamic
+ * participant-specific content.
  */
 public class BaseSlideshowController {
   @FXML private ImageView slide1;
@@ -32,17 +32,18 @@ public class BaseSlideshowController {
     loadSlideImages();
   }
 
-  /**
-   * Loads the slide images for the current participant.
-   */
+  /** Loads the slide images for the current participant. */
   private void loadSlideImages() {
+    // Ensure participant is set before attempting to load images
     if (currentParticipant == null) {
       return;
     }
 
+    // Get the participant-specific slide image filenames
     String[] slideImages = currentParticipant.getSlideImages();
     String basePath = "/images/flashback/";
 
+    // Load each slide image if available, checking array bounds
     if (slideImages.length >= 1) {
       slide1.setImage(new Image(getClass().getResourceAsStream(basePath + slideImages[0])));
     }
@@ -54,9 +55,7 @@ public class BaseSlideshowController {
     }
   }
 
-  /**
-   * Handles the right slide button click to advance through slides.
-   */
+  /** Handles the right slide button click to advance through slides. */
   @FXML
   private void onRightSlide() {
     System.out.println("Right slide button clicked. Current slide: " + currentSlide);
@@ -94,8 +93,8 @@ public class BaseSlideshowController {
   }
 
   /**
-   * Registers the slideshow timer label with the global timer manager
-   * so it stays in sync with the main game timer.
+   * Registers the slideshow timer label with the global timer manager so it stays in sync with the
+   * main game timer.
    */
   public void registerWithGlobalTimer() {
     GlobalTimerManager.getInstance().registerTimerLabel(slideshowTimer);

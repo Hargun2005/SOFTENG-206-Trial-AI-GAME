@@ -6,8 +6,8 @@ import javafx.scene.layout.AnchorPane;
 import nz.ac.auckland.se206.controllers.ChatHelper;
 
 /**
- * Puzzle component for handling passcode-based puzzles.
- * Extracted from AiWitnessFlashbackController for reusability.
+ * Puzzle component for handling passcode-based puzzles. Extracted from AiWitnessFlashbackController
+ * for reusability.
  */
 public class PasscodePuzzleComponent implements PuzzleComponent {
   private final TextField inputField;
@@ -45,13 +45,13 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
   public void initialize() {
     // Set up input field action
     inputField.setOnAction(event -> validateInput());
-    
+
     // Set up submit button action
     submitButton.setOnAction(event -> validateInput());
   }
 
   @Override
-  public void cleanup() {
+  public void cleanUp() {
     // Remove event handlers if needed
     inputField.setOnAction(null);
     submitButton.setOnAction(null);
@@ -67,9 +67,7 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
     this.onSolvedCallback = callback;
   }
 
-  /**
-   * Validates the passcode input.
-   */
+  /** Validates the passcode input. */
   public void validateInput() {
     if (validated) {
       // If already validated, just show the popup
@@ -88,7 +86,7 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
       inputField.setVisible(false);
       submitButton.setText("ACCESS DATA PACKET");
       showPopup();
-      
+
       if (onSolvedCallback != null) {
         onSolvedCallback.run();
       }
@@ -103,9 +101,7 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
     }
   }
 
-  /**
-   * Shows the popup.
-   */
+  /** Shows the popup. */
   private void showPopup() {
     if (popup != null) {
       popup.setVisible(true);
