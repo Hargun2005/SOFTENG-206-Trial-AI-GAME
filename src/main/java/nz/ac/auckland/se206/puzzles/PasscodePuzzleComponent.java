@@ -51,7 +51,7 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
   }
 
   @Override
-  public void cleanup() {
+  public void cleanUp() {
     // Remove event handlers if needed
     inputField.setOnAction(null);
     submitButton.setOnAction(null);

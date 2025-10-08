@@ -68,8 +68,8 @@ public class SliderPuzzleComponent implements PuzzleComponent {
   }
 
   @Override
-  public void cleanup() {
-    // Cleanup is handled by JavaFX automatically when the component is destroyed
+  public void cleanUp() {
+    // Cleanp is handled by JavaFX automatically when the component is destroyed
   }
 
   @Override

@@ -84,7 +84,7 @@ public class DialPuzzleComponent implements PuzzleComponent {
   }
 
   @Override
-  public void cleanup() {
+  public void cleanUp() {
     // Remove button handlers
     for (Button[] buttons : dialButtons) {
       for (Button button : buttons) {

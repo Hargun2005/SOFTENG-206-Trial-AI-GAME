@@ -6,7 +6,7 @@ public interface PuzzleComponent {
   void initialize();
 
   /** Cleans up resources when the puzzle is no longer needed. */
-  void cleanup();
+  void cleanUp();
 
   /**
    * Checks if the puzzle has been solved.
