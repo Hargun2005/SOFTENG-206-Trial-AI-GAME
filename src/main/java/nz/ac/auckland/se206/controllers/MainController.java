@@ -77,10 +77,6 @@ public class MainController implements Initializable {
   }
 
   /**
-   * Checks if all three characters have been interacted with and enables the verdict button if so.
-   * This method should be called whenever returning from a character interaction.
-   */
-  /**
    * Checks if user has completed full conversations with all characters and enables verdict button
    * accordingly. A complete conversation means sending a typed message AND receiving a response.
    */

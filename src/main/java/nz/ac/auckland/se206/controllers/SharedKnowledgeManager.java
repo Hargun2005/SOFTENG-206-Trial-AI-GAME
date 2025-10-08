@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class SharedKnowledgeManager {
 
-  /** Inner class to represent a piece of shared knowledge */
+  /** Inner class to represent a piece of shared knowledge. */
   private static class KnowledgeItem {
     private final String speaker;
     private final String message;
@@ -63,13 +63,13 @@ public class SharedKnowledgeManager {
   }
 
   // === Instance methods ===
-  /** Records that a flashback conversation has started for a specific character */
+  /** Records that a flashback conversation has started for a specific character. */
   public void startFlashback(String characterName) {
     currentFlashbackCharacter = characterName;
     System.out.println("SharedKnowledge: Started flashback for " + characterName);
   }
 
-  /** Records that the current flashback has ended */
+  /** Records that the current flashback has ended. */
   public void endFlashback() {
     if (currentFlashbackCharacter != null) {
       distributeKnowledgeToOtherCharacters();
@@ -78,7 +78,7 @@ public class SharedKnowledgeManager {
     }
   }
 
-  /** Records a significant conversation exchange during a flashback */
+  /** Records a significant conversation exchange during a flashback. */
   public void recordFlashbackExchange(String speaker, String message, String context) {
     // Only record if we are currently in a flashback
     if (currentFlashbackCharacter != null && !message.trim().isEmpty()) {
@@ -97,7 +97,7 @@ public class SharedKnowledgeManager {
     }
   }
 
-  /** Gets the shared knowledge context for a character to include in their prompt */
+  /** Gets the shared knowledge context for a character to include in their prompt. */
   public String getSharedKnowledgeContext(String characterName) {
     List<KnowledgeItem> knowledge = sharedKnowledge.get(characterName);
     if (knowledge == null || knowledge.isEmpty()) {
@@ -131,7 +131,7 @@ public class SharedKnowledgeManager {
     return context.toString();
   }
 
-  /** Gets the shared knowledge content formatted for prompt placeholder replacement */
+  /** Gets the shared knowledge content formatted for prompt placeholder replacement. */
   public String getSharedKnowledgeContent(String characterName) {
     List<KnowledgeItem> knowledge = sharedKnowledge.get(characterName);
     if (knowledge == null || knowledge.isEmpty()) {
@@ -176,13 +176,13 @@ public class SharedKnowledgeManager {
     return content.toString();
   }
 
-  /** Checks if a character has any shared knowledge */
+  /** Checks if a character has any shared knowledge. */
   public boolean hasSharedKnowledge(String characterName) {
     List<KnowledgeItem> knowledge = sharedKnowledge.get(characterName);
     return knowledge != null && !knowledge.isEmpty();
   }
 
-  /** Clears all shared knowledge (called when starting a new game) */
+  /** Clears all shared knowledge (called when starting a new game). */
   public void clearAllKnowledge() {
     sharedKnowledge.clear();
     awarenessMap.clear();
@@ -191,12 +191,12 @@ public class SharedKnowledgeManager {
     System.out.println("SharedKnowledge: Cleared all knowledge");
   }
 
-  /** Gets a summary of what each character knows about others */
+  /** Gets a summary of what each character knows about others. */
   public Map<String, List<String>> getAwarenessMap() {
     return new HashMap<>(awarenessMap);
   }
 
-  /** Distributes accumulated knowledge to characters who weren't part of the flashback */
+  /** Distributes accumulated knowledge to characters who weren't part of the flashback. */
   private void distributeKnowledgeToOtherCharacters() {
     if (pendingKnowledge.isEmpty() || currentFlashbackCharacter == null) {
       System.out.println("SharedKnowledge: No pending knowledge to distribute");
