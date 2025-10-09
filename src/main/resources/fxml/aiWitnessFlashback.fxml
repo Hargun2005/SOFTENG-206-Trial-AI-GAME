@@ -39,6 +39,9 @@
          <font>
             <Font size="20.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
       <Label layoutX="441.0" layoutY="71.0" prefHeight="40.0" prefWidth="150.0" text="AI WITNESS" textFill="#05f9f9">
          <font>
