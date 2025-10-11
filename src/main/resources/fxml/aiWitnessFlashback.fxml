@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
@@ -21,17 +22,26 @@
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="450.0" layoutX="21.0" layoutY="61.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="335.0" />
-      <TextArea fx:id="chatArea" layoutX="36.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" styleClass="transparent-textarea" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" />
-      <TextField fx:id="chatInput" layoutX="36.0" layoutY="449.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="222.0" styleClass="transparent-textfield" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" />
+      <TextArea fx:id="chatArea" layoutX="36.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textarea" />
+      <TextField fx:id="chatInput" layoutX="36.0" layoutY="449.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="222.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textfield">
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor></TextField>
       <Button fx:id="sendMessage" layoutX="267.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
          <font>
             <Font size="18.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
       <Button fx:id="goBack" layoutX="802.0" layoutY="516.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #05f9f9;" text="Go Back">
          <font>
             <Font size="20.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
       <Label layoutX="441.0" layoutY="71.0" prefHeight="40.0" prefWidth="150.0" text="AI WITNESS" textFill="#05f9f9">
          <font>
@@ -47,6 +57,9 @@
          <font>
             <Font name="System Bold Italic" size="18.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
       <AnchorPane fx:id="llog" layoutX="369.0" layoutY="136.0" prefHeight="356.0" prefWidth="624.0" visible="false">
          <children>
@@ -57,10 +70,13 @@
             </ImageView>
          </children>
       </AnchorPane>
-      <TextField fx:id="textInputDataPacket" layoutX="394.0" layoutY="404.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="149.0" promptText="Enter Passkey" styleClass="transparent-textfield" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9; -fx-prompt-text-fill: #05f9f9;">
+      <TextField fx:id="textInputDataPacket" layoutX="394.0" layoutY="404.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="149.0" promptText="Enter Passkey" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9; -fx-prompt-text-fill: #05f9f9;" styleClass="transparent-textfield">
          <font>
             <Font size="18.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor>
       </TextField>
       <AnchorPane fx:id="loading" layoutX="42.0" layoutY="79.0" prefHeight="356.0" prefWidth="305.0" visible="false">
          <children>
