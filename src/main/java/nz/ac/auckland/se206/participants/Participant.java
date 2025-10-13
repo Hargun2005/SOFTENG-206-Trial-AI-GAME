@@ -11,6 +11,7 @@ public abstract class Participant {
   protected final String displayName;
   protected final String promptFile;
   protected final String[] slideImages;
+  protected final String[] slideTexts;
   protected final String backgroundImage;
   protected final String memoryImage;
 
@@ -19,12 +20,14 @@ public abstract class Participant {
       String displayName,
       String promptFile,
       String[] slideImages,
+      String[] slideTexts,
       String backgroundImage,
       String memoryImage) {
     this.type = type;
     this.displayName = displayName;
     this.promptFile = promptFile;
     this.slideImages = slideImages;
+    this.slideTexts = slideTexts;
     this.backgroundImage = backgroundImage;
     this.memoryImage = memoryImage;
   }
@@ -43,6 +46,10 @@ public abstract class Participant {
 
   public String[] getSlideImages() {
     return slideImages;
+  }
+
+  public String[] getSlideTexts() {
+    return slideTexts;
   }
 
   public String getBackgroundImage() {

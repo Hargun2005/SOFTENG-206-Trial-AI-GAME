@@ -5,6 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.text.Text;
 import nz.ac.auckland.se206.participants.Participant;
 
 /**
@@ -17,6 +18,7 @@ public class BaseSlideshowController {
   @FXML private ImageView slide3;
   @FXML private Label slideshowTimer;
   @FXML private Button rightSlideButton;
+  @FXML private Text slideText;
 
   private Runnable onSlideshowFinished;
   private int currentSlide = 1;
@@ -80,6 +82,21 @@ public class BaseSlideshowController {
     slide2.setVisible(slideNumber == 2);
     slide3.setVisible(slideNumber == 3);
     currentSlide = slideNumber;
+    updateSlideText(slideNumber);
+  }
+
+  private void updateSlideText(int slideNumber) {
+    if (currentParticipant == null || slideText == null) {
+      return;
+    }
+    String[] texts = currentParticipant.getSlideTexts();
+    if (texts == null || texts.length == 0) {
+      return;
+    }
+    int index = Math.min(Math.max(slideNumber, 1), 3) - 1;
+    if (index < texts.length) {
+      slideText.setText(texts[index]);
+    }
   }
 
   /**

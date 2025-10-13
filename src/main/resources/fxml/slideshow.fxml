@@ -5,47 +5,30 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="606.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.BaseSlideshowController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="675.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.BaseSlideshowController">
    <children>
-      <ImageView fitHeight="606.0" fitWidth="1000.0">
-         <image>
-            <Image url="@../images/scenes/mainstart.png" />
-         </image>
+      <ImageView fx:id="slide1" fitHeight="675.0" fitWidth="1000.0">
       </ImageView>
-      <ImageView fx:id="slide1" fitHeight="461.0" fitWidth="690.0" layoutX="61.0" layoutY="50.0">
-         <image>
-            <Image url="@../images/flashback/aidefslide1.png" />
-         </image>
+      <ImageView fx:id="slide2" fitHeight="675.0" fitWidth="1000.0">
       </ImageView>
-      <ImageView fx:id="slide2" fitHeight="460.0" fitWidth="690.0" layoutX="59.0" layoutY="49.0" visible="false">
-         <image>
-            <Image url="@../images/flashback/aidefslide2.png" />
-         </image>
+      <ImageView fx:id="slide3" fitHeight="675.0" fitWidth="1000.0">
       </ImageView>
-      <ImageView fx:id="slide3" fitHeight="461.0" fitWidth="690.0" layoutX="58.0" layoutY="48.0" visible="false">
-         <image>
-            <Image url="@../images/flashback/aidefslide3.png" />
-         </image>
-      </ImageView>
-      <Label fx:id="slideshowTimer" layoutX="863.0" layoutY="36.0" text="5:00" textFill="#05f9f9">
+      <Label fx:id="slideshowTimer" alignment="CENTER" contentDisplay="CENTER" layoutX="822.0" layoutY="38.0" prefHeight="60.0" prefWidth="150.0" text="5:00" textAlignment="CENTER" textFill="#558273">
          <font>
-            <Font size="48.0" />
+            <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Circle fill="#05f9f9" layoutX="661.0" layoutY="563.0" radius="27.0" stroke="BLACK" strokeType="INSIDE" />
-      <ImageView fitHeight="45.0" fitWidth="47.0" layoutX="638.0" layoutY="541.0">
-         <image>
-            <Image url="@../images/icons/right-arrow.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="557.0" fitWidth="966.0" layoutX="-11.0" layoutY="9.0" pickOnBounds="true">
-         <image>
-            <Image url="@../images/popup/flashbackslidshowstencil.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="rightSlideButton" layoutX="632.0" layoutY="537.0" mnemonicParsing="false" onAction="#onRightSlide" prefHeight="55.0" prefWidth="58.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="rightSlideButton" alignment="CENTER" contentDisplay="CENTER" layoutX="812.0" layoutY="557.0" mnemonicParsing="false" onAction="#onRightSlide" prefHeight="75.0" prefWidth="150.0" style="-fx-background-color: transparent;" text="next" textAlignment="CENTER" textFill="#558273">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="40.0" />
+         </font></Button>
+      <Text fx:id="slideText" fill="#558273" layoutX="156.0" layoutY="171.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Slideshow text placeholder" textAlignment="CENTER" wrappingWidth="700.0">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="40.0" />
+         </font>
+      </Text>
    </children>
 </Pane>
