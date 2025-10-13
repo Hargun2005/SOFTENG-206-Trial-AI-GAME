@@ -69,7 +69,7 @@ public class MainController implements Initializable {
   /** Plays the introduction audio if sound is enabled. */
   private void playIntroductionAudio() {
     if (isSoundOn) {
-      String audioPath = getClass().getResource("/sounds/newIntroduction.mp3").toExternalForm();
+      String audioPath = getClass().getResource("/sounds/newAudio.mp3").toExternalForm();
       javafx.scene.media.Media media = new javafx.scene.media.Media(audioPath);
       mediaPlayer = new javafx.scene.media.MediaPlayer(media);
       mediaPlayer.play();

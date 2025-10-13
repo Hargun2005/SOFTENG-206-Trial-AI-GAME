@@ -59,9 +59,9 @@ public class App extends Application {
     // Uncomment the code below to generate and download new introduction audio.
     // The intro String can be altered to change the audio content.
     // String intro =
-    // "You are in a courtroom where there is one AI witness, a human witness, and another AI as"
-    // + " the defendant. You have 5 minutes to determine whether the AI Defendant is guilty"
-    // + " or not guilty. You can click on the characters to view their flashbacks and chat.";
+    //     "An agricultural AI sprayed pesticide. The neighbouring organic farm was affected. As"
+    //         + " adjudicator, your role is to uncover the truth, hear from witnesses, and decide if"
+    //         + " ethical boundaries were crossed.";
     // TextToSpeech.downloadAudio(intro);
 
     Parent root = loadFxml("startgame");
