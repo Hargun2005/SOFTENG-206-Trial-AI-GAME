@@ -13,7 +13,7 @@ public class AiDefendantParticipant extends Participant {
         ParticipantType.AI_DEFENDANT,
         "AI Defendant",
         "aidefendant.txt",
-        new String[] {"aidefslide1.png", "aidefslide2.png", "aidefslide3.png"},
+        new String[] {"aidef1.png", "aidef2.png", "aidef3.png"},
         "aidefmemory/background.png",
         "aidefmemory/background.png");
   }
