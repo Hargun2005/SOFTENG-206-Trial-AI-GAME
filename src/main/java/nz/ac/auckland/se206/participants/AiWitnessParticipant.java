@@ -16,6 +16,11 @@ public class AiWitnessParticipant extends Participant {
         "AI Witness",
         "aiwitness.txt",
         new String[] {"aiwitslide1.png", "aiwitslide2.png", "aiwitslide3.png"},
+        new String[] {
+          "AgriPrime had access to my weather data.",
+          "It contained a forecast of high wind blowing towards the neighbouring farm.",
+          "I updated the weather data with wind forecast about 4 hours before the incident."
+        },
         "aiWitnessFlash.png",
         "aiWitnessFlash.png");
   }

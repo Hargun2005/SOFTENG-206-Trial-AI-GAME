@@ -14,6 +14,11 @@ public class AiDefendantParticipant extends Participant {
         "AI Defendant",
         "aidefendant.txt",
         new String[] {"aidef1.png", "aidef2.png", "aidef3.png"},
+        new String[] {
+          "The pest outbreak was a serious threat to our farm.",
+          "I had access to the weather data but I didn’t factor that in when spraying the pesticide.",
+          "I used the pesticide multiple times in the past and there was no issue, so I sprayed it on our crops. "
+        },
         "aidefmemory/background.png",
         "aidefmemory/background.png");
   }
