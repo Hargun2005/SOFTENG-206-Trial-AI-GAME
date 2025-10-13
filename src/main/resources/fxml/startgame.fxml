@@ -6,14 +6,14 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane prefHeight="600.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.StartPageController">
+<Pane prefHeight="675.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.StartPageController">
    <children>
-      <ImageView fitHeight="600.0" fitWidth="1000.0">
+      <ImageView fitHeight="675.0" fitWidth="1000.0">
          <image>
             <Image url="@../images/scenes/start.png" />
          </image>
       </ImageView>
-   <Button fx:id="startButton" layoutX="327.0" layoutY="136.0" mnemonicParsing="false" onAction="#onStartButtonAction" prefHeight="128.0" prefWidth="347.0" style="-fx-background-color: transparent; -fx-cursor: hand;" textFill="#7d9e8eb6">
+   <Button fx:id="startButton" layoutX="328.0" layoutY="160.0" mnemonicParsing="false" onAction="#onStartButtonAction" prefHeight="128.0" prefWidth="347.0" style="-fx-background-color: transparent; -fx-cursor: hand;" textFill="#7d9e8eb6">
          <font>
             <Font name="System Bold" size="48.0" />
          </font>

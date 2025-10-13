@@ -68,8 +68,8 @@ public class App extends Application {
     scene = new Scene(root);
     stage.setScene(scene);
     stage.setResizable(false);
-    stage.setMinWidth(800);
-    stage.setMinHeight(600);
+    stage.setMinWidth(1000);
+    stage.setMinHeight(675);
     stage.show();
     root.requestFocus();
   }
