@@ -15,7 +15,7 @@ public class HumanWitnessParticipant extends Participant {
         ParticipantType.HUMAN_WITNESS,
         "Human Witness",
         "humanwitness.txt",
-        new String[] {"humanwitslide1.png", "humanwitslide2.png", "humanwitslide3.png"},
+        new String[] {"humwit1.png", "humwit2.png", "humwit3.png"},
         new String[] {
           "High wind carried the pesticide over to our farm, damaging our organic crops.",
           "We lost our organic certification because of the pesticide.",
