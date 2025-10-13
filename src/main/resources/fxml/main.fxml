@@ -7,6 +7,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -27,9 +28,6 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Button fx:id="aiDefendantFlashback" layoutX="360.0" layoutY="221.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="425.0" prefWidth="278.0" style="-fx-background-color: transparent;" />
-      <Button fx:id="aiWitnessFlashback" layoutX="22.0" layoutY="241.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="413.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
-      <Button fx:id="humanWitnessFlashback" layoutX="720.0" layoutY="241.0" mnemonicParsing="false" onAction="#onHumanWitnessFlashback" prefHeight="406.0" prefWidth="239.0" style="-fx-background-color: transparent;" />
       <Circle fill="#dae3ce" layoutX="795.0" layoutY="70.0" radius="30.0" stroke="#bacfc8" strokeLineCap="ROUND" strokeLineJoin="ROUND" strokeWidth="5.0" />
       <ImageView fx:id="soundOff" fitHeight="54.0" fitWidth="54.0" layoutX="769.0" layoutY="39.0" preserveRatio="true">
          <image>
@@ -51,44 +49,36 @@
          </padding>
       </Button>
       <Button fx:id="soundButton" layoutX="763.0" layoutY="37.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="67.0" prefWidth="67.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
-      <Text fill="#558273" layoutX="287.0" layoutY="96.0" strokeType="OUTSIDE" strokeWidth="0.0" text="As an adjudicator, assess whether the AI defendant made ethical choices in its actions that impacted a nearby organic farm." textAlignment="CENTER" wrappingWidth="419.93408203125">
+      <Text fill="#558273" layoutX="286.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="An agricultural AI sprayed pesticide. The neighbouring organic farm was affected. As adjudicator, your role is to uncover the truth, hear from witnesses, and decide if ethical boundaries were crossed." textAlignment="CENTER" wrappingWidth="419.93408203125">
          <font>
             <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Text>
-      <Button fx:id="verdictButton1" alignment="CENTER" layoutX="437.0" layoutY="474.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="39.0" prefWidth="124.0" style="-fx-background-color: #dae3ce;" text="AgriPrime" textAlignment="CENTER" textFill="#558273">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="20.0" />
-         </font>
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
-      </Button>
-      <Button fx:id="verdictButton11" alignment="CENTER" layoutX="89.0" layoutY="471.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="31.0" prefWidth="124.0" style="-fx-background-color: #dae3ce;" text="WeatherAI" textAlignment="CENTER" textFill="#558273">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="20.0" />
-         </font>
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
-      </Button>
-      <Button fx:id="verdictButton12" alignment="CENTER" layoutX="750.0" layoutY="477.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="39.0" prefWidth="182.0" style="-fx-background-color: #dae3ce;" text="Organic Farmer" textAlignment="CENTER" textFill="#558273">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="20.0" />
-         </font>
-         <padding>
-            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-         </padding>
-      </Button>
       <Text fill="#558273" layoutX="381.0" layoutY="66.0" strokeType="OUTSIDE" strokeWidth="0.0" text="INTRODUCTION" textAlignment="CENTER" wrappingWidth="228.0515682599085">
          <font>
             <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
       </Text>
-      <Text fill="#558273" layoutX="291.0" layoutY="164.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Interact with the participants to collect details about the incident and make a verdict." textAlignment="CENTER" wrappingWidth="419.93408203125">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dae3ce" height="48.0" layoutX="89.0" layoutY="471.0" stroke="#bacfc8" strokeType="INSIDE" strokeWidth="5.0" width="126.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dae3ce" height="48.0" layoutX="436.0" layoutY="472.0" stroke="#bacfc8" strokeType="INSIDE" strokeWidth="5.0" width="126.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dae3ce" height="48.0" layoutX="752.0" layoutY="471.0" stroke="#bacfc8" strokeType="INSIDE" strokeWidth="5.0" width="182.0" />
+      <Text fill="#558273" layoutX="82.0" layoutY="502.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WeatherAI" textAlignment="CENTER" wrappingWidth="140.28401255058662">
          <font>
-            <Font name="Arial Rounded MT Bold" size="18.0" />
+            <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
       </Text>
+      <Text fill="#558273" layoutX="430.0" layoutY="502.0" strokeType="OUTSIDE" strokeWidth="0.0" text="AgriPrime" textAlignment="CENTER" wrappingWidth="140.28401255058662">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="20.0" />
+         </font>
+      </Text>
+      <Text fill="#558273" layoutX="758.0" layoutY="501.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Organic Farmer" textAlignment="CENTER" wrappingWidth="167.25321491790123">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="20.0" />
+         </font>
+      </Text>
+      <Button fx:id="aiWitnessFlashback" layoutX="22.0" layoutY="241.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="413.0" prefWidth="258.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="aiDefendantFlashback" layoutX="360.0" layoutY="221.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="425.0" prefWidth="278.0" style="-fx-background-color: transparent;" />
+      <Button fx:id="humanWitnessFlashback" layoutX="720.0" layoutY="241.0" mnemonicParsing="false" onAction="#onHumanWitnessFlashback" prefHeight="406.0" prefWidth="239.0" style="-fx-background-color: transparent;" />
    </children>
 </Pane>
