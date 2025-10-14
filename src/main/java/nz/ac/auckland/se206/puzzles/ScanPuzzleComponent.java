@@ -2,6 +2,8 @@ package nz.ac.auckland.se206.puzzles;
 
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.event.EventHandler;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Line;
 import nz.ac.auckland.se206.controllers.ChatHelper;
@@ -23,6 +25,10 @@ public class ScanPuzzleComponent implements PuzzleComponent {
   private boolean solved = false;
   private Runnable onSolvedCallback;
 
+  // Handlers registered via addEventHandler so they won't be overwritten by callers
+  private EventHandler<MouseEvent> dragHandler = null;
+  private EventHandler<MouseEvent> pressHandler = null;
+
   private final ChangeListener<Boolean> resultVisibleListener =
       new ChangeListener<Boolean>() {
         @Override
@@ -33,7 +39,7 @@ public class ScanPuzzleComponent implements PuzzleComponent {
             // Inform the model (for now: testing) that the player completed the scan
             if (chatHelper != null) {
               try {
-                chatHelper.sendInteractionMessage("testing");
+                chatHelper.sendInteractionMessage("User has got the scanning result");
               } catch (Exception ignore) {
                 // Fail silently to avoid breaking UI
               }
@@ -56,7 +62,8 @@ public class ScanPuzzleComponent implements PuzzleComponent {
   public void initialize() {
     // Watch for the user starting to interact by dragging inside the scanner pane
     if (screenScan != null) {
-      screenScan.setOnMouseDragged(
+      // Use addEventHandler so controller setOnMouseDragged does not replace this listener
+      dragHandler =
           e -> {
             if (!interacted) {
               interacted = true;
@@ -67,7 +74,23 @@ public class ScanPuzzleComponent implements PuzzleComponent {
                 }
               }
             }
-          });
+          };
+      screenScan.addEventHandler(MouseEvent.MOUSE_DRAGGED, dragHandler);
+
+      // Also listen for mouse press so that clicking/tapping counts as starting scan
+      pressHandler =
+          e -> {
+            if (!interacted) {
+              interacted = true;
+              if (chatHelper != null) {
+                try {
+                  chatHelper.sendInteractionMessage("Started scanning the scene");
+                } catch (Exception ignore) {
+                }
+              }
+            }
+          };
+      screenScan.addEventHandler(MouseEvent.MOUSE_PRESSED, pressHandler);
     }
 
     // Observe when the result pane becomes visible to mark completion
@@ -80,7 +103,14 @@ public class ScanPuzzleComponent implements PuzzleComponent {
   public void cleanUp() {
     // Remove listeners to avoid leaks
     if (screenScan != null) {
-      screenScan.setOnMouseDragged(null);
+      if (dragHandler != null) {
+        screenScan.removeEventHandler(MouseEvent.MOUSE_DRAGGED, dragHandler);
+        dragHandler = null;
+      }
+      if (pressHandler != null) {
+        screenScan.removeEventHandler(MouseEvent.MOUSE_PRESSED, pressHandler);
+        pressHandler = null;
+      }
     }
     if (resultScan != null) {
       resultScan.visibleProperty().removeListener(resultVisibleListener);
