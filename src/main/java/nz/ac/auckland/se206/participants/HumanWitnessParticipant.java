@@ -1,10 +1,5 @@
 package nz.ac.auckland.se206.participants;
 
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import nz.ac.auckland.se206.controllers.ChatHelper;
-import nz.ac.auckland.se206.puzzles.DialPuzzleComponent;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
 /** Participant representing the Human Witness character. */
@@ -32,19 +27,7 @@ public class HumanWitnessParticipant extends Participant {
 
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
-    // Ensure we have all required elements for the dial puzzle
-    if (puzzleElements.length >= 7) {
-      // Extract and cast puzzle elements to their expected types
-      Button[][] dialButtons = (Button[][]) puzzleElements[0];
-      ImageView[][] dialImages = (ImageView[][]) puzzleElements[1];
-      int[] targetPositions = (int[]) puzzleElements[2];
-      ImageView[] correctIndicators = (ImageView[]) puzzleElements[3];
-      ImageView[] wrongIndicators = (ImageView[]) puzzleElements[4];
-      Label feedbackLabel = (Label) puzzleElements[5];
-      ChatHelper chatHelper = (ChatHelper) puzzleElements[6];
-      // Create and return the dial puzzle component
-      return (PuzzleComponent) new DialPuzzleComponent();
-    }
+
     // Return null if insufficient elements provided
     return null;
   }
