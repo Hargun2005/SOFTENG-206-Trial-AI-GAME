@@ -158,7 +158,7 @@ public class VerdictController implements Initializable {
     if (gavel == null) return;
 
     RotateTransition rotateTransition = new RotateTransition(Duration.millis(200), gavel);
-    rotateTransition.setByAngle(-70); // Anticlockwise rotation
+    rotateTransition.setByAngle(-60); // Anticlockwise rotation
     rotateTransition.setAutoReverse(true); // Return to original position
     rotateTransition.setCycleCount(2); // Go back and forth once
     rotateTransition.play();

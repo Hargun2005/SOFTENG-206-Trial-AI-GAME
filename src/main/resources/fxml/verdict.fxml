@@ -51,7 +51,7 @@
             <Cursor fx:constant="HAND" />
          </cursor>
       </Button>
-      <ImageView fx:id="gavel" fitHeight="276.0" fitWidth="303.0" layoutX="727.0" layoutY="280.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="gavel" fitHeight="276.0" fitWidth="303.0" layoutX="735.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/popup/gavel.png" />
          </image>
