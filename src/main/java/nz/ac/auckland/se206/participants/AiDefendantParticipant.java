@@ -1,9 +1,11 @@
 package nz.ac.auckland.se206.participants;
 
-import javafx.scene.control.Slider;
+import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Pane;
 import nz.ac.auckland.se206.controllers.ChatHelper;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
-import nz.ac.auckland.se206.puzzles.SliderPuzzleComponent;
+import nz.ac.auckland.se206.puzzles.SprayPuzzleComponent;
 
 /** Participant representing the AI Defendant character. */
 public class AiDefendantParticipant extends Participant {
@@ -16,8 +18,10 @@ public class AiDefendantParticipant extends Participant {
         new String[] {"aidef1.png", "aidef2.png", "aidef3.png"},
         new String[] {
           "The pest outbreak was a serious threat to our farm.",
-          "I had access to the weather data but I didn’t factor that in when spraying the pesticide.",
-          "I used the pesticide multiple times in the past and there was no issue, so I sprayed it on our crops. "
+          "I had access to the weather data but I didn’t factor that in when spraying the"
+              + " pesticide.",
+          "I used the pesticide multiple times in the past and there was no issue, so I sprayed it"
+              + " on our crops. "
         },
         "aidefmemory/background.png",
         "aidefmemory/background.png");
@@ -30,13 +34,16 @@ public class AiDefendantParticipant extends Participant {
 
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
-    if (puzzleElements.length >= 4) {
-      Slider[] sliders = {
-        (Slider) puzzleElements[0], (Slider) puzzleElements[1], (Slider) puzzleElements[2]
-      };
-      ChatHelper chatHelper = (ChatHelper) puzzleElements[3];
-      double[] targetValues = {0.0, 10.0, 90.0}; // protocol, risk, threat
-      return new SliderPuzzleComponent(sliders, targetValues, chatHelper);
+    if (puzzleElements.length >= 7) {
+      ImageView spray = (ImageView) puzzleElements[0];
+      ImageView sprayPlaceholder = (ImageView) puzzleElements[1];
+      ImageView[] particles = (ImageView[]) puzzleElements[2];
+      Label[] infoTexts = (Label[]) puzzleElements[3];
+      Pane mainPane = (Pane) puzzleElements[4];
+      ChatHelper chatHelper = (ChatHelper) puzzleElements[5];
+      Label hint = (Label) puzzleElements[6];
+      return new SprayPuzzleComponent(
+          spray, sprayPlaceholder, particles, infoTexts, mainPane, chatHelper, hint);
     }
     return null;
   }

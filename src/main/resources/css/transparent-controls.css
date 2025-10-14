@@ -40,8 +40,8 @@
 
 /* Scrollbar styling for transparent textarea (generic fallback) */
 .transparent-textarea .scroll-bar:vertical {
-  background-color: rgba(255, 182, 53, 0.12);
-  -fx-background-color: rgba(255, 182, 53, 0.12);
+  background-color: #8bbcb6;
+  -fx-background-color: #8bbcb6;
   border-color: transparent;
   -fx-border-color: transparent;
   -fx-background-insets: 0;
@@ -52,8 +52,8 @@
 }
 
 .transparent-textarea .scroll-bar:vertical .track {
-  background-color: rgba(0, 0, 0, 0.2);
-  -fx-background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(139, 188, 182, 0.3);
+  -fx-background-color: rgba(139, 188, 182, 0.3);
   border-color: transparent;
   -fx-border-color: transparent;
   -fx-background-insets: 0;
@@ -61,8 +61,8 @@
 }
 
 .transparent-textarea .scroll-bar:vertical .track-background {
-  background-color: rgba(0, 0, 0, 0.2);
-  -fx-background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(139, 188, 182, 0.2);
+  -fx-background-color: rgba(139, 188, 182, 0.2);
   border-color: transparent;
   -fx-border-color: transparent;
   -fx-background-insets: 0;
@@ -70,8 +70,8 @@
 }
 
 .transparent-textarea .scroll-bar:vertical .thumb {
-  background-color: #000000;
-  -fx-background-color: #000000;
+  background-color: #a8d1cc;
+  -fx-background-color: #a8d1cc;
   -fx-background-insets: 1;
   -fx-background-radius: 2;
   border-color: transparent;
@@ -81,13 +81,13 @@
 }
 
 .transparent-textarea .scroll-bar:vertical .thumb:hover {
-  background-color: #333333;
-  -fx-background-color: #333333;
+  background-color: #6a9a94;
+  -fx-background-color: #6a9a94;
 }
 
 .transparent-textarea .scroll-bar:vertical .thumb:pressed {
-  background-color: #555555;
-  -fx-background-color: #555555;
+  background-color: #558273;
+  -fx-background-color: #558273;
 }
 
 .transparent-textarea .scroll-bar:vertical .increment-button,
