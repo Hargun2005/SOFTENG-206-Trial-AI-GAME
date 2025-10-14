@@ -170,6 +170,7 @@
   background-color: rgba(255, 182, 53, 0.12);
   -fx-background-color: rgba(255, 182, 53, 0.12);
   -fx-pref-width: 12;
+  max-width: 12px;
   -fx-max-width: 12;
 }
 
