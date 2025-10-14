@@ -19,7 +19,8 @@
             <Image url="@../images/memory/humanmemory/human_wit_mem_background.png" />
          </image>
       </ImageView>
-   <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="470.0" layoutX="35.0" layoutY="88.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="349.0" />
+      <Rectangle fx:id="scanningArea" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="375.0" layoutY="302.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1003.0" />
+   <Rectangle fx:id="chatRectangle" arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="470.0" layoutX="35.0" layoutY="88.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="349.0" />
       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="55.0" layoutY="461.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="57.0" layoutY="112.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
       <TextArea id="humanChatArea" fx:id="chatArea" layoutX="71.0" layoutY="123.0" prefHeight="322.0" prefWidth="277.0" style="-fx-text-fill: #558273;" styleClass="transparent-textarea"><font><Font name="Arial Rounded MT Bold" size="20" /></font></TextArea>
@@ -29,7 +30,7 @@
             <Font name="System Bold" size="17.0" />
          </font>
       </Button>
-      <Button fx:id="goBack" layoutX="795.0" layoutY="598.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="56.0" prefWidth="198.0" style="-fx-background-color: transparent; -fx-background-radius: 12; -fx-cursor: hand;" text="Go Back" textFill="#558273">
+      <Button fx:id="goBack" layoutX="831.0" layoutY="605.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="40.0" prefWidth="166.0" style="-fx-background-color: transparent; -fx-background-radius: 12; -fx-cursor: hand;" text="Go Back" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="30.0" />
          </font>
