@@ -159,8 +159,15 @@ public class VerdictController implements Initializable {
       // Do nothing - just count clicks
       return;
     } else {
-      // Third click - proceed to end game
-      endTheGame(event.getSource());
+      // Third click - delay scene transition to allow animation to complete
+      Timeline delayTimer =
+          new Timeline(
+              new javafx.animation.KeyFrame(
+                  Duration.millis(400),
+                  e -> {
+                    endTheGame(event.getSource());
+                  }));
+      delayTimer.play();
     }
   }
 
