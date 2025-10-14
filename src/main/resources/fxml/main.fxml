@@ -40,7 +40,7 @@
          </image>
       </ImageView>
       <Button fx:id="soundButton" layoutX="766.0" layoutY="39.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="68.0" prefWidth="62.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
-      <Button fx:id="verdictButton" alignment="CENTER" layoutX="38.0" layoutY="36.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="42.0" prefWidth="210.0" style="-fx-background-color: #dae3ce; -fx-cursor: hand;" text="GIVE VERDICT" textAlignment="CENTER" textFill="#558273">
+      <Button fx:id="verdictButton" alignment="CENTER" layoutX="38.0" layoutY="36.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="42.0" prefWidth="210.0" style="-fx-background-color: #dae3ce; " text="GIVE VERDICT" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="24.0" />
          </font>
@@ -48,7 +48,7 @@
             <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
          </padding>
       </Button>
-      <Button fx:id="soundButton" layoutX="763.0" layoutY="37.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="67.0" prefWidth="67.0" style="-fx-background-radius: 50%; -fx-background-color: transparent; -fx-cursor: hand;" textFill="#05f9f9" />
+      <Button fx:id="soundButton" layoutX="763.0" layoutY="37.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="67.0" prefWidth="67.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
       <Text fill="#558273" layoutX="286.0" layoutY="94.0" strokeType="OUTSIDE" strokeWidth="0.0" text="An agricultural AI sprayed pesticide. The neighbouring organic farm was affected. As adjudicator, your role is to uncover the truth, hear from witnesses, and decide if ethical boundaries were crossed." textAlignment="CENTER" wrappingWidth="419.93408203125">
          <font>
             <Font name="Arial Rounded MT Bold" size="18.0" />
@@ -77,8 +77,8 @@
             <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
       </Text>
-      <Button fx:id="aiWitnessFlashback" layoutX="22.0" layoutY="241.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="413.0" prefWidth="258.0" style="-fx-background-color: transparent; -fx-cursor: hand;" />
-      <Button fx:id="aiDefendantFlashback" layoutX="360.0" layoutY="221.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="425.0" prefWidth="278.0" style="-fx-background-color: transparent; -fx-cursor: hand;" />
-      <Button fx:id="humanWitnessFlashback" layoutX="720.0" layoutY="241.0" mnemonicParsing="false" onAction="#onHumanWitnessFlashback" prefHeight="406.0" prefWidth="239.0" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+      <Button fx:id="aiWitnessFlashback" layoutX="22.0" layoutY="241.0" mnemonicParsing="false" onAction="#onAiWitnessFlashback" prefHeight="413.0" prefWidth="258.0" style="-fx-background-color: transparent; " />
+      <Button fx:id="aiDefendantFlashback" layoutX="360.0" layoutY="221.0" mnemonicParsing="false" onAction="#onAiDefendantFlashbackPressed" prefHeight="425.0" prefWidth="278.0" style="-fx-background-color: transparent; " />
+      <Button fx:id="humanWitnessFlashback" layoutX="720.0" layoutY="241.0" mnemonicParsing="false" onAction="#onHumanWitnessFlashback" prefHeight="406.0" prefWidth="239.0" style="-fx-background-color: transparent; " />
    </children>
 </Pane>

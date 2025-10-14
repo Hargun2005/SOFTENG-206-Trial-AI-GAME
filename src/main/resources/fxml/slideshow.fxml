@@ -20,7 +20,7 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Button fx:id="rightSlideButton" alignment="CENTER" contentDisplay="CENTER" layoutX="812.0" layoutY="557.0" mnemonicParsing="false" onAction="#onRightSlide" prefHeight="75.0" prefWidth="150.0" style="-fx-background-color: transparent; -fx-cursor: hand;" text="next" textAlignment="CENTER" textFill="#558273">
+      <Button fx:id="rightSlideButton" alignment="CENTER" contentDisplay="CENTER" layoutX="812.0" layoutY="557.0" mnemonicParsing="false" onAction="#onRightSlide" prefHeight="75.0" prefWidth="150.0" style="-fx-background-color: transparent; " text="next" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font></Button>
