@@ -109,7 +109,7 @@
             <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
       </Label>
-      <ImageView fx:id="spray" fitHeight="153.0" fitWidth="192.0" layoutX="692.0" layoutY="418.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="spray" fitHeight="153.0" fitWidth="192.0" layoutX="656.0" layoutY="431.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/memory/aidefmemory/spray.png" />
          </image>
@@ -117,5 +117,10 @@
             <Cursor fx:constant="HAND" />
          </cursor>
       </ImageView>
+      <Label fx:id="hint" alignment="CENTER" contentDisplay="CENTER" layoutX="383.0" layoutY="150.0" prefHeight="48.0" prefWidth="562.0" text="Move the spray to the correct position" textAlignment="CENTER" textFill="#558273">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="25.0" />
+         </font>
+      </Label>
    </children>
 </Pane>

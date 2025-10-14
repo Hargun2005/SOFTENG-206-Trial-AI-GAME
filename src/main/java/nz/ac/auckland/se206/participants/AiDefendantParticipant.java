@@ -34,15 +34,16 @@ public class AiDefendantParticipant extends Participant {
 
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
-    if (puzzleElements.length >= 6) {
+    if (puzzleElements.length >= 7) {
       ImageView spray = (ImageView) puzzleElements[0];
       ImageView sprayPlaceholder = (ImageView) puzzleElements[1];
       ImageView[] particles = (ImageView[]) puzzleElements[2];
       Label[] infoTexts = (Label[]) puzzleElements[3];
       Pane mainPane = (Pane) puzzleElements[4];
       ChatHelper chatHelper = (ChatHelper) puzzleElements[5];
+      Label hint = (Label) puzzleElements[6];
       return new SprayPuzzleComponent(
-          spray, sprayPlaceholder, particles, infoTexts, mainPane, chatHelper);
+          spray, sprayPlaceholder, particles, infoTexts, mainPane, chatHelper, hint);
     }
     return null;
   }

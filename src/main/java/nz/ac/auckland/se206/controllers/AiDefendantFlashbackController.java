@@ -20,6 +20,7 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
   @FXML private Label infoText1;
   @FXML private Label infoText2;
   @FXML private Label infoText3;
+  @FXML private Label hint;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -45,7 +46,7 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
       // Create spray puzzle component with the elements and chat helper
       puzzleComponent =
           currentParticipant.createPuzzleComponent(
-              spray, sprayPlaceholder, particles, infoTexts, mainPane, chatHelper);
+              spray, sprayPlaceholder, particles, infoTexts, mainPane, chatHelper, hint);
       // Initialize puzzle and set up solved callback if creation successful
       if (puzzleComponent != null) {
         puzzleComponent.initialize();

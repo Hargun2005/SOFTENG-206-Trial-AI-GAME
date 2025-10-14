@@ -18,6 +18,7 @@ public class SprayPuzzleComponent implements PuzzleComponent {
   private final Label[] infoTexts;
   private final Pane mainPane;
   private final ChatHelper chatHelper;
+  private final Label hint;
   private Runnable onSolvedCallback;
 
   private boolean isDragging = false;
@@ -25,6 +26,7 @@ public class SprayPuzzleComponent implements PuzzleComponent {
   private boolean solved = false;
   private boolean hasInteracted = false;
   private int clickCount = 0;
+  private boolean suppressNextClick = false;
 
   /**
    * Creates a new spray puzzle component.
@@ -42,13 +44,15 @@ public class SprayPuzzleComponent implements PuzzleComponent {
       ImageView[] particles,
       Label[] infoTexts,
       Pane mainPane,
-      ChatHelper chatHelper) {
+      ChatHelper chatHelper,
+      Label hint) {
     this.spray = spray;
     this.sprayPlaceholder = sprayPlaceholder;
     this.particles = particles;
     this.infoTexts = infoTexts;
     this.mainPane = mainPane;
     this.chatHelper = chatHelper;
+    this.hint = hint;
   }
 
   @Override
@@ -138,9 +142,14 @@ public class SprayPuzzleComponent implements PuzzleComponent {
         spray.setLayoutX(placeholderX - spray.getFitWidth() / 2);
         spray.setLayoutY(placeholderY - spray.getFitHeight() / 2);
         isPlaced = true;
+        suppressNextClick = true;
 
         if (chatHelper != null) {
           chatHelper.postUserNote("Player placed the spray on the correct position.");
+        }
+
+        if (hint != null) {
+          hint.setText("Spray the pesticide four times");
         }
       }
       event.consume();
@@ -151,6 +160,11 @@ public class SprayPuzzleComponent implements PuzzleComponent {
   private void handleSprayClick(MouseEvent event) {
     // Only handle clicks if spray is placed and we're not currently dragging
     if (isPlaced && !solved && !isDragging) {
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        event.consume();
+        return;
+      }
       clickCount++;
 
       // Show corresponding particle
@@ -174,6 +188,10 @@ public class SprayPuzzleComponent implements PuzzleComponent {
     // Hide spray and placeholder
     spray.setVisible(false);
     sprayPlaceholder.setVisible(false);
+
+    if (hint != null) {
+      hint.setVisible(false);
+    }
 
     // Hide all particles
     for (ImageView particle : particles) {
@@ -204,8 +222,7 @@ public class SprayPuzzleComponent implements PuzzleComponent {
   private void recordInteraction() {
     if (!hasInteracted && chatHelper != null) {
       hasInteracted = true;
-      chatHelper.sendInteractionMessage(
-          "Player started moving the spray.");
+      chatHelper.sendInteractionMessage("Player started moving the spray.");
     }
   }
 }
