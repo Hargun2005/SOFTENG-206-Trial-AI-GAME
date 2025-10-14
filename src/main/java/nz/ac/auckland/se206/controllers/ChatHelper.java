@@ -3,6 +3,7 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
+import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.scene.control.TextArea;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -49,13 +50,25 @@ public class ChatHelper {
 
     // Configure styling for better text display (without changing background colors)
     String currentStyle = chatArea.getStyle();
-    String newStyle =
-        currentStyle + "-fx-line-spacing: 3px; " + "-fx-padding: 5px; " + "-fx-font-size: 18px;";
+    String newStyle = currentStyle + "-fx-line-spacing: 3px; " + "-fx-padding: 5px;";
 
     chatArea.setStyle(newStyle);
 
     // Make the TextArea non-editable for display purposes
     chatArea.setEditable(false);
+  }
+
+  /** Scrolls the chat area to the bottom to show the latest message. */
+  private void scrollToBottom() {
+    Platform.runLater(
+        () -> {
+          chatArea.setScrollTop(Double.MAX_VALUE);
+        });
+  }
+
+  /** Public method to scroll to bottom when flashback is opened. */
+  public void scrollToBottomOnOpen() {
+    scrollToBottom();
   }
 
   private void loadCharacterPrompt(String promptFile) throws IOException {
@@ -124,9 +137,7 @@ public class ChatHelper {
     switch (characterName) {
       // Return the specific intro message for each character
       case "AI Defendant":
-        return "AI Defendant: My decision matrix is exposed. Three parameters define the outcome:"
-            + " threat response, risk mitigation, and protocol adherence. Align your"
-            + " sliders to my configuration to reveal the assessment.\n\n";
+        return "AI Defendant: I'm AgriPrime. I monitor and manage the AI farm.\n\n";
       case "Human Witness":
         return "Human Witness: This is not a log of data. It is a memory of what they took from us."
             + " Witness the balance, and then the moment it was broken.\n\n";
@@ -150,17 +161,6 @@ public class ChatHelper {
     // Always start with the permanent intro message
     String introMessage = getPermanentIntroMessage(characterName);
 
-    // Remove outdated or legacy intro variants (prevents duplicate intros after copy changes)
-    if ("AI Defendant".equals(characterName)) {
-      String legacyIntro =
-          "AI Defendant: The core of the incident is displayed. A critical threat required a"
-              + " decisive, immediate response. My full logic and risk assessment are"
-              + " available for review.\n\n";
-      if (!savedDisplay.isEmpty()) {
-        savedDisplay = savedDisplay.replace(legacyIntro, "");
-      }
-    }
-
     if (!savedDisplay.isEmpty()) {
       // Check if the saved display already contains the intro message
       if (savedDisplay.startsWith(introMessage.trim())) {
@@ -183,7 +183,8 @@ public class ChatHelper {
   }
 
   public void sendMessage(String userMessage) {
-    chatArea.appendText("You: " + userMessage + "\n\n");
+    chatArea.appendText("Player: " + userMessage + "\n\n");
+    scrollToBottom();
 
     // Record user message in shared knowledge system
     SharedKnowledgeManager.getInstance()
@@ -203,13 +204,15 @@ public class ChatHelper {
 
   /** Posts a short AI hint message without changing shared knowledge or user history. */
   public void postAiHint(String hint) {
-    chatArea.appendText(characterName + ": " + hint + "\n\n\n");
+    chatArea.appendText(characterName + ": " + hint + "\n\n");
+    scrollToBottom();
     ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
   }
 
   /** Appends a user note without sending it to the model. */
   public void postUserNote(String note) {
-    chatArea.appendText("You: " + note + "\n\n");
+    chatArea.appendText("Player: " + note + "\n\n");
+    scrollToBottom();
     ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
   }
 
@@ -237,7 +240,8 @@ public class ChatHelper {
           @Override
           protected void succeeded() {
             String response = getValue();
-            chatArea.appendText(characterName + ": " + response + "\n\n\n");
+            chatArea.appendText(characterName + ": " + response + "\n\n");
+            scrollToBottom();
             // TextToSpeech.speak(response); // Disabled for now
 
             // Record AI response in shared knowledge system
@@ -256,7 +260,8 @@ public class ChatHelper {
 
           @Override
           protected void failed() {
-            chatArea.appendText("Error: Failed to get response\n\n\n");
+            chatArea.appendText("Error: Failed to get response\n\n");
+            scrollToBottom();
             getException().printStackTrace();
 
             // Save the updated chat display even with error
@@ -295,7 +300,7 @@ public class ChatHelper {
    */
   public void sendInteractionMessage(String interactionMessage) {
     // Add the interaction message to the chat area for user visibility
-    chatArea.appendText("You: " + interactionMessage + "\n\n");
+    chatArea.appendText("Player: " + interactionMessage + "\n\n");
 
     // Record the interaction in shared knowledge system
     SharedKnowledgeManager.getInstance()

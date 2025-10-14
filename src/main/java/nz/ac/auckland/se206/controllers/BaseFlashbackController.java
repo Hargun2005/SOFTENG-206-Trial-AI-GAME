@@ -68,6 +68,9 @@ public abstract class BaseFlashbackController implements Initializable {
 
       // Refresh shared knowledge in case other characters have had conversations
       chatHelper.refreshSharedKnowledge();
+
+      // Scroll to bottom to show latest messages when flashback opens
+      chatHelper.scrollToBottomOnOpen();
     } catch (Exception e) {
       e.printStackTrace();
     }
