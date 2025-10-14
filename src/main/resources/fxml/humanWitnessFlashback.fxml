@@ -7,8 +7,10 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <Pane fx:id="mainPane" prefHeight="675.0" prefWidth="1000.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
    <children>
@@ -42,5 +44,32 @@
             <Font size="40.0" />
          </font>
       </Label>
+      <Pane fx:id="screenScan" layoutX="402.0" layoutY="103.0" prefHeight="384.0" prefWidth="295.0">
+         <children>
+            <ImageView fx:id="scanner" fitHeight="505.0" fitWidth="325.0" layoutX="-32.0" layoutY="-67.0">
+               <image>
+                  <Image url="@../images/memory/humanmemory/human_wit_mem_interactable_1.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="scan" layoutX="80.0" layoutY="294.0" mnemonicParsing="false" onAction="#onScan" prefHeight="53.0" prefWidth="105.0" style="-fx-background-color: transparent;" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0000002e" height="186.0" layoutX="36.0" layoutY="89.0" stroke="TRANSPARENT" strokeType="INSIDE" width="188.0" />
+            <Text layoutX="63.0" layoutY="152.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Use this draggable scanner to scan the dead crops" wrappingWidth="152.1460810618878">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Text>
+            <Line fx:id="scannerLine" endX="98.3238525390625" layoutX="124.0" layoutY="106.0" startX="-87.43856811523438" stroke="#8d818196" />
+         </children>
+      </Pane>
+      <Pane fx:id="resultScan" layoutX="457.0" layoutY="126.0" prefHeight="409.0" prefWidth="302.0" visible="false">
+         <children>
+            <ImageView fx:id="scanReport" fitHeight="454.0" fitWidth="383.0" layoutX="-37.0" layoutY="-14.0">
+               <image>
+                  <Image url="@../images/memory/humanmemory/human_wit_mem_interactable_2.png" />
+               </image>
+            </ImageView>
+            <Button fx:id="scanAgain" layoutX="86.0" layoutY="319.0" mnemonicParsing="false" onAction="#onScanAgain" prefHeight="57.0" prefWidth="135.0" style="-fx-background-color: transparent; -fx-cursor: hand;" />
+         </children>
+      </Pane>
    </children>
 </Pane>
