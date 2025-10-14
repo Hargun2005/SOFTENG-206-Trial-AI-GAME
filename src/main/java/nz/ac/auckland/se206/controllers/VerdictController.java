@@ -1,12 +1,15 @@
 package nz.ac.auckland.se206.controllers;
 
+import javafx.animation.RotateTransition;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.util.Duration;
 
 public class VerdictController implements Initializable {
 
@@ -16,6 +19,7 @@ public class VerdictController implements Initializable {
   @FXML private Label timerVerdict;
   @FXML private TextArea chatInputVerdict;
   @FXML private Label instruction;
+  @FXML private ImageView gavel;
 
   private Timeline verdictTimer;
   private int timeLeft = 60;
@@ -98,6 +102,9 @@ public class VerdictController implements Initializable {
   private void onSendMessageVerdict(javafx.event.ActionEvent event) {
     gavelClickCount++;
 
+    // Animate gavel rotation on every click
+    animateGavel();
+
     if (gavelClickCount < 3) {
       // Do nothing - just count clicks
       return;
@@ -145,6 +152,16 @@ public class VerdictController implements Initializable {
       instruction.setText("Make a verdict and enter your rationale");
       sendMessageVerdict.setDisable(true);
     }
+  }
+
+  private void animateGavel() {
+    if (gavel == null) return;
+
+    RotateTransition rotateTransition = new RotateTransition(Duration.millis(200), gavel);
+    rotateTransition.setByAngle(-70); // Anticlockwise rotation
+    rotateTransition.setAutoReverse(true); // Return to original position
+    rotateTransition.setCycleCount(2); // Go back and forth once
+    rotateTransition.play();
   }
 
   private void endTheGame(Object source) {
