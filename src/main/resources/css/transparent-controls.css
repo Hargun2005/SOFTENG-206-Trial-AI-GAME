@@ -151,6 +151,11 @@
   -fx-border-width: 0px;
   -fx-text-fill: black;
   -fx-prompt-text-fill: black;
+  /* Force a consistent font family/size so runtime style changes (focus/drag) don't switch fonts */
+  font-family: "Arial Rounded MT Bold";
+  -fx-font-family: "Arial Rounded MT Bold";
+  font-size: 20px;
+  -fx-font-size: 20px;
   -fx-focus-color: transparent;
   -fx-faint-focus-color: transparent;
   -fx-text-box-border: transparent;
