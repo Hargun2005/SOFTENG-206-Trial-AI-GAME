@@ -53,7 +53,7 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Label fx:id="slideshowTimer" alignment="CENTER" contentDisplay="CENTER" layoutX="822.0" layoutY="38.0" prefHeight="60.0" prefWidth="150.0" text="5:00" textAlignment="CENTER" textFill="#558273">
+      <Label fx:id="timer" alignment="CENTER" contentDisplay="CENTER" layoutX="822.0" layoutY="38.0" prefHeight="60.0" prefWidth="150.0" text="5:00" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
