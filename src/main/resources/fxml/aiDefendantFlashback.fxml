@@ -12,7 +12,8 @@
 
 <Pane fx:id="mainPane" prefHeight="675.0" prefWidth="1000.0" stylesheets="@../css/transparent-controls.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AiDefendantFlashbackController">
    <children>
-      <ImageView fitHeight="683.0" fitWidth="1000.0" pickOnBounds="true">
+      <Pane fx:id="aiDefendant" layoutX="0.0" layoutY="0.0" prefHeight="675.0" prefWidth="1000.0" />
+      <ImageView fx:id="aiDefendantFlashbackAndChat" fitHeight="676.0" fitWidth="1007.0">
          <image>
             <Image url="@../images/memory/aidefmemory/aidef_bg_blur.png" />
          </image>
