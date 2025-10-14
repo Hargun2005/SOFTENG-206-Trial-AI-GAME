@@ -29,6 +29,20 @@ public class HumanWitnessParticipant extends Participant {
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
 
     // Return null if insufficient elements provided
+    if (puzzleElements.length >= 4) {
+      try {
+        javafx.scene.layout.Pane screenScan = (javafx.scene.layout.Pane) puzzleElements[0];
+        javafx.scene.layout.Pane resultScan = (javafx.scene.layout.Pane) puzzleElements[1];
+        javafx.scene.shape.Line scannerLine = (javafx.scene.shape.Line) puzzleElements[2];
+        nz.ac.auckland.se206.controllers.ChatHelper chatHelper =
+            (nz.ac.auckland.se206.controllers.ChatHelper) puzzleElements[3];
+
+        return new nz.ac.auckland.se206.puzzles.ScanPuzzleComponent(
+            screenScan, resultScan, scannerLine, chatHelper);
+      } catch (ClassCastException e) {
+        return null;
+      }
+    }
     return null;
   }
 }

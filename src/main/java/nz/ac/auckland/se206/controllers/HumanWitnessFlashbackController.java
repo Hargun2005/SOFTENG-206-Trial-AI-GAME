@@ -196,7 +196,23 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
   @Override
   protected void setupPuzzleElements() {
-    // Intentionally left blank for simplified flashback UI (no puzzle elements)
-    // This prevents FXMLLoader from failing when the original puzzle nodes are absent.
+    // Create and initialize a ScanPuzzleComponent if the required nodes are present.
+    try {
+      if (screenScan != null && resultScan != null && scannerLine != null && chatHelper != null) {
+        puzzleComponent =
+            currentParticipant.createPuzzleComponent(
+                screenScan, resultScan, scannerLine, chatHelper);
+        if (puzzleComponent != null) {
+          puzzleComponent.initialize();
+          // Optionally handle solved callback
+          puzzleComponent.onPuzzleSolved(
+              () -> {
+                System.out.println("Human witness scan puzzle solved");
+              });
+        }
+      }
+    } catch (Exception ignore) {
+      // Keep non-fatal: if anything fails, continue without puzzle component
+    }
   }
 }
