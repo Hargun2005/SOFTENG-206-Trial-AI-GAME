@@ -59,8 +59,8 @@ public class MainController implements Initializable {
       playIntroductionAudio();
     }
 
-    // // Disable the verdict button initially
-    // verdictButton.setDisable(true);
+    // Disable the verdict button initially
+    verdictButton.setDisable(true);
 
     // Check if verdict button should be enabled (in case returning from character interactions)
     checkAndEnableVerdictButton();
@@ -81,31 +81,31 @@ public class MainController implements Initializable {
    * accordingly. A complete conversation means sending a typed message AND receiving a response.
    */
   public void checkAndEnableVerdictButton() {
-    // // Check that the user has completed full conversations with all three characters
-    // boolean aiDefendantMessaged =
-    //     ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
-    // boolean aiWitnessMessaged = ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
-    // boolean humanWitnessMessaged =
-    //     ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
+    // Check that the user has completed full conversations with all three characters
+    boolean aiDefendantMessaged =
+        ChatHistoryManager.getInstance().hasUserTypedMessage("AI Defendant");
+    boolean aiWitnessMessaged = ChatHistoryManager.getInstance().hasUserTypedMessage("AI Witness");
+    boolean humanWitnessMessaged =
+        ChatHistoryManager.getInstance().hasUserTypedMessage("Human Witness");
 
-    // // Enable the verdict button only if user has completed conversations with all three characters
-    // if (aiDefendantMessaged && aiWitnessMessaged && humanWitnessMessaged) {
+    // Enable the verdict button only if user has completed conversations with all three characters
+    if (aiDefendantMessaged && aiWitnessMessaged && humanWitnessMessaged) {
       verdictButton.setDisable(false);
-    //   System.out.println(
-    //       "User has completed conversations with all characters - Verdict button enabled!");
-    // } else {
-    //   // Disable the verdict button if user hasn't completed conversations with all characters
-    //   verdictButton.setDisable(true);
-    //   System.out.println(
-    //       "User hasn't completed conversations with all characters - Verdict button disabled");
-    //   System.out.println(
-    //       "Full conversations completed - AI Defendant: "
-    //           + aiDefendantMessaged
-    //           + ", AI Witness: "
-    //           + aiWitnessMessaged
-    //           + ", Human Witness: "
-    //           + humanWitnessMessaged);
-    // }
+      System.out.println(
+          "User has completed conversations with all characters - Verdict button enabled!");
+    } else {
+      // Disable the verdict button if user hasn't completed conversations with all characters
+      verdictButton.setDisable(true);
+      System.out.println(
+          "User hasn't completed conversations with all characters - Verdict button disabled");
+      System.out.println(
+          "Full conversations completed - AI Defendant: "
+              + aiDefendantMessaged
+              + ", AI Witness: "
+              + aiWitnessMessaged
+              + ", Human Witness: "
+              + humanWitnessMessaged);
+    }
   }
 
   /**
