@@ -24,7 +24,7 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#081a1f" height="460.0" layoutX="14.0" layoutY="54.0" stroke="#05f9f9" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="343.0" />
       <TextArea fx:id="chatArea" layoutX="33.0" layoutY="80.0" prefHeight="356.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textarea" />
       <TextField fx:id="chatInput" layoutX="33.0" layoutY="449.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="220.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #05f9f9;" styleClass="transparent-textfield" />
-      <Button fx:id="sendMessage" layoutX="264.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
+   <Button fx:id="sendMessage" layoutX="264.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-cursor: hand;" text="SEND" textFill="#05f9f9">
          <font>
             <Font size="18.0" />
          </font>
