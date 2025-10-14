@@ -18,6 +18,8 @@ public class ChatHelper {
   private String characterPrompt;
   private String characterName;
   private TextArea chatArea;
+  private StringBuilder interactionNotes = new StringBuilder();
+  private boolean systemPromptNeedsRefresh = false;
 
   public ChatHelper(String promptFile, String characterName, TextArea chatArea) {
     this.characterName = characterName;
@@ -119,6 +121,9 @@ public class ChatHelper {
 
     prompt = prompt.replace("{SHARED_KNOWLEDGE_PLACEHOLDER}", knowledgeContent);
 
+    String notesContent = interactionNotes.length() > 0 ? interactionNotes.toString() : "";
+    prompt = prompt.replace("{INTERACTION_NOTES_PLACEHOLDER}", notesContent);
+
     // Debug: Print the final prompt to verify replacement worked
     System.out.println("=== FINAL PROMPT FOR " + characterName + " ===");
     System.out.println(prompt);
@@ -183,6 +188,14 @@ public class ChatHelper {
   }
 
   public void sendMessage(String userMessage) {
+    if (systemPromptNeedsRefresh) {
+      try {
+        initializeChat();
+        systemPromptNeedsRefresh = false;
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+    }
     chatArea.appendText("Player: " + userMessage + "\n\n");
     scrollToBottom();
 
@@ -202,18 +215,13 @@ public class ChatHelper {
     sendMessageAsync(userMessage);
   }
 
-  /** Posts a short AI hint message without changing shared knowledge or user history. */
-  public void postAiHint(String hint) {
-    chatArea.appendText(characterName + ": " + hint + "\n\n");
-    scrollToBottom();
-    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
-  }
-
   /** Appends a user note without sending it to the model. */
   public void postUserNote(String note) {
-    chatArea.appendText("Player: " + note + "\n\n");
-    scrollToBottom();
-    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
+    if (interactionNotes.length() > 0) {
+      interactionNotes.append("\n");
+    }
+    interactionNotes.append(note);
+    systemPromptNeedsRefresh = true;
   }
 
   private void sendMessageAsync(String userMessage) {
@@ -299,20 +307,16 @@ public class ChatHelper {
    * @param interactionMessage The message describing what the player just did
    */
   public void sendInteractionMessage(String interactionMessage) {
-    // Add the interaction message to the chat area for user visibility
-    chatArea.appendText("Player: " + interactionMessage + "\n\n");
 
     // Record the interaction in shared knowledge system
     SharedKnowledgeManager.getInstance()
         .recordFlashbackExchange("Player", interactionMessage, "Player interaction");
 
-    // Save the updated chat display
-    ChatHistoryManager.getInstance().saveChatDisplay(characterName, chatArea.getText());
-
-    // Start tracking the request for global loading animation
-    GlobalLoadingManager.getInstance().startRequest();
-
-    // Send as a regular message to the AI so they can respond
-    sendMessageAsync("[INTERACTION] " + interactionMessage);
+    // Add to interaction notes
+    if (interactionNotes.length() > 0) {
+      interactionNotes.append("\n");
+    }
+    interactionNotes.append(interactionMessage);
+    systemPromptNeedsRefresh = true;
   }
 }

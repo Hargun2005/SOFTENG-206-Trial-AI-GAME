@@ -191,7 +191,7 @@ public class SprayPuzzleComponent implements PuzzleComponent {
 
     // Notify completion
     if (chatHelper != null) {
-      chatHelper.postUserNote("Player solved the spray puzzle to reveal pesticide B usage log.");
+      chatHelper.postUserNote("Player solved the spray puzzle to reveal the key information.");
     }
 
     // Call solved callback
