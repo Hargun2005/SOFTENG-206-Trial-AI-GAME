@@ -138,9 +138,7 @@ public class ChatHistoryManager {
     // Define permanent intro messages for each character
     switch (characterName) {
       case "AI Defendant":
-        return "AI Defendant: The core of the incident is displayed. A critical threat required a"
-            + " decisive, immediate response. My full logic and risk assessment are"
-            + " available for review.\n\n";
+        return "AI Defendant: I'm AgriPrime. I monitor and manage the AI farm.\n\n";
       case "Human Witness":
         return "Human Witness: This is not a log of data. It is a memory of what they took from us."
             + " Witness the balance, and then the moment it was broken.\n\n";
