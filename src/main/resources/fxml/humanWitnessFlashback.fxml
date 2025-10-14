@@ -22,8 +22,8 @@
    <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="470.0" layoutX="35.0" layoutY="88.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="349.0" />
       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="55.0" layoutY="461.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="57.0" layoutY="112.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
-      <TextArea id="humanChatArea" fx:id="chatArea" layoutX="71.0" layoutY="123.0" prefHeight="322.0" prefWidth="277.0" styleClass="transparent-textarea" />
-      <TextField id="humanChatInput" fx:id="chatInput" layoutX="57.0" layoutY="468.0" onAction="#onSendMessage" prefHeight="60.0" prefWidth="215.0" styleClass="transparent-textfield" />
+      <TextArea id="humanChatArea" fx:id="chatArea" layoutX="71.0" layoutY="123.0" prefHeight="322.0" prefWidth="277.0" style="-fx-text-fill: #558273;" styleClass="transparent-textarea"><font><Font name="Arial Rounded MT Bold" size="20" /></font></TextArea>
+      <TextField id="humanChatInput" fx:id="chatInput" layoutX="57.0" layoutY="468.0" onAction="#onSendMessage" prefHeight="60.0" prefWidth="215.0" style="-fx-cursor: text; -fx-text-fill: #558273;" styleClass="transparent-textfield"><font><Font name="Arial Rounded MT Bold" size="20" /></font></TextField>
    <Button fx:id="sendMessage" layoutX="275.0" layoutY="478.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="40.0" prefWidth="74.0" style="-fx-background-color: #ffb635; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: hand;" text="SEND" textFill="#fbe9ce">
          <font>
             <Font name="System Bold" size="17.0" />
