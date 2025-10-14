@@ -43,14 +43,7 @@ public class HumanWitnessParticipant extends Participant {
       Label feedbackLabel = (Label) puzzleElements[5];
       ChatHelper chatHelper = (ChatHelper) puzzleElements[6];
       // Create and return the dial puzzle component
-      return new DialPuzzleComponent(
-          dialButtons,
-          dialImages,
-          targetPositions,
-          correctIndicators,
-          wrongIndicators,
-          feedbackLabel,
-          chatHelper);
+      return (PuzzleComponent) new DialPuzzleComponent();
     }
     // Return null if insufficient elements provided
     return null;
