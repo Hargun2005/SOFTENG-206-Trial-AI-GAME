@@ -24,32 +24,61 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <TextArea fx:id="chatInputVerdict" layoutX="175.0" layoutY="280.0" prefHeight="277.0" prefWidth="393.0" promptText="Justify your verdict choice" style="-fx-text-fill: #558273; -fx-border-color: transparent; -fx-prompt-text-fill: #558273;" styleClass="transparent-textarea" wrapText="true">
+      <TextArea fx:id="chatInputVerdict" layoutX="184.0" layoutY="280.0" prefHeight="277.0" prefWidth="384.0" promptText="Enter your rationale..." style="-fx-text-fill: #558273; -fx-border-color: transparent; -fx-prompt-text-fill: #d3d7ab;" styleClass="transparent-textarea" wrapText="true">
          <font>
             <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
          <padding>
-            <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
          </padding>
          <cursor>
             <Cursor fx:constant="TEXT" />
          </cursor>
       </TextArea>
-      <Button fx:id="buttonNotGuilty" layoutX="286.0" layoutY="215.0" mnemonicParsing="false" onAction="#onPressNotGuilty" prefHeight="43.0" prefWidth="183.0" style="-fx-background-color: transparent;" textFill="#05f9f9">
+      <ImageView fx:id="notGuilty" fitHeight="43.0" fitWidth="184.0" layoutX="285.0" layoutY="215.0" pickOnBounds="true" visible="false">
+         <image>
+            <Image url="@../images/icons/notguiltybutton.png" />
+         </image>
+         <effect>
+            <DropShadow>
+               <color>
+                  <Color opacity="0.504780113697052" />
+               </color>
+            </DropShadow>
+         </effect>
+      </ImageView>
+      <ImageView fx:id="guilty" fitHeight="42.0" fitWidth="183.0" layoutX="287.0" layoutY="162.0" pickOnBounds="true" visible="false">
+         <image>
+            <Image url="@../images/icons/guiltybutton.png" />
+         </image>
+         <cursor>
+            <Cursor fx:constant="DEFAULT" />
+         </cursor>
+         <effect>
+            <DropShadow>
+               <color>
+                  <Color opacity="0.5" />
+               </color>
+            </DropShadow>
+         </effect>
+      </ImageView>
+      <Button fx:id="buttonGuilty" alignment="CENTER" contentDisplay="CENTER" layoutX="286.0" layoutY="163.0" mnemonicParsing="false" onAction="#onPressGuilty" prefHeight="38.0" prefWidth="184.0" style="-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y: 1.0; -fx-opacity: 1.0;" text="GUILTY" textAlignment="CENTER" textFill="#ed981a">
          <font>
-            <Font size="21.0" />
+            <Font name="Arial Rounded MT Bold" size="23.0" />
          </font>
          <cursor>
             <Cursor fx:constant="HAND" />
          </cursor>
-      </Button>
-      <Button fx:id="buttonGuilty" layoutX="286.0" layoutY="161.0" mnemonicParsing="false" onAction="#onPressGuilty" prefHeight="44.0" prefWidth="184.0" style="-fx-background-color: transparent;" textFill="#05f9f9">
-         <font>
-            <Font size="21.0" />
-         </font>
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
+         <effect>
+            <DropShadow>
+               <color>
+                  <Color opacity="0.5" />
+               </color>
+            </DropShadow>
+         </effect>
+         <padding>
+            <Insets top="-1.0" />
+         </padding>
       </Button>
       <ImageView fx:id="gavel" fitHeight="276.0" fitWidth="303.0" layoutX="735.0" layoutY="291.0" pickOnBounds="true" preserveRatio="true">
          <image>
@@ -74,10 +103,28 @@
             <Cursor fx:constant="CLOSED_HAND" />
          </cursor>
       </Button>
-      <Label fx:id="instruction" alignment="CENTER" layoutX="191.0" layoutY="600.0" prefHeight="61.0" prefWidth="603.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273" wrapText="true">
+      <Label fx:id="instruction" alignment="CENTER" layoutX="200.0" layoutY="592.0" prefHeight="61.0" prefWidth="603.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273" wrapText="true">
          <font>
             <Font name="Arial Rounded MT Bold" size="25.0" />
          </font>
       </Label>
+      <Button fx:id="buttonNotGuilty" alignment="CENTER" contentDisplay="CENTER" layoutX="286.0" layoutY="217.0" mnemonicParsing="false" onAction="#onPressNotGuilty" prefHeight="38.0" prefWidth="184.0" style="-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y: 1.0; -fx-opacity: 1.0;" text="NOT GUILTY" textAlignment="CENTER" textFill="#ed981a">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="23.0" />
+         </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+         <effect>
+            <DropShadow>
+               <color>
+                  <Color opacity="0.5" />
+               </color>
+            </DropShadow>
+         </effect>
+         <padding>
+            <Insets top="-1.0" />
+         </padding>
+      </Button>
    </children>
 </Pane>
