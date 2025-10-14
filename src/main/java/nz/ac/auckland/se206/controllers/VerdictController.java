@@ -1,12 +1,18 @@
 package nz.ac.auckland.se206.controllers;
 
+import javafx.animation.RotateTransition;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.effect.DropShadow;
+import javafx.scene.effect.InnerShadow;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 public class VerdictController implements Initializable {
 
@@ -15,19 +21,46 @@ public class VerdictController implements Initializable {
   @FXML private Button buttonNotGuilty;
   @FXML private Label timerVerdict;
   @FXML private TextArea chatInputVerdict;
+  @FXML private Label instruction;
+  @FXML private ImageView gavel;
+  @FXML private ImageView guilty;
+  @FXML private ImageView notGuilty;
 
   private Timeline verdictTimer;
   private int timeLeft = 60;
   private boolean isGuilty = false;
   private boolean isNotGuilty = false;
+  private int gavelClickCount = 0;
 
   @Override
   public void initialize(java.net.URL location, java.util.ResourceBundle resources) {
     buttonGuilty.setDisable(false);
     buttonNotGuilty.setDisable(false);
+    sendMessageVerdict.setDisable(true);
 
     // Initialize new 60-second timer
     initializeTimer();
+
+    // Add text change listener to rationale TextArea
+    chatInputVerdict
+        .textProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
+              updateInstructionText();
+            });
+
+    // Add mouse press and release handlers for button effects
+    buttonGuilty.setOnMousePressed(e -> setInnerShadow(buttonGuilty));
+    buttonGuilty.setOnMouseReleased(
+        e -> {
+          // Button stays disabled until another verdict is selected
+        });
+
+    buttonNotGuilty.setOnMousePressed(e -> setInnerShadow(buttonNotGuilty));
+    buttonNotGuilty.setOnMouseReleased(
+        e -> {
+          // Button stays disabled until another verdict is selected
+        });
 
     // Add Enter key handler for TextArea to submit verdict
     chatInputVerdict.setOnKeyPressed(
@@ -62,6 +95,25 @@ public class VerdictController implements Initializable {
     isNotGuilty = false;
     buttonGuilty.setDisable(true);
     buttonNotGuilty.setDisable(false);
+
+    // Change effects - guilty button to inner shadow, not guilty button back to drop shadow
+    setInnerShadow(buttonGuilty);
+    setDropShadow(buttonNotGuilty);
+
+    // Change colors - guilty to green, not guilty back to default
+    buttonGuilty.setStyle(
+        "-fx-background-color:rgb(134, 186, 169); -fx-background-radius: 10; -fx-scale-x: 1.0;"
+            + " -fx-scale-y: 1.0; -fx-opacity: 1.0;");
+    buttonGuilty.setTextFill(javafx.scene.paint.Color.web("#558273"));
+
+    buttonNotGuilty.setStyle(
+        "-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y:"
+            + " 1.0; -fx-opacity: 1.0;");
+    buttonNotGuilty.setTextFill(javafx.scene.paint.Color.web("#ed981a"));
+
+    // Reset gavel click counter when verdict changes
+    gavelClickCount = 0;
+    updateInstructionText();
   }
 
   @FXML
@@ -70,6 +122,25 @@ public class VerdictController implements Initializable {
     isNotGuilty = true;
     buttonNotGuilty.setDisable(true);
     buttonGuilty.setDisable(false);
+
+    // Change effects - not guilty button to inner shadow, guilty button back to drop shadow
+    setInnerShadow(buttonNotGuilty);
+    setDropShadow(buttonGuilty);
+
+    // Change colors - not guilty to red, guilty back to default
+    buttonNotGuilty.setStyle(
+        "-fx-background-color:rgb(255, 181, 152); -fx-background-radius: 10; -fx-scale-x: 1.0;"
+            + " -fx-scale-y: 1.0; -fx-opacity: 1.0;");
+    buttonNotGuilty.setTextFill(javafx.scene.paint.Color.web("#EF6129"));
+
+    buttonGuilty.setStyle(
+        "-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y:"
+            + " 1.0; -fx-opacity: 1.0;");
+    buttonGuilty.setTextFill(javafx.scene.paint.Color.web("#ed981a"));
+
+    // Reset gavel click counter when verdict changes
+    gavelClickCount = 0;
+    updateInstructionText();
   }
 
   @FXML
@@ -79,7 +150,25 @@ public class VerdictController implements Initializable {
 
   @FXML
   private void onSendMessageVerdict(javafx.event.ActionEvent event) {
-    endTheGame(event.getSource());
+    gavelClickCount++;
+
+    // Animate gavel rotation on every click
+    animateGavel();
+
+    if (gavelClickCount < 3) {
+      // Do nothing - just count clicks
+      return;
+    } else {
+      // Third click - delay scene transition to allow animation to complete
+      Timeline delayTimer =
+          new Timeline(
+              new javafx.animation.KeyFrame(
+                  Duration.millis(400),
+                  e -> {
+                    endTheGame(event.getSource());
+                  }));
+      delayTimer.play();
+    }
   }
 
   public void initializeTimer() {
@@ -105,6 +194,57 @@ public class VerdictController implements Initializable {
     int minutes = seconds / 60;
     int remainingSeconds = seconds % 60;
     return String.format("%d:%02d", minutes, remainingSeconds);
+  }
+
+  private void updateInstructionText() {
+    if (instruction == null) return;
+
+    boolean hasVerdict = isGuilty || isNotGuilty;
+    boolean hasRationale = !chatInputVerdict.getText().trim().isEmpty();
+
+    // Update prompt text based on verdict selection
+    if (isGuilty) {
+      chatInputVerdict.setPromptText("Why do you think the AI defendant is guilty?");
+    } else if (isNotGuilty) {
+      chatInputVerdict.setPromptText("Why do you think the AI defendant is not guilty?");
+    } else {
+      chatInputVerdict.setPromptText("Enter your rationale here...");
+    }
+
+    if (hasVerdict && hasRationale) {
+      instruction.setText("Hit the gavel three times to submit your verdict");
+      sendMessageVerdict.setDisable(false);
+    } else {
+      instruction.setText("Make a verdict and enter your rationale");
+      sendMessageVerdict.setDisable(true);
+    }
+  }
+
+  private void animateGavel() {
+    if (gavel == null) return;
+
+    RotateTransition rotateTransition = new RotateTransition(Duration.millis(200), gavel);
+    rotateTransition.setByAngle(-60); // Anticlockwise rotation
+    rotateTransition.setAutoReverse(true); // Return to original position
+    rotateTransition.setCycleCount(2); // Go back and forth once
+    rotateTransition.play();
+  }
+
+  private void setDropShadow(Button button) {
+    if (button == null) return;
+    DropShadow dropShadow = new DropShadow();
+    dropShadow.setColor(Color.color(0, 0, 0, 0.5));
+    button.setEffect(dropShadow);
+  }
+
+  private void setInnerShadow(Button button) {
+    if (button == null) return;
+    InnerShadow innerShadow = new InnerShadow();
+    innerShadow.setColor(Color.color(0, 0, 0, 0.5));
+    innerShadow.setRadius(10);
+    innerShadow.setOffsetX(2);
+    innerShadow.setOffsetY(2);
+    button.setEffect(innerShadow);
   }
 
   private void endTheGame(Object source) {
