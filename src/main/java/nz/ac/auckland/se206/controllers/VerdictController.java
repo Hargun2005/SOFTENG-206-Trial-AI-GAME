@@ -15,19 +15,30 @@ public class VerdictController implements Initializable {
   @FXML private Button buttonNotGuilty;
   @FXML private Label timerVerdict;
   @FXML private TextArea chatInputVerdict;
+  @FXML private Label instruction;
 
   private Timeline verdictTimer;
   private int timeLeft = 60;
   private boolean isGuilty = false;
   private boolean isNotGuilty = false;
+  private int gavelClickCount = 0;
 
   @Override
   public void initialize(java.net.URL location, java.util.ResourceBundle resources) {
     buttonGuilty.setDisable(false);
     buttonNotGuilty.setDisable(false);
+    sendMessageVerdict.setDisable(true);
 
     // Initialize new 60-second timer
     initializeTimer();
+
+    // Add text change listener to rationale TextArea
+    chatInputVerdict
+        .textProperty()
+        .addListener(
+            (observable, oldValue, newValue) -> {
+              updateInstructionText();
+            });
 
     // Add Enter key handler for TextArea to submit verdict
     chatInputVerdict.setOnKeyPressed(
@@ -62,6 +73,9 @@ public class VerdictController implements Initializable {
     isNotGuilty = false;
     buttonGuilty.setDisable(true);
     buttonNotGuilty.setDisable(false);
+    // Reset gavel click counter when verdict changes
+    gavelClickCount = 0;
+    updateInstructionText();
   }
 
   @FXML
@@ -70,6 +84,9 @@ public class VerdictController implements Initializable {
     isNotGuilty = true;
     buttonNotGuilty.setDisable(true);
     buttonGuilty.setDisable(false);
+    // Reset gavel click counter when verdict changes
+    gavelClickCount = 0;
+    updateInstructionText();
   }
 
   @FXML
@@ -79,7 +96,15 @@ public class VerdictController implements Initializable {
 
   @FXML
   private void onSendMessageVerdict(javafx.event.ActionEvent event) {
-    endTheGame(event.getSource());
+    gavelClickCount++;
+
+    if (gavelClickCount < 3) {
+      // Do nothing - just count clicks
+      return;
+    } else {
+      // Third click - proceed to end game
+      endTheGame(event.getSource());
+    }
   }
 
   public void initializeTimer() {
@@ -105,6 +130,21 @@ public class VerdictController implements Initializable {
     int minutes = seconds / 60;
     int remainingSeconds = seconds % 60;
     return String.format("%d:%02d", minutes, remainingSeconds);
+  }
+
+  private void updateInstructionText() {
+    if (instruction == null) return;
+
+    boolean hasVerdict = isGuilty || isNotGuilty;
+    boolean hasRationale = !chatInputVerdict.getText().trim().isEmpty();
+
+    if (hasVerdict && hasRationale) {
+      instruction.setText("Hit the gavel three times to submit your verdict");
+      sendMessageVerdict.setDisable(false);
+    } else {
+      instruction.setText("Make a verdict and enter your rationale");
+      sendMessageVerdict.setDisable(true);
+    }
   }
 
   private void endTheGame(Object source) {

@@ -1,55 +1,83 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.effect.DropShadow?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.paint.Color?>
 <?import javafx.scene.text.Font?>
 
 <Pane fx:id="verdictScene" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="675.0" prefWidth="1000.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.VerdictController">
    <children>
       <ImageView fitHeight="675.0" fitWidth="1000.0">
          <image>
-            <Image url="@../images/scenes/betacorrectmainblurred.png" />
+            <Image url="@../images/scenes/verdict.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="50.0" arcWidth="50.0" fill="#081a1f" height="495.0" layoutX="179.0" layoutY="55.0" stroke="#05f9f9" strokeWidth="5.0" style="-fx-effect: dropshadow(gaussian, #00ffff, 20, 0.5, 0, 0);" width="635.0" />
-      <Label layoutX="255.0" layoutY="74.0" prefHeight="119.0" prefWidth="481.0" style="-fx-effect: dropshadow(gaussian, cyan, 15, 0.1, 0, 0);" text="You have 60 seconds to give your verdict and rationale" textAlignment="CENTER" textFill="#05f9f9" wrapText="true">
+      <Label fx:id="timerVerdict" layoutX="875.0" layoutY="35.0" text="1:00" textFill="#558273">
          <font>
-            <Font size="34.0" />
+            <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Label fx:id="timerVerdict" layoutX="863.0" layoutY="35.0" text="1:00" textFill="#05f9f9">
+      <TextArea fx:id="chatInputVerdict" blendMode="ADD" layoutX="186.0" layoutY="282.0" prefHeight="275.0" prefWidth="382.0" promptText="Enter your rationale here..." style="-fx-text-fill: #558273;" styleClass="transparent-textarea" wrapText="true">
          <font>
-            <Font size="48.0" />
-         </font>
-      </Label>
-      <Button fx:id="sendMessageVerdict" layoutX="373.0" layoutY="469.0" mnemonicParsing="false" onAction="#onSendMessageVerdict" prefHeight="48.0" prefWidth="273.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="MAKE FINAL DECISION" textFill="#05f9f9">
-         <font>
-            <Font size="21.0" />
-         </font>
-      </Button>
-      <TextArea fx:id="chatInputVerdict" layoutX="251.0" layoutY="271.0" prefHeight="176.0" prefWidth="506.0" promptText="TYPE YOUR VERDICT RATIONALE HERE..." styleClass="verdict-textarea" wrapText="true">
-         <font>
-            <Font size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
          <padding>
             <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
          </padding>
+         <cursor>
+            <Cursor fx:constant="TEXT" />
+         </cursor>
       </TextArea>
-      <Button fx:id="buttonNotGuilty" layoutX="487.0" layoutY="193.0" mnemonicParsing="false" onAction="#onPressNotGuilty" prefHeight="48.0" prefWidth="166.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="NOT GUILTY" textFill="#05f9f9">
+      <Button fx:id="buttonNotGuilty" layoutX="286.0" layoutY="215.0" mnemonicParsing="false" onAction="#onPressNotGuilty" prefHeight="43.0" prefWidth="183.0" style="-fx-background-color: transparent;" textFill="#05f9f9">
          <font>
             <Font size="21.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
-      <Button fx:id="buttonGuilty" layoutX="341.0" layoutY="193.0" mnemonicParsing="false" onAction="#onPressGuilty" prefHeight="51.0" prefWidth="121.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-border-radius: 35; -fx-effect: dropshadow(gaussian, cyan, 15, 0, 0, 0); -fx-border-width: 5;" text="GUILTY" textFill="#05f9f9">
+      <Button fx:id="buttonGuilty" layoutX="286.0" layoutY="161.0" mnemonicParsing="false" onAction="#onPressGuilty" prefHeight="44.0" prefWidth="184.0" style="-fx-background-color: transparent;" textFill="#05f9f9">
          <font>
             <Font size="21.0" />
          </font>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
       </Button>
+      <ImageView fx:id="gavel" fitHeight="276.0" fitWidth="303.0" layoutX="727.0" layoutY="280.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/popup/gavel.png" />
+         </image>
+         <cursor>
+            <Cursor fx:constant="DEFAULT" />
+         </cursor>
+         <effect>
+            <DropShadow height="18.05" offsetX="3.0" offsetY="3.0" radius="11.4725" width="29.84">
+               <color>
+                  <Color opacity="0.5200764536857605" />
+               </color>
+            </DropShadow>
+         </effect>
+      </ImageView>
+      <Button fx:id="sendMessageVerdict" layoutX="734.0" layoutY="282.0" mnemonicParsing="false" onAction="#onSendMessageVerdict" prefHeight="148.0" prefWidth="170.0" style="-fx-background-color: transparent;" textFill="#05f9f9">
+         <font>
+            <Font size="21.0" />
+         </font>
+         <cursor>
+            <Cursor fx:constant="CLOSED_HAND" />
+         </cursor>
+      </Button>
+      <Label fx:id="instruction" alignment="CENTER" layoutX="191.0" layoutY="600.0" prefHeight="61.0" prefWidth="603.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273" wrapText="true">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="25.0" />
+         </font>
+      </Label>
    </children>
 </Pane>
