@@ -3,7 +3,6 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
-import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,7 +17,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import nz.ac.auckland.se206.participants.Participant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
@@ -79,13 +77,6 @@ public abstract class BaseFlashbackController implements Initializable {
 
     // Set up puzzle elements
     setupPuzzleElements();
-
-    if (goBack != null) {
-      goBack.setDisable(true);
-      PauseTransition pt = new PauseTransition(Duration.seconds(2));
-      pt.setOnFinished(e -> goBack.setDisable(false));
-      pt.play();
-    }
   }
 
   /** Sets up participant-specific puzzle elements. Must be implemented by subclasses. */
