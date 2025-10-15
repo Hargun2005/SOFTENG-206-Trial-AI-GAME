@@ -27,7 +27,7 @@
          <cursor>
             <Cursor fx:constant="TEXT" />
          </cursor></TextField>
-      <Button fx:id="sendMessage" layoutX="267.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9;" text="SEND" textFill="#05f9f9">
+   <Button fx:id="sendMessage" layoutX="267.0" layoutY="449.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: transparent; -fx-border-color: #05f9f9; -fx-cursor: hand;" text="SEND" textFill="#05f9f9">
          <font>
             <Font size="18.0" />
          </font>

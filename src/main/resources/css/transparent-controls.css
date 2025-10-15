@@ -1,14 +1,14 @@
-/* Transparent TextArea styling */
+/* Transparent TextArea styling - generic class (fallback) */
 .transparent-textarea {
   background-color: transparent;
   -fx-background-color: transparent;
   -fx-control-inner-background: transparent;
   -fx-background-insets: 0;
   -fx-background-radius: 0;
-  border-color: black;
-  -fx-border-color: black;
-  border-width: 2px;
-  -fx-border-width: 2px;
+  border-color: transparent;
+  -fx-border-color: transparent;
+  border-width: 0px;
+  -fx-border-width: 0px;
   -fx-text-fill: black;
   -fx-prompt-text-fill: black;
   -fx-focus-color: transparent;
@@ -38,7 +38,7 @@
   -fx-background-color: transparent;
 }
 
-/* Scrollbar styling for transparent textarea */
+/* Scrollbar styling for transparent textarea (generic fallback) */
 .transparent-textarea .scroll-bar:vertical {
   background-color: #8bbcb6;
   -fx-background-color: #8bbcb6;
@@ -126,13 +126,80 @@
   -fx-control-inner-background: transparent;
   -fx-background-insets: 0;
   -fx-background-radius: 0;
-  border-color: black;
-  -fx-border-color: black;
-  border-width: 2px;
-  -fx-border-width: 2px;
+  border-color: transparent;
+  -fx-border-color: transparent;
+  border-width: 0px;
+  -fx-border-width: 0px;
   -fx-text-fill: black;
   -fx-prompt-text-fill: black;
   -fx-focus-color: transparent;
   -fx-faint-focus-color: transparent;
   -fx-text-box-border: transparent;
+}
+
+/* Scoped transparent styling for the Human Witness chat area/input only */
+#humanChatArea,
+#humanChatInput {
+  background-color: transparent;
+  -fx-background-color: transparent;
+  -fx-control-inner-background: transparent;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+  border-color: transparent;
+  -fx-border-color: transparent;
+  border-width: 0px;
+  -fx-border-width: 0px;
+  -fx-text-fill: black;
+  -fx-prompt-text-fill: black;
+  /* Force a consistent font family/size so runtime style changes (focus/drag) don't switch fonts */
+  font-family: "Arial Rounded MT Bold";
+  -fx-font-family: "Arial Rounded MT Bold";
+  font-size: 20px;
+  -fx-font-size: 20px;
+  -fx-focus-color: transparent;
+  -fx-faint-focus-color: transparent;
+  -fx-text-box-border: transparent;
+}
+
+/* For the chat area, ensure content and viewport are transparent */
+#humanChatArea .content,
+#humanChatArea .scroll-pane,
+#humanChatArea .scroll-pane .viewport,
+#humanChatArea .scroll-pane .content {
+  background-color: transparent;
+  -fx-background-color: transparent;
+}
+
+/* Vertical scrollbar styling for the human chat area - set thumb color to #ffb635 */
+#humanChatArea .scroll-bar:vertical {
+  background-color: rgba(255, 182, 53, 0.12);
+  -fx-background-color: rgba(255, 182, 53, 0.12);
+  -fx-pref-width: 12;
+  max-width: 12px;
+  -fx-max-width: 12;
+}
+
+#humanChatArea .scroll-bar:vertical .track,
+#humanChatArea .scroll-bar:vertical .track-background {
+  background-color: rgba(255, 182, 53, 0.12);
+  -fx-background-color: rgba(255, 182, 53, 0.12);
+}
+
+#humanChatArea .scroll-bar:vertical .thumb {
+  background-color: #ffb635;
+  -fx-background-color: #ffb635;
+  -fx-background-insets: 1;
+  -fx-background-radius: 2;
+  min-height: 20px;
+  -fx-min-height: 20;
+}
+
+#humanChatArea .scroll-bar:vertical .thumb:hover {
+  background-color: #e6a433;
+  -fx-background-color: #e6a433;
+}
+
+#humanChatArea .scroll-bar:vertical .thumb:pressed {
+  background-color: #cc8f2f;
+  -fx-background-color: #cc8f2f;
 }

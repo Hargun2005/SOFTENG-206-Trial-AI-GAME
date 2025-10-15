@@ -1,10 +1,5 @@
 package nz.ac.auckland.se206.participants;
 
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import nz.ac.auckland.se206.controllers.ChatHelper;
-import nz.ac.auckland.se206.puzzles.DialPuzzleComponent;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
 /** Participant representing the Human Witness character. */
@@ -32,27 +27,22 @@ public class HumanWitnessParticipant extends Participant {
 
   @Override
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
-    // Ensure we have all required elements for the dial puzzle
-    if (puzzleElements.length >= 7) {
-      // Extract and cast puzzle elements to their expected types
-      Button[][] dialButtons = (Button[][]) puzzleElements[0];
-      ImageView[][] dialImages = (ImageView[][]) puzzleElements[1];
-      int[] targetPositions = (int[]) puzzleElements[2];
-      ImageView[] correctIndicators = (ImageView[]) puzzleElements[3];
-      ImageView[] wrongIndicators = (ImageView[]) puzzleElements[4];
-      Label feedbackLabel = (Label) puzzleElements[5];
-      ChatHelper chatHelper = (ChatHelper) puzzleElements[6];
-      // Create and return the dial puzzle component
-      return new DialPuzzleComponent(
-          dialButtons,
-          dialImages,
-          targetPositions,
-          correctIndicators,
-          wrongIndicators,
-          feedbackLabel,
-          chatHelper);
-    }
+
     // Return null if insufficient elements provided
+    if (puzzleElements.length >= 4) {
+      try {
+        javafx.scene.layout.Pane screenScan = (javafx.scene.layout.Pane) puzzleElements[0];
+        javafx.scene.layout.Pane resultScan = (javafx.scene.layout.Pane) puzzleElements[1];
+        javafx.scene.shape.Line scannerLine = (javafx.scene.shape.Line) puzzleElements[2];
+        nz.ac.auckland.se206.controllers.ChatHelper chatHelper =
+            (nz.ac.auckland.se206.controllers.ChatHelper) puzzleElements[3];
+
+        return new nz.ac.auckland.se206.puzzles.ScanPuzzleComponent(
+            screenScan, resultScan, scannerLine, chatHelper);
+      } catch (ClassCastException e) {
+        return null;
+      }
+    }
     return null;
   }
 }

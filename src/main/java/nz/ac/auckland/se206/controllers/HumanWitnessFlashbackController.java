@@ -3,137 +3,591 @@ package nz.ac.auckland.se206.controllers;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
-import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
+import javafx.scene.Cursor;
+import javafx.scene.layout.Pane;
 import nz.ac.auckland.se206.participants.HumanWitnessParticipant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
-import nz.ac.auckland.se206.ui.animations.GoldenGlowAnimator;
 
 public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
-  // Human Witness specific FXML elements
-  @FXML private Button letter;
-  @FXML private AnchorPane dialpuzzzle;
-  @FXML private AnchorPane openletter;
-  @FXML private AnchorPane readLetter;
-  @FXML private Button openLetter;
-  @FXML private Button readLetterButton;
+  @javafx.fxml.FXML private Pane screenScan;
+  @javafx.fxml.FXML private Pane resultScan;
+  @javafx.fxml.FXML private javafx.scene.shape.Rectangle resultDragArea;
+  @javafx.fxml.FXML private javafx.scene.shape.Line scannerLine;
+  // scanning area on the background and the inner scan window + button inside the scanner
+  @javafx.fxml.FXML private javafx.scene.shape.Rectangle scanningArea;
+  @javafx.fxml.FXML private javafx.scene.shape.Rectangle scanScreen;
+  @javafx.fxml.FXML private javafx.scene.control.Button scan;
+  @javafx.fxml.FXML private javafx.scene.control.Button scanAgain;
 
-  // Dial buttons
-  @FXML private Button dial1Up;
-  @FXML private Button dial1Down;
-  @FXML private Button dial2Up;
-  @FXML private Button dial2Down;
-  @FXML private Button dial3Up;
-  @FXML private Button dial3Down;
-  @FXML private Button dial4Up;
-  @FXML private Button dial4Down;
-
-  // Dial 1 images
-  @FXML private ImageView organic;
-  @FXML private ImageView money;
-  @FXML private ImageView house;
-
-  // Dial 2 images
-  @FXML private ImageView drone;
-  @FXML private ImageView chemical;
-  @FXML private ImageView robot;
-
-  // Dial 3 images
-  @FXML private ImageView wind;
-  @FXML private ImageView fence;
-  @FXML private ImageView night;
-
-  // Dial 4 images
-  @FXML private ImageView brokenheart;
-  @FXML private ImageView deadleaf;
-  @FXML private ImageView loss;
-
-  // Feedback indicators
-  @FXML private ImageView correctDial1;
-  @FXML private ImageView wrongDial1;
-  @FXML private ImageView correctDial2;
-  @FXML private ImageView wrongDial2;
-  @FXML private ImageView correctDial3;
-  @FXML private ImageView wrongDial3;
-  @FXML private ImageView correctDial4;
-  @FXML private ImageView wrongDial4;
-
-  @FXML private Label orderFeedback;
-
-  // Current dial positions (0, 1, or 2 for each dial)
-  private int dial1Position = 1; // Starting with money visible
-  private int dial2Position = 2; // Starting with robot visible
-  private int dial3Position = 2; // Starting with night visible
-  private int dial4Position = 2; // Starting with loss visible
-
-  private ChatHelper chatHelper;
-  private GoldenGlowAnimator glowAnimator;
-
-  // Dial images arrays for easier management
-  private ImageView[][] dialImages;
-  private int[] dialPositions;
-  private String[][] dialImageNames;
-
-  // Feedback indicators arrays
-  private ImageView[] correctIndicators;
-  private ImageView[] wrongIndicators;
+  // drag state for screenScan
+  private double scanDragStartSceneX;
+  private double scanDragStartSceneY;
+  private double scanStartTranslateX;
+  private double scanStartTranslateY;
+  // drag state for resultScan
+  private double resultDragStartSceneX;
+  private double resultDragStartSceneY;
+  private double resultStartTranslateX;
+  private double resultStartTranslateY;
+  // whether we've hidden the instruction text after the first drag
+  private boolean hasHiddenInstructionText = false;
+  // whether result drag handlers are attached
+  private boolean resultDragHandlersAttached = false;
+  // whether a scan animation is currently running
+  private boolean scanningInProgress = false;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Add pulsing golden glow effect to the button
-    setupGoldenGlowAnimation();
+    // Ensure "scan again" is disabled for this flow
+    try {
+      if (scanAgain != null) {
+        scanAgain.setDisable(true);
+        scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+      }
+    } catch (Exception ignore) {
+    }
 
     initializeCommon(new HumanWitnessParticipant());
 
-    initializeDialArrays();
+    // Make the screenScan pane draggable and show hand cursor on hover
+    if (screenScan != null) {
+      screenScan.setOnMouseEntered(e -> screenScan.setCursor(Cursor.HAND));
+      screenScan.setOnMouseExited(e -> screenScan.setCursor(Cursor.DEFAULT));
 
-    initializeDials();
+      screenScan.setOnMousePressed(
+          e -> {
+            if (scanningInProgress) {
+              return;
+            }
+            scanDragStartSceneX = e.getSceneX();
+            scanDragStartSceneY = e.getSceneY();
+            // record starting translate values (use translate for smooth movement)
+            scanStartTranslateX = screenScan.getTranslateX();
+            scanStartTranslateY = screenScan.getTranslateY();
+          });
+
+      screenScan.setOnMouseDragged(
+          e -> {
+            if (scanningInProgress) {
+              return;
+            }
+            double offsetX = e.getSceneX() - scanDragStartSceneX;
+            double offsetY = e.getSceneY() - scanDragStartSceneY;
+            // Calculate desired translates
+            double desiredTranslateX = scanStartTranslateX + offsetX;
+            double desiredTranslateY = scanStartTranslateY + offsetY;
+
+            // Clamp movement so the screenScan pane stays within its parent's bounds
+            try {
+              Pane parent = (Pane) screenScan.getParent();
+              if (parent != null) {
+                // Use layout bounds which are more reliable during initial layout and
+                // resizing than getWidth/getHeight. This ensures the clamp allows the
+                // pane to reach the parent's right and bottom edges.
+                javafx.geometry.Bounds parentBounds = parent.getLayoutBounds();
+                javafx.geometry.Bounds nodeBounds = screenScan.getLayoutBounds();
+
+                double parentWidth = parentBounds.getWidth();
+                double parentHeight = parentBounds.getHeight();
+
+                // node's layout position and size (without translate)
+                double nodeLayoutX = screenScan.getLayoutX();
+                double nodeLayoutY = screenScan.getLayoutY();
+                double nodeWidth = nodeBounds.getWidth();
+                double nodeHeight = nodeBounds.getHeight();
+
+                // If width/height are not ready yet (0), fall back to pref sizes
+                if (nodeWidth <= 0) {
+                  nodeWidth = screenScan.prefWidth(-1);
+                }
+                if (nodeHeight <= 0) {
+                  nodeHeight = screenScan.prefHeight(-1);
+                }
+
+                // min/max translate so that nodeLayoutX + translate stays within [0, parentWidth -
+                // nodeWidth]
+                double minTranslateX = -nodeLayoutX;
+                double maxTranslateX = parentWidth - nodeLayoutX - nodeWidth;
+
+                double minTranslateY = -nodeLayoutY;
+                double maxTranslateY = parentHeight - nodeLayoutY - nodeHeight;
+                // Prevent the scanner from being dragged above the left chat rectangle
+                try {
+                  double chatRectTop = Double.NEGATIVE_INFINITY;
+                  for (javafx.scene.Node sib : parent.getChildren()) {
+                    if (sib instanceof javafx.scene.shape.Rectangle) {
+                      javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) sib;
+                      // Consider rectangles positioned to the left of the scanner pane as
+                      // chat/background
+                      if (r.getLayoutX() < screenScan.getLayoutX() && r.getWidth() >= 100) {
+                        // Prefer the rectangle that sits nearest vertically to the scanner
+                        if (chatRectTop == Double.NEGATIVE_INFINITY
+                            || Math.abs(r.getLayoutY() - nodeLayoutY)
+                                < Math.abs(chatRectTop - nodeLayoutY)) {
+                          chatRectTop = r.getLayoutY();
+                        }
+                      }
+                    }
+                  }
+
+                  if (chatRectTop != Double.NEGATIVE_INFINITY) {
+                    // Compute the minimum translateY so the scanner's layoutY + translateY >=
+                    // chatRectTop
+                    double minAllowedTranslateY = chatRectTop - nodeLayoutY;
+                    minTranslateY = Math.max(minTranslateY, minAllowedTranslateY);
+
+                    // Also prevent horizontal overlap: ensure scanner's left edge stays to the
+                    // right
+                    // of the chat rectangle's right edge by adjusting minTranslateX.
+                    double chatRectRight = Double.NEGATIVE_INFINITY;
+                    for (javafx.scene.Node sib : parent.getChildren()) {
+                      if (sib instanceof javafx.scene.shape.Rectangle) {
+                        javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) sib;
+                        if (r.getLayoutX() < screenScan.getLayoutX() && r.getWidth() >= 100) {
+                          double candidateRight = r.getLayoutX() + r.getWidth();
+                          if (chatRectRight == Double.NEGATIVE_INFINITY
+                              || Math.abs(r.getLayoutY() - nodeLayoutY)
+                                  < Math.abs((chatRectRight - r.getWidth()) - nodeLayoutY)) {
+                            chatRectRight = candidateRight;
+                          }
+                        }
+                      }
+                    }
+                    if (chatRectRight != Double.NEGATIVE_INFINITY) {
+                      double minAllowedTranslateX = chatRectRight - nodeLayoutX;
+                      minTranslateX = Math.max(minTranslateX, minAllowedTranslateX);
+                    }
+                  }
+
+                  // Prevent scanner from being dragged down to overlap the "Go Back" button
+                  try {
+                    double goBackTop = Double.NEGATIVE_INFINITY;
+                    for (javafx.scene.Node sib : parent.getChildren()) {
+                      if (sib instanceof javafx.scene.control.Button) {
+                        javafx.scene.control.Button b = (javafx.scene.control.Button) sib;
+                        if (b.getText() != null && b.getText().trim().equalsIgnoreCase("Go Back")) {
+                          goBackTop = b.getLayoutY();
+                          break;
+                        }
+                      }
+                    }
+                    if (goBackTop != Double.NEGATIVE_INFINITY) {
+                      // ensure the scanner's bottom (layoutY + translateY + nodeHeight) stays above
+                      // goBackTop
+                      double maxAllowedTranslateY = goBackTop - nodeLayoutY - nodeHeight;
+                      maxTranslateY = Math.min(maxTranslateY, maxAllowedTranslateY);
+                    }
+                  } catch (Exception ignore) {
+                    // fall back to previous clamp behaviour
+                  }
+                } catch (Exception ignore) {
+                  // If anything goes wrong, fall back to previous clamp behaviour
+                }
+
+                // clamp
+                desiredTranslateX =
+                    Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
+                desiredTranslateY =
+                    Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
+              }
+            } catch (Exception ignore) {
+              // If anything goes wrong (e.g., parent not a Pane), fall back to unclamped movement
+            }
+
+            screenScan.setTranslateX(desiredTranslateX);
+            screenScan.setTranslateY(desiredTranslateY);
+
+            // On first drag, hide any instruction Text inside the scanner pane
+            if (!hasHiddenInstructionText) {
+              hasHiddenInstructionText = true;
+              try {
+                for (javafx.scene.Node child : screenScan.getChildren()) {
+                  if (child instanceof javafx.scene.text.Text) {
+                    child.setVisible(false);
+                  }
+                }
+              } catch (Exception ignore) {
+                // safe to ignore if children access fails for any reason
+              }
+            }
+          });
+    }
+
+    // If scanningArea, scanScreen and scan button are present, attach listeners to enable the
+    // scan button only when the visible scan window is fully within the scanningArea bounds.
+    try {
+      if (scanningArea != null && scanScreen != null && scan != null) {
+        // helper runnable to evaluate containment and update button
+        Runnable evaluate =
+            () -> {
+              boolean contained = isFullyContainedIn(scanScreen, scanningArea);
+              // enable only when fully contained and not currently scanning
+              javafx.application.Platform.runLater(
+                  () -> scan.setDisable(!contained || scanningInProgress));
+            };
+
+        // Initial evaluation once layout bounds are valid
+        scanningArea.layoutBoundsProperty().addListener((s, o, n) -> evaluate.run());
+        scanningArea.localToSceneTransformProperty().addListener((s, o, n) -> evaluate.run());
+
+        scanScreen.layoutBoundsProperty().addListener((s, o, n) -> evaluate.run());
+        scanScreen.localToSceneTransformProperty().addListener((s, o, n) -> evaluate.run());
+
+        // Listen for changes to the scanner pane's translate (movement) which affects scene
+        // position
+        screenScan.translateXProperty().addListener((s, o, n) -> evaluate.run());
+        screenScan.translateYProperty().addListener((s, o, n) -> evaluate.run());
+
+        // Also guard against scanning state changes
+        // (whenever scanningInProgress changes we should re-evaluate - we do this in code paths
+        // that change that flag; add a best-effort listener here by exposing a property would be
+        // cleaner but we update scan button after scanning finishes/starts in those places)
+
+        // Do an initial evaluation after next pulse to ensure layout computed
+        javafx.application.Platform.runLater(evaluate);
+      }
+    } catch (Exception ignore) {
+      // Non-fatal: if anything goes wrong, leave scan button behavior as-is
+    }
   }
 
-  @Override
-  protected void setupPuzzleElements() {
-    if (dial1Up != null && dial2Up != null && dial3Up != null && dial4Up != null) {
-      // Create dial buttons array
-      Button[][] dialButtons = {
-        {dial1Up, dial1Down},
-        {dial2Up, dial2Down},
-        {dial3Up, dial3Down},
-        {dial4Up, dial4Down}
-      };
+  /**
+   * Returns true if nodeA's bounds in scene coordinates are fully contained within nodeB's bounds
+   * in scene coordinates.
+   */
+  private boolean isFullyContainedIn(javafx.scene.Node nodeA, javafx.scene.Node nodeB) {
+    try {
+      javafx.geometry.Bounds a = nodeA.localToScene(nodeA.getBoundsInLocal());
+      javafx.geometry.Bounds b = nodeB.localToScene(nodeB.getBoundsInLocal());
 
-      // Create dial images array
-      ImageView[][] dialImages = {
-        {organic, money, house},
-        {drone, chemical, robot},
-        {wind, fence, night},
-        {brokenheart, deadleaf, loss}
-      };
-
-      // Target positions: organic(0), drone(0), wind(0), brokenheart(0) OR deadleaf(1)
-      int[] targetPositions = {0, 0, 0, 0};
-
-      // Correct and wrong indicators
-      ImageView[] correctIndicators = {correctDial1, correctDial2, correctDial3, correctDial4};
-      ImageView[] wrongIndicators = {wrongDial1, wrongDial2, wrongDial3, wrongDial4};
-
-      puzzleComponent =
-          currentParticipant.createPuzzleComponent(
-              dialButtons,
-              dialImages,
-              targetPositions,
-              correctIndicators,
-              wrongIndicators,
-              orderFeedback,
-              chatHelper);
-      if (puzzleComponent != null) {
-        puzzleComponent.initialize();
-        puzzleComponent.onPuzzleSolved(this::onPuzzleSolved);
-      }
+      return a.getMinX() >= b.getMinX()
+          && a.getMaxX() <= b.getMaxX()
+          && a.getMinY() >= b.getMinY()
+          && a.getMaxY() <= b.getMaxY();
+    } catch (Exception e) {
+      return false;
     }
+  }
+
+  /** Handles pressing the scan button: show the result pane and hide the scanner pane. */
+  @javafx.fxml.FXML
+  private void onScan(ActionEvent event) {
+    if (resultScan == null || screenScan == null) {
+      return;
+    }
+
+    // If there's no scanner line, fall back to immediate behavior: position result on top
+    if (scannerLine == null) {
+      // If there's no scanner line, treat this as a completed immediate scan — disable dragging
+      scanningInProgress = true;
+      try {
+        double resultX = screenScan.getLayoutX() + screenScan.getTranslateX();
+        double resultY = screenScan.getLayoutY() + screenScan.getTranslateY();
+        resultScan.setLayoutX(resultX);
+        resultScan.setLayoutY(resultY);
+        resultScan.setTranslateX(0);
+        resultScan.setTranslateY(0);
+      } catch (Exception ignore) {
+      }
+
+      screenScan.setVisible(false);
+      resultScan.setVisible(true);
+      resultScan.toFront();
+
+      // Make result draggable at its new position
+      attachResultDragHandlers();
+      // scanning finished — allow dragging again (screenScan is hidden)
+      scanningInProgress = false;
+      return;
+    }
+
+    // Ensure scannerLine is visible and brought to front within the screenScan pane
+    scannerLine.setVisible(true);
+    scannerLine.toFront();
+
+    // We'll animate the scanner line moving vertically across the scanning rectangle.
+    // Compute bounds using the Rectangle inside screenScan if available so the line
+    // stays within the visible scan area even after the rectangle dimensions change.
+    double startLayoutY = scannerLine.getLayoutY();
+    final double[] travelRef = new double[] {0.0};
+
+    try {
+      // Find a Rectangle child in the scanner pane which represents the scan area
+      javafx.scene.shape.Rectangle scanRect = null;
+      for (javafx.scene.Node child : screenScan.getChildren()) {
+        if (child instanceof javafx.scene.shape.Rectangle) {
+          javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) child;
+          // Prefer the semi-transparent rectangle used as the scanning window (height > 10)
+          if (r.getHeight() > 10) {
+            scanRect = r;
+            break;
+          }
+        }
+      }
+
+      if (scanRect != null) {
+        double rectTop = scanRect.getLayoutY();
+        double rectBottom = rectTop + scanRect.getHeight();
+
+        // Choose a target Y near the bottom of the rectangle leaving a small margin
+        double desiredDownY = rectBottom - 4.0;
+
+        // Compute travel as the distance from the current line position to desiredDownY
+        travelRef[0] = desiredDownY - startLayoutY;
+
+        // Ensure travel is positive (if line is below desiredDownY, use absolute distance)
+        if (travelRef[0] < 0) {
+          travelRef[0] = Math.abs(travelRef[0]);
+        }
+      } else {
+        // Fallback: use a proportional travel based on the pane height
+        travelRef[0] = Math.max(80.0, Math.min(220.0, screenScan.getHeight() * 0.45));
+      }
+    } catch (Exception ignore) {
+      // On any failure, fall back to a reasonable default
+      travelRef[0] = 160.0;
+    }
+
+    // Create a Timeline that moves the layoutY of the line back and forth.
+    javafx.animation.Timeline timeline = new javafx.animation.Timeline();
+    timeline.setCycleCount(javafx.animation.Animation.INDEFINITE);
+
+    // KeyFrames: move from start to start+travel and back to start over 800ms each way
+    javafx.animation.KeyValue kvDown =
+        new javafx.animation.KeyValue(
+            scannerLine.layoutYProperty(),
+            startLayoutY + travelRef[0],
+            javafx.animation.Interpolator.EASE_BOTH);
+    javafx.animation.KeyFrame kfDown =
+        new javafx.animation.KeyFrame(javafx.util.Duration.millis(800), kvDown);
+
+    javafx.animation.KeyValue kvUp =
+        new javafx.animation.KeyValue(
+            scannerLine.layoutYProperty(), startLayoutY, javafx.animation.Interpolator.EASE_BOTH);
+    javafx.animation.KeyFrame kfUp =
+        new javafx.animation.KeyFrame(javafx.util.Duration.millis(1600), kvUp);
+
+    timeline.getKeyFrames().addAll(kfDown, kfUp);
+
+    // Disable dragging while the scanner is animating
+    scanningInProgress = true;
+    // Run the timeline for 5 seconds (scanning), then stop and after a 1s transition show result
+    timeline.play();
+
+    javafx.animation.PauseTransition pause =
+        new javafx.animation.PauseTransition(javafx.util.Duration.seconds(5.0));
+    pause.setOnFinished(
+        e -> {
+          timeline.stop();
+
+          // Reset the scanner line to its starting position so it appears unchanged after scan
+          try {
+            scannerLine.setLayoutY(startLayoutY);
+          } catch (Exception ignore) {
+            // if setting fails, leave the line where it stopped
+          }
+
+          // After a short 1 second pause (transition), show the result pane
+          javafx.animation.PauseTransition transitionPause =
+              new javafx.animation.PauseTransition(javafx.util.Duration.seconds(1.0));
+          transitionPause.setOnFinished(
+              ev -> {
+                // Position the result pane at the scanner's visual position
+                try {
+                  double resultX = screenScan.getLayoutX() + screenScan.getTranslateX();
+                  double resultY = screenScan.getLayoutY() + screenScan.getTranslateY();
+                  resultScan.setLayoutX(resultX);
+                  resultScan.setLayoutY(resultY);
+                  resultScan.setTranslateX(0);
+                  resultScan.setTranslateY(0);
+                  // Ensure the initial placement is clamped inside the resultDragArea if present
+                  ensureResultWithinDragArea();
+                } catch (Exception ignore) {
+                }
+
+                screenScan.setVisible(false);
+                resultScan.setVisible(true);
+                resultScan.toFront();
+
+                // Keep the scanAgain button disabled to prevent rescanning
+                if (scanAgain != null) {
+                  scanAgain.setDisable(true);
+                  scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+                }
+
+                // Make result draggable so the user can move it
+                attachResultDragHandlers();
+
+                // scanning finished; re-enable dragging (result is draggable instead)
+                scanningInProgress = false;
+              });
+          transitionPause.play();
+        });
+    pause.play();
+  }
+
+  /** Handles pressing the scanAgain button: return to the scanner pane. */
+  @javafx.fxml.FXML
+  private void onScanAgain(ActionEvent event) {
+    // Intentionally disabled: we don't allow scanning again on this screen.
+    // Keep the button disabled for safety.
+    if (scanAgain != null) {
+      scanAgain.setDisable(true);
+    }
+  }
+
+  /**
+   * Attach drag handlers to `resultScan` so the user can move it around. Movement is clamped to the
+   * parent bounds similar to `screenScan` behaviour.
+   */
+  private void attachResultDragHandlers() {
+    if (resultScan == null || resultDragHandlersAttached) {
+      return;
+    }
+
+    resultScan.setOnMouseEntered(e -> resultScan.setCursor(javafx.scene.Cursor.HAND));
+    resultScan.setOnMouseExited(e -> resultScan.setCursor(javafx.scene.Cursor.DEFAULT));
+
+    resultScan.setOnMousePressed(
+        e -> {
+          resultDragStartSceneX = e.getSceneX();
+          resultDragStartSceneY = e.getSceneY();
+          resultStartTranslateX = resultScan.getTranslateX();
+          resultStartTranslateY = resultScan.getTranslateY();
+        });
+
+    resultScan.setOnMouseDragged(
+        e -> {
+          double offsetX = e.getSceneX() - resultDragStartSceneX;
+          double offsetY = e.getSceneY() - resultDragStartSceneY;
+
+          double desiredTranslateX = resultStartTranslateX + offsetX;
+          double desiredTranslateY = resultStartTranslateY + offsetY;
+
+          // Clamp movement to resultDragArea if available, otherwise fallback to parent bounds
+          javafx.geometry.Point2D clamped =
+              clampResultTranslateToDragArea(desiredTranslateX, desiredTranslateY);
+
+          resultScan.setTranslateX(clamped.getX());
+          resultScan.setTranslateY(clamped.getY());
+        });
+
+    resultDragHandlersAttached = true;
+  }
+
+  /** Ensure current resultScan layout is inside the drag area by adjusting layoutX/Y if needed. */
+  private void ensureResultWithinDragArea() {
+    if (resultScan == null || resultDragArea == null) {
+      return;
+    }
+    try {
+      double nodeWidth = resultScan.getLayoutBounds().getWidth();
+      double nodeHeight = resultScan.getLayoutBounds().getHeight();
+      if (nodeWidth <= 0) {
+        nodeWidth = resultScan.prefWidth(-1);
+      }
+      if (nodeHeight <= 0) {
+        nodeHeight = resultScan.prefHeight(-1);
+      }
+
+      double areaLeft = resultDragArea.getLayoutX();
+      double areaTop = resultDragArea.getLayoutY();
+      double areaRight = areaLeft + resultDragArea.getWidth();
+      double areaBottom = areaTop + resultDragArea.getHeight();
+
+      double nodeX = resultScan.getLayoutX();
+      double nodeY = resultScan.getLayoutY();
+
+      double minX = areaLeft;
+      double maxX = areaRight - nodeWidth;
+      double minY = areaTop;
+      double maxY = areaBottom - nodeHeight;
+
+      // If the drag area is smaller than the node, pin to area left/top
+      if (minX > maxX) {
+        maxX = minX;
+      }
+      if (minY > maxY) {
+        maxY = minY;
+      }
+
+      double clampedX = Math.max(minX, Math.min(maxX, nodeX));
+      double clampedY = Math.max(minY, Math.min(maxY, nodeY));
+
+      resultScan.setLayoutX(clampedX);
+      resultScan.setLayoutY(clampedY);
+      // keep translate at 0 after initial placement
+      resultScan.setTranslateX(0);
+      resultScan.setTranslateY(0);
+    } catch (Exception ignore) {
+    }
+  }
+
+  /**
+   * Clamp proposed translate values so that resultScan stays fully inside resultDragArea. If
+   * resultDragArea is missing, clamp to parent bounds as a fallback.
+   */
+  private javafx.geometry.Point2D clampResultTranslateToDragArea(
+      double desiredTranslateX, double desiredTranslateY) {
+    try {
+      double nodeWidth = resultScan.getLayoutBounds().getWidth();
+      double nodeHeight = resultScan.getLayoutBounds().getHeight();
+      if (nodeWidth <= 0) {
+        nodeWidth = resultScan.prefWidth(-1);
+      }
+      if (nodeHeight <= 0) {
+        nodeHeight = resultScan.prefHeight(-1);
+      }
+
+      double nodeLayoutX = resultScan.getLayoutX();
+      double nodeLayoutY = resultScan.getLayoutY();
+
+      if (resultDragArea != null) {
+        double areaLeft = resultDragArea.getLayoutX();
+        double areaTop = resultDragArea.getLayoutY();
+        double areaRight = areaLeft + resultDragArea.getWidth();
+        double areaBottom = areaTop + resultDragArea.getHeight();
+
+        double minTranslateX = areaLeft - nodeLayoutX;
+        double maxTranslateX = areaRight - nodeLayoutX - nodeWidth;
+        double minTranslateY = areaTop - nodeLayoutY;
+        double maxTranslateY = areaBottom - nodeLayoutY - nodeHeight;
+
+        // If drag area is smaller than node, pin at min
+        if (minTranslateX > maxTranslateX) {
+          maxTranslateX = minTranslateX;
+        }
+        if (minTranslateY > maxTranslateY) {
+          maxTranslateY = minTranslateY;
+        }
+
+        double clampedX = Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
+        double clampedY = Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
+
+        return new javafx.geometry.Point2D(clampedX, clampedY);
+      }
+
+      // Fallback to parent bounds
+      Pane parent = (Pane) resultScan.getParent();
+      if (parent != null) {
+        javafx.geometry.Bounds parentBounds = parent.getLayoutBounds();
+        double parentWidth = parentBounds.getWidth();
+        double parentHeight = parentBounds.getHeight();
+
+        double minTranslateX = -nodeLayoutX;
+        double maxTranslateX = parentWidth - nodeLayoutX - nodeWidth;
+        double minTranslateY = -nodeLayoutY;
+        double maxTranslateY = parentHeight - nodeLayoutY - nodeHeight;
+
+        double clampedX = Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
+        double clampedY = Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
+        return new javafx.geometry.Point2D(clampedX, clampedY);
+      }
+    } catch (Exception ignore) {
+    }
+
+    return new javafx.geometry.Point2D(desiredTranslateX, desiredTranslateY);
   }
 
   @Override
@@ -141,246 +595,25 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
     return puzzleComponent;
   }
 
-  /** Handles puzzle solved event. */
-  private void onPuzzleSolved() {
-    // Mark puzzle as solved in global session state
-    GameSession session = GameSession.getInstance();
-    session.setHumanMemoryPuzzleSolved();
-
-    // Show checkmarks on all dials
-    correctDial1.setVisible(true);
-    correctDial2.setVisible(true);
-    correctDial3.setVisible(true);
-    correctDial4.setVisible(true);
-
-    // Show "SOLVED" message in green with larger font
-    orderFeedback.setText("SOLVED");
-    orderFeedback.setStyle("-fx-text-fill: green; -fx-font-size: 30px; -fx-font-weight: bold;");
-    orderFeedback.setVisible(true);
-
-    // Create a timeline to delay the transition
-    javafx.animation.Timeline successTimeline = new javafx.animation.Timeline();
-    javafx.animation.KeyFrame delayFrame =
-        new javafx.animation.KeyFrame(
-            javafx.util.Duration.seconds(1.5), // 1.5 second delay
-            e -> {
-              // Hides the feedback
-              hideAllFeedback();
-
-              // Permanently hide dial puzzle for this session since it's solved
-              if (dialpuzzzle != null) {
-                dialpuzzzle.setVisible(false);
-                dialpuzzzle.setDisable(true); // Also disable it to prevent any interaction
-                System.out.println("Dial puzzle permanently hidden for this session");
-              }
-
-              // Proceed to open letter
-              if (openletter != null) {
-                openletter.setVisible(true);
-                openletter.toFront();
-                System.out.println("Letter opened successfully!");
-              }
-            });
-    successTimeline.getKeyFrames().add(delayFrame);
-    successTimeline.play();
-  }
-
-  /** Initialize dial arrays for easier management. */
-  private void initializeDialArrays() {
-    // Initialize dial images array
-    dialImages =
-        new ImageView[][] {
-          {organic, money, house},
-          {drone, chemical, robot},
-          {wind, fence, night},
-          {brokenheart, deadleaf, loss}
-        };
-
-    // Initialize dial positions array
-    dialPositions = new int[] {dial1Position, dial2Position, dial3Position, dial4Position};
-
-    // Initialize dial image names for logging
-    dialImageNames =
-        new String[][] {
-          {"organic", "money", "house"},
-          {"drone", "chemical", "robot"},
-          {"wind", "fence", "night"},
-          {"brokenheart", "deadleaf", "loss"}
-        };
-
-    // Initialize feedback indicators arrays
-    correctIndicators = new ImageView[] {correctDial1, correctDial2, correctDial3, correctDial4};
-    wrongIndicators = new ImageView[] {wrongDial1, wrongDial2, wrongDial3, wrongDial4};
-  }
-
-  /** Initialize all dials to their starting positions. */
-  private void initializeDials() {
-    for (int i = 0; i < 4; i++) {
-      updateDialDisplay(i);
-    }
-  }
-
-  /** Sets up a flickering golden glow animation for the letter button. */
-  private void setupGoldenGlowAnimation() {
-    glowAnimator = new GoldenGlowAnimator(letter);
-    glowAnimator.startAnimation();
-  }
-
-  @FXML
-  private void onLetter(ActionEvent event) {
-    System.out.println("Letter button clicked");
-
-    // Stop the glowing animation using the animator
-    if (glowAnimator != null) {
-      glowAnimator.stopAnimation();
-    }
-
-    // Check if puzzle has been solved in this session using global state
-    GameSession session = GameSession.getInstance();
-    if (!session.isHumanMemoryPuzzleSolved()) {
-      System.out.println("Puzzle not yet solved - showing dial puzzle");
-      // Hide other panes first
-      if (openletter != null) {
-        openletter.setVisible(false);
+  @Override
+  protected void setupPuzzleElements() {
+    // Create and initialize a ScanPuzzleComponent if the required nodes are present.
+    try {
+      if (screenScan != null && resultScan != null && scannerLine != null && chatHelper != null) {
+        puzzleComponent =
+            currentParticipant.createPuzzleComponent(
+                screenScan, resultScan, scannerLine, chatHelper);
+        if (puzzleComponent != null) {
+          puzzleComponent.initialize();
+          // Optionally handle solved callback
+          puzzleComponent.onPuzzleSolved(
+              () -> {
+                System.out.println("Human witness scan puzzle solved");
+              });
+        }
       }
-      if (readLetter != null) {
-        readLetter.setVisible(false);
-      }
-      // Show the dialog puzzle for first time
-      dialpuzzzle.setVisible(true);
-      dialpuzzzle.toFront(); // Bring to front to ensure it's visible
-      System.out.println("Dialog puzzle displayed");
-    } else {
-      System.out.println("Puzzle already solved - skipping to read letter");
-      // Hide all other panes first
-      if (openletter != null) {
-        openletter.setVisible(false);
-      }
-      if (dialpuzzzle != null) {
-        dialpuzzzle.setVisible(false);
-      }
-      // Skip puzzle and go directly to read letter pane
-      if (readLetter != null) {
-        readLetter.setVisible(true);
-        readLetter.toFront();
-        System.out.println("Read letter displayed directly");
-      }
+    } catch (Exception ignore) {
+      // Keep non-fatal: if anything fails, continue without puzzle component
     }
-  }
-
-  @FXML
-  private void onOpenLetter(ActionEvent event) {
-    System.out.println("Open Letter button clicked");
-
-    // Validate the puzzle pattern using puzzle component
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).validatePuzzlePattern();
-    }
-  }
-
-  @FXML
-  private void onReadLetter(ActionEvent event) {
-    System.out.println("Read Letter button clicked");
-
-    // Record this interaction for AI awareness using ChatHelper
-    if (chatHelper != null) {
-      chatHelper.sendInteractionMessage(
-          "Opened and is reading the letter that was hidden behind the puzzle");
-    }
-
-    // Hide the open letter and show the final letter content
-    if (openletter != null) {
-      openletter.setVisible(false);
-    }
-    if (readLetter != null) {
-      readLetter.setVisible(true);
-      readLetter.toFront();
-      System.out.println("Letter content displayed");
-    }
-  }
-
-  // Dial control methods - now handled by puzzle component
-  @FXML
-  private void onDial1Up(ActionEvent event) {
-    handleDialUp(0);
-  }
-
-  @FXML
-  private void onDial1Down(ActionEvent event) {
-    handleDialDown(0);
-  }
-
-  @FXML
-  private void onDial2Up(ActionEvent event) {
-    handleDialUp(1);
-  }
-
-  @FXML
-  private void onDial2Down(ActionEvent event) {
-    handleDialDown(1);
-  }
-
-  @FXML
-  private void onDial3Up(ActionEvent event) {
-    handleDialUp(2);
-  }
-
-  @FXML
-  private void onDial3Down(ActionEvent event) {
-    handleDialDown(2);
-  }
-
-  @FXML
-  private void onDial4Up(ActionEvent event) {
-    handleDialUp(3);
-  }
-
-  @FXML
-  private void onDial4Down(ActionEvent event) {
-    handleDialDown(3);
-  }
-
-  private void handleDialUp(int dialIndex) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialUp(dialIndex);
-    }
-  }
-
-  private void handleDialDown(int dialIndex) {
-    if (puzzleComponent != null) {
-      ((nz.ac.auckland.se206.puzzles.DialPuzzleComponent) puzzleComponent).onDialDown(dialIndex);
-    }
-  }
-
-  private void updateDialDisplay(int dialIndex) {
-    // Hide all images for this dial
-    for (ImageView image : dialImages[dialIndex]) {
-      image.setVisible(false);
-    }
-
-    // Show the current image based on position
-    int position = dialPositions[dialIndex];
-    if (position >= 0 && position < dialImages[dialIndex].length) {
-      dialImages[dialIndex][position].setVisible(true);
-      System.out.println(
-          "Dial " + (dialIndex + 1) + " showing: " + dialImageNames[dialIndex][position]);
-    }
-  }
-
-  /** Hides all feedback indicators and messages. */
-  private void hideAllFeedback() {
-    // Hide all correct indicators
-    for (ImageView indicator : correctIndicators) {
-      indicator.setVisible(false);
-    }
-
-    // Hide all wrong indicators
-    for (ImageView indicator : wrongIndicators) {
-      indicator.setVisible(false);
-    }
-
-    // Hide feedback message
-    orderFeedback.setVisible(false);
-    orderFeedback.setText("");
   }
 }

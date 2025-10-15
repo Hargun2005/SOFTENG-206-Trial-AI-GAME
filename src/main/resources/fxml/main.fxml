@@ -41,7 +41,7 @@
          </image>
       </ImageView>
       <Button fx:id="soundButton" layoutX="766.0" layoutY="39.0" mnemonicParsing="false" onAction="#onSoundButton" prefHeight="68.0" prefWidth="62.0" style="-fx-background-radius: 50%; -fx-background-color: transparent;" textFill="#05f9f9" />
-      <Button fx:id="verdictButton" alignment="CENTER" layoutX="38.0" layoutY="36.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="42.0" prefWidth="210.0" style="-fx-background-color: #dae3ce;" text="GIVE VERDICT" textAlignment="CENTER" textFill="#558273">
+      <Button fx:id="verdictButton" alignment="CENTER" layoutX="38.0" layoutY="36.0" mnemonicParsing="false" onAction="#onVerdictButtonPressed" prefHeight="42.0" prefWidth="210.0" style="-fx-background-color: #dae3ce; " text="GIVE VERDICT" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="24.0" />
          </font>
