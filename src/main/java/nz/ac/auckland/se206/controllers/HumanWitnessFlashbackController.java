@@ -12,7 +12,13 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
   @javafx.fxml.FXML private Pane screenScan;
   @javafx.fxml.FXML private Pane resultScan;
+  @javafx.fxml.FXML private javafx.scene.shape.Rectangle resultDragArea;
   @javafx.fxml.FXML private javafx.scene.shape.Line scannerLine;
+  // scanning area on the background and the inner scan window + button inside the scanner
+  @javafx.fxml.FXML private javafx.scene.shape.Rectangle scanningArea;
+  @javafx.fxml.FXML private javafx.scene.shape.Rectangle scanScreen;
+  @javafx.fxml.FXML private javafx.scene.control.Button scan;
+  @javafx.fxml.FXML private javafx.scene.control.Button scanAgain;
 
   // drag state for screenScan
   private double scanDragStartSceneX;
@@ -33,6 +39,14 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
+    // Ensure "scan again" is disabled for this flow
+    try {
+      if (scanAgain != null) {
+        scanAgain.setDisable(true);
+        scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+      }
+    } catch (Exception ignore) {
+    }
 
     initializeCommon(new HumanWitnessParticipant());
 
@@ -98,6 +112,78 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
                 double minTranslateY = -nodeLayoutY;
                 double maxTranslateY = parentHeight - nodeLayoutY - nodeHeight;
+                // Prevent the scanner from being dragged above the left chat rectangle
+                try {
+                  double chatRectTop = Double.NEGATIVE_INFINITY;
+                  for (javafx.scene.Node sib : parent.getChildren()) {
+                    if (sib instanceof javafx.scene.shape.Rectangle) {
+                      javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) sib;
+                      // Consider rectangles positioned to the left of the scanner pane as
+                      // chat/background
+                      if (r.getLayoutX() < screenScan.getLayoutX() && r.getWidth() >= 100) {
+                        // Prefer the rectangle that sits nearest vertically to the scanner
+                        if (chatRectTop == Double.NEGATIVE_INFINITY
+                            || Math.abs(r.getLayoutY() - nodeLayoutY)
+                                < Math.abs(chatRectTop - nodeLayoutY)) {
+                          chatRectTop = r.getLayoutY();
+                        }
+                      }
+                    }
+                  }
+
+                  if (chatRectTop != Double.NEGATIVE_INFINITY) {
+                    // Compute the minimum translateY so the scanner's layoutY + translateY >=
+                    // chatRectTop
+                    double minAllowedTranslateY = chatRectTop - nodeLayoutY;
+                    minTranslateY = Math.max(minTranslateY, minAllowedTranslateY);
+
+                    // Also prevent horizontal overlap: ensure scanner's left edge stays to the
+                    // right
+                    // of the chat rectangle's right edge by adjusting minTranslateX.
+                    double chatRectRight = Double.NEGATIVE_INFINITY;
+                    for (javafx.scene.Node sib : parent.getChildren()) {
+                      if (sib instanceof javafx.scene.shape.Rectangle) {
+                        javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) sib;
+                        if (r.getLayoutX() < screenScan.getLayoutX() && r.getWidth() >= 100) {
+                          double candidateRight = r.getLayoutX() + r.getWidth();
+                          if (chatRectRight == Double.NEGATIVE_INFINITY
+                              || Math.abs(r.getLayoutY() - nodeLayoutY)
+                                  < Math.abs((chatRectRight - r.getWidth()) - nodeLayoutY)) {
+                            chatRectRight = candidateRight;
+                          }
+                        }
+                      }
+                    }
+                    if (chatRectRight != Double.NEGATIVE_INFINITY) {
+                      double minAllowedTranslateX = chatRectRight - nodeLayoutX;
+                      minTranslateX = Math.max(minTranslateX, minAllowedTranslateX);
+                    }
+                  }
+
+                  // Prevent scanner from being dragged down to overlap the "Go Back" button
+                  try {
+                    double goBackTop = Double.NEGATIVE_INFINITY;
+                    for (javafx.scene.Node sib : parent.getChildren()) {
+                      if (sib instanceof javafx.scene.control.Button) {
+                        javafx.scene.control.Button b = (javafx.scene.control.Button) sib;
+                        if (b.getText() != null && b.getText().trim().equalsIgnoreCase("Go Back")) {
+                          goBackTop = b.getLayoutY();
+                          break;
+                        }
+                      }
+                    }
+                    if (goBackTop != Double.NEGATIVE_INFINITY) {
+                      // ensure the scanner's bottom (layoutY + translateY + nodeHeight) stays above
+                      // goBackTop
+                      double maxAllowedTranslateY = goBackTop - nodeLayoutY - nodeHeight;
+                      maxTranslateY = Math.min(maxTranslateY, maxAllowedTranslateY);
+                    }
+                  } catch (Exception ignore) {
+                    // fall back to previous clamp behaviour
+                  }
+                } catch (Exception ignore) {
+                  // If anything goes wrong, fall back to previous clamp behaviour
+                }
 
                 // clamp
                 desiredTranslateX =
@@ -126,6 +212,61 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
               }
             }
           });
+    }
+
+    // If scanningArea, scanScreen and scan button are present, attach listeners to enable the
+    // scan button only when the visible scan window is fully within the scanningArea bounds.
+    try {
+      if (scanningArea != null && scanScreen != null && scan != null) {
+        // helper runnable to evaluate containment and update button
+        Runnable evaluate =
+            () -> {
+              boolean contained = isFullyContainedIn(scanScreen, scanningArea);
+              // enable only when fully contained and not currently scanning
+              javafx.application.Platform.runLater(
+                  () -> scan.setDisable(!contained || scanningInProgress));
+            };
+
+        // Initial evaluation once layout bounds are valid
+        scanningArea.layoutBoundsProperty().addListener((s, o, n) -> evaluate.run());
+        scanningArea.localToSceneTransformProperty().addListener((s, o, n) -> evaluate.run());
+
+        scanScreen.layoutBoundsProperty().addListener((s, o, n) -> evaluate.run());
+        scanScreen.localToSceneTransformProperty().addListener((s, o, n) -> evaluate.run());
+
+        // Listen for changes to the scanner pane's translate (movement) which affects scene
+        // position
+        screenScan.translateXProperty().addListener((s, o, n) -> evaluate.run());
+        screenScan.translateYProperty().addListener((s, o, n) -> evaluate.run());
+
+        // Also guard against scanning state changes
+        // (whenever scanningInProgress changes we should re-evaluate - we do this in code paths
+        // that change that flag; add a best-effort listener here by exposing a property would be
+        // cleaner but we update scan button after scanning finishes/starts in those places)
+
+        // Do an initial evaluation after next pulse to ensure layout computed
+        javafx.application.Platform.runLater(evaluate);
+      }
+    } catch (Exception ignore) {
+      // Non-fatal: if anything goes wrong, leave scan button behavior as-is
+    }
+  }
+
+  /**
+   * Returns true if nodeA's bounds in scene coordinates are fully contained within nodeB's bounds
+   * in scene coordinates.
+   */
+  private boolean isFullyContainedIn(javafx.scene.Node nodeA, javafx.scene.Node nodeB) {
+    try {
+      javafx.geometry.Bounds a = nodeA.localToScene(nodeA.getBoundsInLocal());
+      javafx.geometry.Bounds b = nodeB.localToScene(nodeB.getBoundsInLocal());
+
+      return a.getMinX() >= b.getMinX()
+          && a.getMaxX() <= b.getMaxX()
+          && a.getMinY() >= b.getMinY()
+          && a.getMaxY() <= b.getMaxY();
+    } catch (Exception e) {
+      return false;
     }
   }
 
@@ -260,12 +401,20 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                   resultScan.setLayoutY(resultY);
                   resultScan.setTranslateX(0);
                   resultScan.setTranslateY(0);
+                  // Ensure the initial placement is clamped inside the resultDragArea if present
+                  ensureResultWithinDragArea();
                 } catch (Exception ignore) {
                 }
 
                 screenScan.setVisible(false);
                 resultScan.setVisible(true);
                 resultScan.toFront();
+
+                // Keep the scanAgain button disabled to prevent rescanning
+                if (scanAgain != null) {
+                  scanAgain.setDisable(true);
+                  scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+                }
 
                 // Make result draggable so the user can move it
                 attachResultDragHandlers();
@@ -281,12 +430,10 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   /** Handles pressing the scanAgain button: return to the scanner pane. */
   @javafx.fxml.FXML
   private void onScanAgain(ActionEvent event) {
-    if (resultScan != null && screenScan != null) {
-      // Remove drag handlers from result pane when returning
-      detachResultDragHandlers();
-      resultScan.setVisible(false);
-      screenScan.setVisible(true);
-      screenScan.toFront();
+    // Intentionally disabled: we don't allow scanning again on this screen.
+    // Keep the button disabled for safety.
+    if (scanAgain != null) {
+      scanAgain.setDisable(true);
     }
   }
 
@@ -318,58 +465,129 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
           double desiredTranslateX = resultStartTranslateX + offsetX;
           double desiredTranslateY = resultStartTranslateY + offsetY;
 
-          // Clamp movement to parent bounds
-          try {
-            Pane parent = (Pane) resultScan.getParent();
-            if (parent != null) {
-              javafx.geometry.Bounds parentBounds = parent.getLayoutBounds();
-              javafx.geometry.Bounds nodeBounds = resultScan.getLayoutBounds();
+          // Clamp movement to resultDragArea if available, otherwise fallback to parent bounds
+          javafx.geometry.Point2D clamped =
+              clampResultTranslateToDragArea(desiredTranslateX, desiredTranslateY);
 
-              double parentWidth = parentBounds.getWidth();
-              double parentHeight = parentBounds.getHeight();
-
-              double nodeLayoutX = resultScan.getLayoutX();
-              double nodeLayoutY = resultScan.getLayoutY();
-              double nodeWidth = nodeBounds.getWidth();
-              double nodeHeight = nodeBounds.getHeight();
-
-              if (nodeWidth <= 0) {
-                nodeWidth = resultScan.prefWidth(-1);
-              }
-              if (nodeHeight <= 0) {
-                nodeHeight = resultScan.prefHeight(-1);
-              }
-
-              double minTranslateX = -nodeLayoutX;
-              double maxTranslateX = parentWidth - nodeLayoutX - nodeWidth;
-
-              double minTranslateY = -nodeLayoutY;
-              double maxTranslateY = parentHeight - nodeLayoutY - nodeHeight;
-
-              desiredTranslateX =
-                  Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
-              desiredTranslateY =
-                  Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
-            }
-          } catch (Exception ignore) {
-          }
-
-          resultScan.setTranslateX(desiredTranslateX);
-          resultScan.setTranslateY(desiredTranslateY);
+          resultScan.setTranslateX(clamped.getX());
+          resultScan.setTranslateY(clamped.getY());
         });
 
     resultDragHandlersAttached = true;
   }
 
-  private void detachResultDragHandlers() {
-    if (resultScan == null || !resultDragHandlersAttached) {
+  /** Ensure current resultScan layout is inside the drag area by adjusting layoutX/Y if needed. */
+  private void ensureResultWithinDragArea() {
+    if (resultScan == null || resultDragArea == null) {
       return;
     }
-    resultScan.setOnMousePressed(null);
-    resultScan.setOnMouseDragged(null);
-    resultScan.setOnMouseEntered(null);
-    resultScan.setOnMouseExited(null);
-    resultDragHandlersAttached = false;
+    try {
+      double nodeWidth = resultScan.getLayoutBounds().getWidth();
+      double nodeHeight = resultScan.getLayoutBounds().getHeight();
+      if (nodeWidth <= 0) {
+        nodeWidth = resultScan.prefWidth(-1);
+      }
+      if (nodeHeight <= 0) {
+        nodeHeight = resultScan.prefHeight(-1);
+      }
+
+      double areaLeft = resultDragArea.getLayoutX();
+      double areaTop = resultDragArea.getLayoutY();
+      double areaRight = areaLeft + resultDragArea.getWidth();
+      double areaBottom = areaTop + resultDragArea.getHeight();
+
+      double nodeX = resultScan.getLayoutX();
+      double nodeY = resultScan.getLayoutY();
+
+      double minX = areaLeft;
+      double maxX = areaRight - nodeWidth;
+      double minY = areaTop;
+      double maxY = areaBottom - nodeHeight;
+
+      // If the drag area is smaller than the node, pin to area left/top
+      if (minX > maxX) {
+        maxX = minX;
+      }
+      if (minY > maxY) {
+        maxY = minY;
+      }
+
+      double clampedX = Math.max(minX, Math.min(maxX, nodeX));
+      double clampedY = Math.max(minY, Math.min(maxY, nodeY));
+
+      resultScan.setLayoutX(clampedX);
+      resultScan.setLayoutY(clampedY);
+      // keep translate at 0 after initial placement
+      resultScan.setTranslateX(0);
+      resultScan.setTranslateY(0);
+    } catch (Exception ignore) {
+    }
+  }
+
+  /**
+   * Clamp proposed translate values so that resultScan stays fully inside resultDragArea. If
+   * resultDragArea is missing, clamp to parent bounds as a fallback.
+   */
+  private javafx.geometry.Point2D clampResultTranslateToDragArea(
+      double desiredTranslateX, double desiredTranslateY) {
+    try {
+      double nodeWidth = resultScan.getLayoutBounds().getWidth();
+      double nodeHeight = resultScan.getLayoutBounds().getHeight();
+      if (nodeWidth <= 0) {
+        nodeWidth = resultScan.prefWidth(-1);
+      }
+      if (nodeHeight <= 0) {
+        nodeHeight = resultScan.prefHeight(-1);
+      }
+
+      double nodeLayoutX = resultScan.getLayoutX();
+      double nodeLayoutY = resultScan.getLayoutY();
+
+      if (resultDragArea != null) {
+        double areaLeft = resultDragArea.getLayoutX();
+        double areaTop = resultDragArea.getLayoutY();
+        double areaRight = areaLeft + resultDragArea.getWidth();
+        double areaBottom = areaTop + resultDragArea.getHeight();
+
+        double minTranslateX = areaLeft - nodeLayoutX;
+        double maxTranslateX = areaRight - nodeLayoutX - nodeWidth;
+        double minTranslateY = areaTop - nodeLayoutY;
+        double maxTranslateY = areaBottom - nodeLayoutY - nodeHeight;
+
+        // If drag area is smaller than node, pin at min
+        if (minTranslateX > maxTranslateX) {
+          maxTranslateX = minTranslateX;
+        }
+        if (minTranslateY > maxTranslateY) {
+          maxTranslateY = minTranslateY;
+        }
+
+        double clampedX = Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
+        double clampedY = Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
+
+        return new javafx.geometry.Point2D(clampedX, clampedY);
+      }
+
+      // Fallback to parent bounds
+      Pane parent = (Pane) resultScan.getParent();
+      if (parent != null) {
+        javafx.geometry.Bounds parentBounds = parent.getLayoutBounds();
+        double parentWidth = parentBounds.getWidth();
+        double parentHeight = parentBounds.getHeight();
+
+        double minTranslateX = -nodeLayoutX;
+        double maxTranslateX = parentWidth - nodeLayoutX - nodeWidth;
+        double minTranslateY = -nodeLayoutY;
+        double maxTranslateY = parentHeight - nodeLayoutY - nodeHeight;
+
+        double clampedX = Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
+        double clampedY = Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
+        return new javafx.geometry.Point2D(clampedX, clampedY);
+      }
+    } catch (Exception ignore) {
+    }
+
+    return new javafx.geometry.Point2D(desiredTranslateX, desiredTranslateY);
   }
 
   @Override
