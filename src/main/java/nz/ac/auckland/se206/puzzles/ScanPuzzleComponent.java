@@ -29,6 +29,11 @@ public class ScanPuzzleComponent implements PuzzleComponent {
   private EventHandler<MouseEvent> dragHandler = null;
   private EventHandler<MouseEvent> pressHandler = null;
 
+  // New flags to ensure messages are sent only once per session
+  private boolean pressedNoteSent = false;
+  private boolean dragInteractionSent = false;
+  private boolean resultNoteSent = false;
+
   private final ChangeListener<Boolean> resultVisibleListener =
       new ChangeListener<Boolean>() {
         @Override
@@ -36,10 +41,11 @@ public class ScanPuzzleComponent implements PuzzleComponent {
             ObservableValue<? extends Boolean> obs, Boolean oldVal, Boolean newVal) {
           if (newVal != null && newVal && !solved) {
             solved = true;
-            // Inform the model (for now: testing) that the player completed the scan
-            if (chatHelper != null) {
+            // Inform the model that the player completed the scan
+            if (chatHelper != null && !resultNoteSent) {
               try {
-                chatHelper.sendInteractionMessage("User has got the scanning result");
+                chatHelper.postUserNote("User has got the scanning result");
+                resultNoteSent = true;
               } catch (Exception ignore) {
                 // Fail silently to avoid breaking UI
               }
@@ -67,11 +73,13 @@ public class ScanPuzzleComponent implements PuzzleComponent {
           e -> {
             if (!interacted) {
               interacted = true;
-              if (chatHelper != null) {
-                try {
-                  chatHelper.sendInteractionMessage("Started scanning the scene");
-                } catch (Exception ignore) {
-                }
+            }
+            // Send interaction message on the first drag only
+            if (!dragInteractionSent && chatHelper != null) {
+              dragInteractionSent = true;
+              try {
+                chatHelper.sendInteractionMessage("Player started dragging the scanner");
+              } catch (Exception ignore) {
               }
             }
           };
@@ -82,11 +90,13 @@ public class ScanPuzzleComponent implements PuzzleComponent {
           e -> {
             if (!interacted) {
               interacted = true;
-              if (chatHelper != null) {
-                try {
-                  chatHelper.sendInteractionMessage("Started scanning the scene");
-                } catch (Exception ignore) {
-                }
+            }
+            // Post a user note for the first press only
+            if (!pressedNoteSent && chatHelper != null) {
+              pressedNoteSent = true;
+              try {
+                chatHelper.postUserNote("Started scanning the scene");
+              } catch (Exception ignore) {
               }
             }
           };
