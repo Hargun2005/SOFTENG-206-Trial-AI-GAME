@@ -60,7 +60,8 @@ public class App extends Application {
     // The intro String can be altered to change the audio content.
     // String intro =
     //     "An agricultural AI sprayed pesticide. The neighbouring organic farm was affected. As"
-    //         + " adjudicator, your role is to uncover the truth, hear from witnesses, and decide if"
+    //         + " adjudicator, your role is to uncover the truth, "
+    //         + " hear from witnesses, and decide if "
     //         + " ethical boundaries were crossed.";
     // TextToSpeech.downloadAudio(intro);
 

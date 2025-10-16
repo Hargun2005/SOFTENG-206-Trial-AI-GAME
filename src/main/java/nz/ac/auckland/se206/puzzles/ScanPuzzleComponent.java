@@ -46,7 +46,8 @@ public class ScanPuzzleComponent implements PuzzleComponent {
               try {
                 chatHelper.postUserNote("User has got the scanning result");
                 resultNoteSent = true;
-              } catch (Exception ignore) {
+              } catch (Exception ex) {
+                ex.printStackTrace();
                 // Fail silently to avoid breaking UI
               }
             }
@@ -79,7 +80,8 @@ public class ScanPuzzleComponent implements PuzzleComponent {
               dragInteractionSent = true;
               try {
                 chatHelper.sendInteractionMessage("Player started dragging the scanner");
-              } catch (Exception ignore) {
+              } catch (Exception ex) {
+                ex.printStackTrace();
               }
             }
           };
@@ -96,7 +98,8 @@ public class ScanPuzzleComponent implements PuzzleComponent {
               pressedNoteSent = true;
               try {
                 chatHelper.postUserNote("Started scanning the scene");
-              } catch (Exception ignore) {
+              } catch (Exception ex) {
+                ex.printStackTrace();
               }
             }
           };

@@ -33,6 +33,8 @@ public class AiDefendantParticipant extends Participant {
   }
 
   @Override
+  // Create a SprayPuzzleComponent from positional UI elements: spray, sprayPlaceholder,
+  // particles, infoTexts, mainPane, chatHelper, hint. Returns null if arguments are insufficient.
   public PuzzleComponent createPuzzleComponent(Object... puzzleElements) {
     if (puzzleElements.length >= 7) {
       ImageView spray = (ImageView) puzzleElements[0];

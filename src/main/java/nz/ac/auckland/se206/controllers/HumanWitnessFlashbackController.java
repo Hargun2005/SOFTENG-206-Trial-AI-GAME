@@ -43,9 +43,10 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
     try {
       if (scanAgain != null) {
         scanAgain.setDisable(true);
-        scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+        scanAgain.setCursor(Cursor.DEFAULT);
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
     }
 
     initializeCommon(new HumanWitnessParticipant());
@@ -178,10 +179,12 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                       double maxAllowedTranslateY = goBackTop - nodeLayoutY - nodeHeight;
                       maxTranslateY = Math.min(maxTranslateY, maxAllowedTranslateY);
                     }
-                  } catch (Exception ignore) {
+                  } catch (Exception ex) {
+                    ex.printStackTrace();
                     // fall back to previous clamp behaviour
                   }
-                } catch (Exception ignore) {
+                } catch (Exception ex) {
+                  ex.printStackTrace();
                   // If anything goes wrong, fall back to previous clamp behaviour
                 }
 
@@ -191,7 +194,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                 desiredTranslateY =
                     Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
               }
-            } catch (Exception ignore) {
+            } catch (Exception ex) {
+              ex.printStackTrace();
               // If anything goes wrong (e.g., parent not a Pane), fall back to unclamped movement
             }
 
@@ -207,7 +211,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                     child.setVisible(false);
                   }
                 }
-              } catch (Exception ignore) {
+              } catch (Exception ex) {
+                ex.printStackTrace();
                 // safe to ignore if children access fails for any reason
               }
             }
@@ -247,14 +252,21 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         // Do an initial evaluation after next pulse to ensure layout computed
         javafx.application.Platform.runLater(evaluate);
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
       // Non-fatal: if anything goes wrong, leave scan button behavior as-is
     }
   }
 
   /**
-   * Returns true if nodeA's bounds in scene coordinates are fully contained within nodeB's bounds
-   * in scene coordinates.
+   * Returns true if {@code nodeA}'s bounds in scene coordinates are fully contained within {@code
+   * nodeB}'s bounds in scene coordinates.
+   *
+   * <p>Details: - Both nodes' local bounds are converted to scene coordinates via {@code
+   * localToScene(getBoundsInLocal())} so the check accounts for translations, layout offsets and
+   * transforms. - The check is inclusive: edges that touch are considered contained (>= / <=). - If
+   * either node is null or an exception occurs during bounds conversion, the method returns {@code
+   * false}.
    */
   private boolean isFullyContainedIn(javafx.scene.Node nodeA, javafx.scene.Node nodeB) {
     try {
@@ -288,7 +300,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         resultScan.setLayoutY(resultY);
         resultScan.setTranslateX(0);
         resultScan.setTranslateY(0);
-      } catch (Exception ignore) {
+      } catch (Exception ex) {
+        ex.printStackTrace();
       }
 
       screenScan.setVisible(false);
@@ -344,7 +357,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         // Fallback: use a proportional travel based on the pane height
         travelRef[0] = Math.max(80.0, Math.min(220.0, screenScan.getHeight() * 0.45));
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
       // On any failure, fall back to a reasonable default
       travelRef[0] = 160.0;
     }
@@ -384,7 +398,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
           // Reset the scanner line to its starting position so it appears unchanged after scan
           try {
             scannerLine.setLayoutY(startLayoutY);
-          } catch (Exception ignore) {
+          } catch (Exception ex) {
+            ex.printStackTrace();
             // if setting fails, leave the line where it stopped
           }
 
@@ -403,7 +418,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                   resultScan.setTranslateY(0);
                   // Ensure the initial placement is clamped inside the resultDragArea if present
                   ensureResultWithinDragArea();
-                } catch (Exception ignore) {
+                } catch (Exception ex) {
+                  ex.printStackTrace();
                 }
 
                 screenScan.setVisible(false);
@@ -413,7 +429,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                 // Keep the scanAgain button disabled to prevent rescanning
                 if (scanAgain != null) {
                   scanAgain.setDisable(true);
-                  scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+                  scanAgain.setCursor(Cursor.DEFAULT);
                 }
 
                 // Make result draggable so the user can move it
@@ -438,16 +454,31 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   }
 
   /**
-   * Attach drag handlers to `resultScan` so the user can move it around. Movement is clamped to the
-   * parent bounds similar to `screenScan` behaviour.
+   * Attach drag handlers to {@code resultScan} so the user can move it around.
+   *
+   * <p>Handlers installed: - mouse entered/exited: sets the cursor to HAND/DEFAULT - mouse pressed:
+   * records the initial scene X/Y and the node's starting translate values - mouse dragged:
+   * computes desired translate values and clamps them using {@link
+   * #clampResultTranslateToDragArea(double,double)} before applying {@code
+   * resultScan.setTranslateX/Y}
+   *
+   * <p>Behaviour and guarantees: - The method is idempotent: it will not re-install handlers if
+   * they were already attached (guarded by {@code resultDragHandlersAttached}). - Movement is
+   * clamped to {@code resultDragArea} when present; otherwise it falls back to the parent's layout
+   * bounds. The clamping logic accounts for node layoutX/layoutY and node size. - No exceptions are
+   * propagated from the handlers; exceptions are intentionally ignored to avoid crashing the UI
+   * thread.
+   *
+   * <p>Threading: this method must be called on the JavaFX Application Thread since it manipulates
+   * scene graph nodes.
    */
   private void attachResultDragHandlers() {
     if (resultScan == null || resultDragHandlersAttached) {
       return;
     }
 
-    resultScan.setOnMouseEntered(e -> resultScan.setCursor(javafx.scene.Cursor.HAND));
-    resultScan.setOnMouseExited(e -> resultScan.setCursor(javafx.scene.Cursor.DEFAULT));
+    resultScan.setOnMouseEntered(e -> resultScan.setCursor(Cursor.HAND));
+    resultScan.setOnMouseExited(e -> resultScan.setCursor(Cursor.DEFAULT));
 
     resultScan.setOnMousePressed(
         e -> {
@@ -520,13 +551,33 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
       // keep translate at 0 after initial placement
       resultScan.setTranslateX(0);
       resultScan.setTranslateY(0);
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
     }
   }
 
   /**
-   * Clamp proposed translate values so that resultScan stays fully inside resultDragArea. If
-   * resultDragArea is missing, clamp to parent bounds as a fallback.
+   * Clamp proposed translate values so that {@code resultScan} stays fully inside {@code
+   * resultDragArea}. If {@code resultDragArea} is missing, clamp to the parent bounds as a
+   * fallback.
+   *
+   * <p>Inputs: - {@code desiredTranslateX}, {@code desiredTranslateY}: the candidate translate
+   * values to apply to {@code resultScan} (these are relative offsets added to the node's {@code
+   * layoutX/layoutY}).
+   *
+   * <p>Output: - Returns a {@link javafx.geometry.Point2D} where {@code getX()/getY()} are the
+   * clamped translate values safe to pass to {@code resultScan.setTranslateX/Y}.
+   *
+   * <p>Behaviour and edge cases: - If {@code resultDragArea} is present, the method computes
+   * min/max translate values so that the node's layout position plus translate keeps the node fully
+   * within the area's bounds. - If the drag area is smaller than the node, the node is pinned to
+   * the area's top-left so a consistent position is produced. - If {@code resultDragArea} is absent
+   * but {@code resultScan} has a parent Pane, the parent's layout bounds are used for clamping. -
+   * The method queries layout bounds and falls back to preferred sizes when width/height are not
+   * yet computed (<= 0) to handle initialization timing. - Any exceptions are swallowed and the
+   * original desired translate values are returned as a safe fallback.
+   *
+   * <p>Threading: call on the JavaFX Application Thread only.
    */
   private javafx.geometry.Point2D clampResultTranslateToDragArea(
       double desiredTranslateX, double desiredTranslateY) {
@@ -584,7 +635,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         double clampedY = Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
         return new javafx.geometry.Point2D(clampedX, clampedY);
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
     }
 
     return new javafx.geometry.Point2D(desiredTranslateX, desiredTranslateY);
@@ -612,7 +664,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
               });
         }
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
       // Keep non-fatal: if anything fails, continue without puzzle component
     }
   }
