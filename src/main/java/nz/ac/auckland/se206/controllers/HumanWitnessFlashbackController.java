@@ -43,7 +43,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
     try {
       if (scanAgain != null) {
         scanAgain.setDisable(true);
-        scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+        scanAgain.setCursor(Cursor.DEFAULT);
       }
     } catch (Exception ex) {
       ex.printStackTrace();
@@ -429,7 +429,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                 // Keep the scanAgain button disabled to prevent rescanning
                 if (scanAgain != null) {
                   scanAgain.setDisable(true);
-                  scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
+                  scanAgain.setCursor(Cursor.DEFAULT);
                 }
 
                 // Make result draggable so the user can move it
@@ -477,8 +477,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
       return;
     }
 
-    resultScan.setOnMouseEntered(e -> resultScan.setCursor(javafx.scene.Cursor.HAND));
-    resultScan.setOnMouseExited(e -> resultScan.setCursor(javafx.scene.Cursor.DEFAULT));
+    resultScan.setOnMouseEntered(e -> resultScan.setCursor(Cursor.HAND));
+    resultScan.setOnMouseExited(e -> resultScan.setCursor(Cursor.DEFAULT));
 
     resultScan.setOnMousePressed(
         e -> {
