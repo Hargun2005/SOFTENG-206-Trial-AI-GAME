@@ -223,6 +223,7 @@ public class GlobalTimerManager {
                 FeedbackController controller = loader.getController();
                 if (controller != null) {
                   controller.setLoseMode(true);
+                  controller.setNoVerdict(true);
                   controller.setVerdictAndRationale(
                       "Loss due to not sending messages to all characters",
                       "You must ask questions and receive responses from all three characters"

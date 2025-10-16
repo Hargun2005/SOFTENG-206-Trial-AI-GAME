@@ -318,7 +318,7 @@ public class VerdictController implements Initializable {
       if (controller != null) {
         controller.setLoseMode(true);
         if (!isGuilty && !isNotGuilty) {
-          // If no verdict was selected, specify this as the reason for loss
+          controller.setNoVerdict(true);
           controller.setVerdictAndRationale(
               "Loss due to not selecting a verdict",
               "Time expired without selecting Guilty or Not Guilty.");

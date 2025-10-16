@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -15,17 +16,20 @@
    <children>
       <ImageView fitHeight="691.0" fitWidth="1023.0" layoutX="-13.0" layoutY="-5.0">
          <image>
-            <Image url="@../images/scenes/feedback%20(1).png" />
+            <Image url="@../images/scenes/feedback.png" />
          </image>
       </ImageView>
-      <TextArea fx:id="feedbackArea" editable="false" layoutX="171.0" layoutY="202.0" prefHeight="366.0" prefWidth="399.0" style="-fx-border-color: transparent; -fx-text-fill: #558273;" styleClass="transparent-textarea">
+      <TextArea fx:id="feedbackArea" editable="false" layoutX="138.0" layoutY="124.0" prefHeight="429.0" prefWidth="360.0" style="-fx-border-color: transparent; -fx-text-fill: #558273;" styleClass="transparent-textarea">
          <font>
             <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
+         </padding>
       </TextArea>
-      <ImageView fx:id="owl" fitHeight="272.0" fitWidth="325.0" layoutX="623.0" layoutY="254.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="owl" fitHeight="272.0" fitWidth="325.0" layoutX="599.0" layoutY="253.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/scenes/floating.png" />
+            <Image url="@../images/popup/floating.png" />
          </image>
          <effect>
             <DropShadow height="33.715" offsetX="5.0" offsetY="5.0" radius="16.863750000000003" width="35.74">
@@ -35,7 +39,7 @@
             </DropShadow>
          </effect>
       </ImageView>
-      <Button fx:id="playAgain" layoutX="714.0" layoutY="605.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="67.0" prefWidth="282.0" style="-fx-background-color: transparent;" text="PLAY AGAIN" textAlignment="CENTER" textFill="#558273">
+      <Button fx:id="exit" alignment="CENTER" contentDisplay="CENTER" layoutX="31.0" layoutY="595.0" mnemonicParsing="false" onAction="#onExit" prefHeight="67.0" prefWidth="140.0" style="-fx-background-color: transparent;" text="EXIT" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="36.0" />
          </font>
@@ -43,7 +47,7 @@
             <Cursor fx:constant="HAND" />
          </cursor>
       </Button>
-      <Button fx:id="exit" layoutX="-58.0" layoutY="605.0" mnemonicParsing="false" prefHeight="67.0" prefWidth="282.0" style="-fx-background-color: transparent;" text="EXIT" textAlignment="CENTER" textFill="#558273">
+      <Button fx:id="playAgain" alignment="CENTER" contentDisplay="CENTER" layoutX="695.0" layoutY="596.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="67.0" prefWidth="277.0" style="-fx-background-color: transparent;" text="PLAY AGAIN" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="36.0" />
          </font>
@@ -51,9 +55,9 @@
             <Cursor fx:constant="HAND" />
          </cursor>
       </Button>
-      <Label layoutX="227.0" layoutY="111.0" text="FEEDBACK" textAlignment="CENTER" textFill="#558273">
+      <Label fx:id="feedbackLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="392.0" layoutY="37.0" text="FEEDBACK" textAlignment="CENTER" textFill="#558273">
          <font>
-            <Font name="Arial Rounded MT Bold" size="50.0" />
+            <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
    </children>
