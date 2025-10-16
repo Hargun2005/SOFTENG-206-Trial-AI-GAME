@@ -75,29 +75,29 @@
          </cursor>
       </TextField>
       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="36.0" layoutY="71.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
+      <TextArea fx:id="chatArea" layoutX="36.0" layoutY="71.0" prefHeight="343.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textarea">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="20.0" />
+         </font></TextArea>
       <AnchorPane fx:id="loading" layoutX="42.0" layoutY="79.0" prefHeight="304.0" prefWidth="230.0" visible="false">
          <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0000006f" height="356.0" stroke="TRANSPARENT" strokeType="INSIDE" width="305.0" />
-            <ImageView fitHeight="156.0" fitWidth="158.0" layoutX="74.0" layoutY="98.0" preserveRatio="true">
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0000006f" height="330.0" stroke="TRANSPARENT" strokeType="INSIDE" width="294.0" />
+            <ImageView fitHeight="156.0" fitWidth="158.0" layoutX="70.0" layoutY="85.0" preserveRatio="true">
                <image>
                   <Image url="@../images/memory/humanmemory/hud_loading.gif" />
                </image>
             </ImageView>
-            <Text fill="WHITE" layoutX="84.0" layoutY="252.0" strokeType="OUTSIDE" strokeWidth="0.0" text="[Thinking....]">
+            <Text fill="WHITE" layoutX="78.0" layoutY="252.0" strokeType="OUTSIDE" strokeWidth="0.0" text="[Thinking....]">
                <font>
                   <Font name="System Bold" size="23.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
-      <TextArea fx:id="chatArea" layoutX="36.0" layoutY="71.0" prefHeight="343.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textarea">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="20.0" />
-         </font></TextArea>
       <AnchorPane fx:id="llog" layoutX="369.0" layoutY="136.0" prefHeight="356.0" prefWidth="624.0" visible="false">
          <children>
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="169.0" layoutX="114.0" layoutY="141.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="420.0" />
-            <Text fill="#558273" layoutX="150.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Time        |      Wind Speed      |     Status  4:00 am  |       25 km/hr           |   DANGER 4:05 am  |       22 km/hr           |   DANGER  4:10 am  |       14 km/hr           |   SAFE" wrappingWidth="343.4000244140624">
+            <Text fill="#558273" layoutX="150.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Time        |      Wind Speed     |      Status  4:00 am  |       25 km/hr           |   DANGER 4:05 am  |       22 km/hr           |   DANGER  4:10 am  |       14 km/hr           |   SAFE" wrappingWidth="343.4000244140624">
                <font>
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
