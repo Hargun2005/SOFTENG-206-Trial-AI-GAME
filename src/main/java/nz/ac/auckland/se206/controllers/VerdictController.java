@@ -104,12 +104,12 @@ public class VerdictController implements Initializable {
     buttonGuilty.setStyle(
         "-fx-background-color:rgb(134, 186, 169); -fx-background-radius: 10; -fx-scale-x: 1.0;"
             + " -fx-scale-y: 1.0; -fx-opacity: 1.0;");
-    buttonGuilty.setTextFill(javafx.scene.paint.Color.web("#558273"));
+    buttonGuilty.setTextFill(Color.web("#558273"));
 
     buttonNotGuilty.setStyle(
         "-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y:"
             + " 1.0; -fx-opacity: 1.0;");
-    buttonNotGuilty.setTextFill(javafx.scene.paint.Color.web("#ed981a"));
+    buttonNotGuilty.setTextFill(Color.web("#ed981a"));
 
     // Reset gavel click counter when verdict changes
     gavelClickCount = 0;
@@ -131,12 +131,12 @@ public class VerdictController implements Initializable {
     buttonNotGuilty.setStyle(
         "-fx-background-color:rgb(255, 181, 152); -fx-background-radius: 10; -fx-scale-x: 1.0;"
             + " -fx-scale-y: 1.0; -fx-opacity: 1.0;");
-    buttonNotGuilty.setTextFill(javafx.scene.paint.Color.web("#EF6129"));
+    buttonNotGuilty.setTextFill(Color.web("#EF6129"));
 
     buttonGuilty.setStyle(
         "-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y:"
             + " 1.0; -fx-opacity: 1.0;");
-    buttonGuilty.setTextFill(javafx.scene.paint.Color.web("#ed981a"));
+    buttonGuilty.setTextFill(Color.web("#ed981a"));
 
     // Reset gavel click counter when verdict changes
     gavelClickCount = 0;
@@ -156,19 +156,16 @@ public class VerdictController implements Initializable {
     animateGavel();
 
     if (gavelClickCount < 3) {
-      // Do nothing - just count clicks
+      // Still counting clicks — nothing to do yet
       return;
-    } else {
-      // Third click - delay scene transition to allow animation to complete
-      Timeline delayTimer =
-          new Timeline(
-              new javafx.animation.KeyFrame(
-                  Duration.millis(400),
-                  e -> {
-                    endTheGame(event.getSource());
-                  }));
-      delayTimer.play();
     }
+
+    // Third click — delay scene transition to allow animation to complete
+    Timeline delayTimer =
+        new Timeline(
+            new javafx.animation.KeyFrame(
+                Duration.millis(400), e -> endTheGame(event.getSource())));
+    delayTimer.play();
   }
 
   public void initializeTimer() {
