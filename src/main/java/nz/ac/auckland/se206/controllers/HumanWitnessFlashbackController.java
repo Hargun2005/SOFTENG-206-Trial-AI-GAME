@@ -253,8 +253,14 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   }
 
   /**
-   * Returns true if nodeA's bounds in scene coordinates are fully contained within nodeB's bounds
-   * in scene coordinates.
+   * Returns true if {@code nodeA}'s bounds in scene coordinates are fully contained within {@code
+   * nodeB}'s bounds in scene coordinates.
+   *
+   * <p>Details: - Both nodes' local bounds are converted to scene coordinates via {@code
+   * localToScene(getBoundsInLocal())} so the check accounts for translations, layout offsets and
+   * transforms. - The check is inclusive: edges that touch are considered contained (>= / <=). - If
+   * either node is null or an exception occurs during bounds conversion, the method returns {@code
+   * false}.
    */
   private boolean isFullyContainedIn(javafx.scene.Node nodeA, javafx.scene.Node nodeB) {
     try {
@@ -438,8 +444,23 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   }
 
   /**
-   * Attach drag handlers to `resultScan` so the user can move it around. Movement is clamped to the
-   * parent bounds similar to `screenScan` behaviour.
+   * Attach drag handlers to {@code resultScan} so the user can move it around.
+   *
+   * <p>Handlers installed: - mouse entered/exited: sets the cursor to HAND/DEFAULT - mouse pressed:
+   * records the initial scene X/Y and the node's starting translate values - mouse dragged:
+   * computes desired translate values and clamps them using {@link
+   * #clampResultTranslateToDragArea(double,double)} before applying {@code
+   * resultScan.setTranslateX/Y}
+   *
+   * <p>Behaviour and guarantees: - The method is idempotent: it will not re-install handlers if
+   * they were already attached (guarded by {@code resultDragHandlersAttached}). - Movement is
+   * clamped to {@code resultDragArea} when present; otherwise it falls back to the parent's layout
+   * bounds. The clamping logic accounts for node layoutX/layoutY and node size. - No exceptions are
+   * propagated from the handlers; exceptions are intentionally ignored to avoid crashing the UI
+   * thread.
+   *
+   * <p>Threading: this method must be called on the JavaFX Application Thread since it manipulates
+   * scene graph nodes.
    */
   private void attachResultDragHandlers() {
     if (resultScan == null || resultDragHandlersAttached) {
@@ -525,8 +546,27 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   }
 
   /**
-   * Clamp proposed translate values so that resultScan stays fully inside resultDragArea. If
-   * resultDragArea is missing, clamp to parent bounds as a fallback.
+   * Clamp proposed translate values so that {@code resultScan} stays fully inside {@code
+   * resultDragArea}. If {@code resultDragArea} is missing, clamp to the parent bounds as a
+   * fallback.
+   *
+   * <p>Inputs: - {@code desiredTranslateX}, {@code desiredTranslateY}: the candidate translate
+   * values to apply to {@code resultScan} (these are relative offsets added to the node's {@code
+   * layoutX/layoutY}).
+   *
+   * <p>Output: - Returns a {@link javafx.geometry.Point2D} where {@code getX()/getY()} are the
+   * clamped translate values safe to pass to {@code resultScan.setTranslateX/Y}.
+   *
+   * <p>Behaviour and edge cases: - If {@code resultDragArea} is present, the method computes
+   * min/max translate values so that the node's layout position plus translate keeps the node fully
+   * within the area's bounds. - If the drag area is smaller than the node, the node is pinned to
+   * the area's top-left so a consistent position is produced. - If {@code resultDragArea} is absent
+   * but {@code resultScan} has a parent Pane, the parent's layout bounds are used for clamping. -
+   * The method queries layout bounds and falls back to preferred sizes when width/height are not
+   * yet computed (<= 0) to handle initialization timing. - Any exceptions are swallowed and the
+   * original desired translate values are returned as a safe fallback.
+   *
+   * <p>Threading: call on the JavaFX Application Thread only.
    */
   private javafx.geometry.Point2D clampResultTranslateToDragArea(
       double desiredTranslateX, double desiredTranslateY) {
