@@ -70,7 +70,15 @@ public class FeedbackController {
   public void setVerdictAndRationale(String verdict, String rationale) {
     playerVerdict = verdict;
     playerRationale = rationale == null ? "" : rationale;
-    requestFeedbackAsync();
+    if (noVerdict) {
+      if (feedbackArea != null) {
+        feedbackArea.setWrapText(true);
+        feedbackArea.setEditable(false);
+        feedbackArea.setText("Time's up! You didn't submit a verdict in time.");
+      }
+    } else {
+      requestFeedbackAsync();
+    }
   }
 
   /** Requests feedback from the language model asynchronously and updates the feedback area. */
@@ -79,7 +87,7 @@ public class FeedbackController {
     if (feedbackArea != null) {
       feedbackArea.setWrapText(true);
       feedbackArea.setEditable(false);
-      feedbackArea.setText("Generating feedback...");
+      feedbackArea.setText("Reading your verdict...");
     }
 
     // Create a background task to call the API
