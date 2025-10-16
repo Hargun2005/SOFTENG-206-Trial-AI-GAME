@@ -2,6 +2,7 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import java.io.InputStream;
+import javafx.animation.TranslateTransition;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -9,10 +10,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
@@ -22,47 +24,61 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 public class FeedbackController {
 
   @FXML private TextArea feedbackArea;
-  @FXML private ImageView resultCardImageView;
+  @FXML private ImageView owl;
+  @FXML private Label feedbackLabel;
   private boolean loseMode = false;
+  private boolean noVerdict = false;
   private String playerVerdict;
   private String playerRationale;
 
-  /**
-   * Sets the lose mode for the feedback display.
-   *
-   * @param lose whether to display lose mode
-   */
   public void setLoseMode(boolean lose) {
     loseMode = lose;
-    updateResultImage();
   }
 
-  /** Initializes the controller, updating the result image based on the lose mode. */
+  public boolean isLoseMode() {
+    return loseMode;
+  }
+
+  public void setNoVerdict(boolean noVerdict) {
+    this.noVerdict = noVerdict;
+    if (feedbackLabel != null && noVerdict) {
+      feedbackLabel.setText("GAME OVER");
+    }
+  }
+
   @FXML
   private void initialize() {
-    updateResultImage();
-  }
-
-  /** Updates the result image based on the lose mode. */
-  private void updateResultImage() {
-    if (resultCardImageView == null) {
-      return;
+    if (owl != null) {
+      TranslateTransition floatAnim = new TranslateTransition(Duration.seconds(2.5), owl);
+      floatAnim.setFromY(0);
+      floatAnim.setToY(-18);
+      floatAnim.setAutoReverse(true);
+      floatAnim.setCycleCount(TranslateTransition.INDEFINITE);
+      floatAnim.play();
     }
-    // Set the image based on which mode is active
-    String path = loseMode ? "/images/popup/losecard.png" : "/images/popup/wincard.png";
-    resultCardImageView.setImage(new Image(getClass().getResourceAsStream(path)));
+    if (noVerdict && feedbackLabel != null) {
+      feedbackLabel.setText("GAME OVER");
+    }
   }
 
-  /**
-   * Sets the player's verdict and rationale, then requests feedback asynchronously.
-   *
-   * @param verdict the player's verdict
-   * @param rationale the player's rationale
-   */
+  @FXML
+  private void onExit(ActionEvent event) {
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    stage.close();
+  }
+
   public void setVerdictAndRationale(String verdict, String rationale) {
     playerVerdict = verdict;
     playerRationale = rationale == null ? "" : rationale;
-    requestFeedbackAsync();
+    if (noVerdict) {
+      if (feedbackArea != null) {
+        feedbackArea.setWrapText(true);
+        feedbackArea.setEditable(false);
+        feedbackArea.setText("Time's up! You didn't submit a verdict in time.");
+      }
+    } else {
+      requestFeedbackAsync();
+    }
   }
 
   /** Requests feedback from the language model asynchronously and updates the feedback area. */
@@ -71,7 +87,7 @@ public class FeedbackController {
     if (feedbackArea != null) {
       feedbackArea.setWrapText(true);
       feedbackArea.setEditable(false);
-      feedbackArea.setText("Generating feedback...");
+      feedbackArea.setText("Reading your verdict...");
     }
 
     // Create a background task to call the API
