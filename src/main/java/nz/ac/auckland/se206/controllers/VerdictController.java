@@ -244,9 +244,12 @@ public class VerdictController implements Initializable {
   }
 
   private void setInnerShadow(Button button) {
+    // Apply an InnerShadow effect to the given button (no-op if null). Call on the JavaFX
+    // Application Thread. This replaces any existing effect.
     if (button == null) {
       return;
     }
+
     InnerShadow innerShadow = new InnerShadow();
     innerShadow.setColor(Color.color(0, 0, 0, 0.5));
     innerShadow.setRadius(10);

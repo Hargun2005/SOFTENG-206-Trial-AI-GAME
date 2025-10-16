@@ -85,6 +85,8 @@ public class BaseSlideshowController {
     updateSlideText(slideNumber);
   }
 
+  // Update the slide text for the given 1-based slideNumber (1-3). No-op if participant or
+  // slideText is null or if no corresponding text exists.
   private void updateSlideText(int slideNumber) {
     if (currentParticipant == null || slideText == null) {
       return;
