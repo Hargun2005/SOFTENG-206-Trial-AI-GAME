@@ -45,7 +45,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         scanAgain.setDisable(true);
         scanAgain.setCursor(javafx.scene.Cursor.DEFAULT);
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
     }
 
     initializeCommon(new HumanWitnessParticipant());
@@ -178,10 +179,12 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                       double maxAllowedTranslateY = goBackTop - nodeLayoutY - nodeHeight;
                       maxTranslateY = Math.min(maxTranslateY, maxAllowedTranslateY);
                     }
-                  } catch (Exception ignore) {
+                  } catch (Exception ex) {
+                    ex.printStackTrace();
                     // fall back to previous clamp behaviour
                   }
-                } catch (Exception ignore) {
+                } catch (Exception ex) {
+                  ex.printStackTrace();
                   // If anything goes wrong, fall back to previous clamp behaviour
                 }
 
@@ -191,7 +194,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                 desiredTranslateY =
                     Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
               }
-            } catch (Exception ignore) {
+            } catch (Exception ex) {
+              ex.printStackTrace();
               // If anything goes wrong (e.g., parent not a Pane), fall back to unclamped movement
             }
 
@@ -207,7 +211,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                     child.setVisible(false);
                   }
                 }
-              } catch (Exception ignore) {
+              } catch (Exception ex) {
+                ex.printStackTrace();
                 // safe to ignore if children access fails for any reason
               }
             }
@@ -247,7 +252,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         // Do an initial evaluation after next pulse to ensure layout computed
         javafx.application.Platform.runLater(evaluate);
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
       // Non-fatal: if anything goes wrong, leave scan button behavior as-is
     }
   }
@@ -294,7 +300,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         resultScan.setLayoutY(resultY);
         resultScan.setTranslateX(0);
         resultScan.setTranslateY(0);
-      } catch (Exception ignore) {
+      } catch (Exception ex) {
+        ex.printStackTrace();
       }
 
       screenScan.setVisible(false);
@@ -350,7 +357,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         // Fallback: use a proportional travel based on the pane height
         travelRef[0] = Math.max(80.0, Math.min(220.0, screenScan.getHeight() * 0.45));
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
       // On any failure, fall back to a reasonable default
       travelRef[0] = 160.0;
     }
@@ -390,7 +398,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
           // Reset the scanner line to its starting position so it appears unchanged after scan
           try {
             scannerLine.setLayoutY(startLayoutY);
-          } catch (Exception ignore) {
+          } catch (Exception ex) {
+            ex.printStackTrace();
             // if setting fails, leave the line where it stopped
           }
 
@@ -409,7 +418,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                   resultScan.setTranslateY(0);
                   // Ensure the initial placement is clamped inside the resultDragArea if present
                   ensureResultWithinDragArea();
-                } catch (Exception ignore) {
+                } catch (Exception ex) {
+                  ex.printStackTrace();
                 }
 
                 screenScan.setVisible(false);
@@ -541,7 +551,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
       // keep translate at 0 after initial placement
       resultScan.setTranslateX(0);
       resultScan.setTranslateY(0);
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
     }
   }
 
@@ -624,7 +635,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         double clampedY = Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
         return new javafx.geometry.Point2D(clampedX, clampedY);
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
     }
 
     return new javafx.geometry.Point2D(desiredTranslateX, desiredTranslateY);
@@ -652,7 +664,8 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
               });
         }
       }
-    } catch (Exception ignore) {
+    } catch (Exception ex) {
+      ex.printStackTrace();
       // Keep non-fatal: if anything fails, continue without puzzle component
     }
   }
