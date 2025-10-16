@@ -197,7 +197,9 @@ public class VerdictController implements Initializable {
   }
 
   private void updateInstructionText() {
-    if (instruction == null) return;
+    if (instruction == null) {
+      return;
+    }
 
     boolean hasVerdict = isGuilty || isNotGuilty;
     boolean hasRationale = !chatInputVerdict.getText().trim().isEmpty();
@@ -221,7 +223,9 @@ public class VerdictController implements Initializable {
   }
 
   private void animateGavel() {
-    if (gavel == null) return;
+    if (gavel == null) {
+      return;
+    }
 
     RotateTransition rotateTransition = new RotateTransition(Duration.millis(200), gavel);
     rotateTransition.setByAngle(-60); // Anticlockwise rotation
@@ -231,14 +235,18 @@ public class VerdictController implements Initializable {
   }
 
   private void setDropShadow(Button button) {
-    if (button == null) return;
+    if (button == null) {
+      return;
+    }
     DropShadow dropShadow = new DropShadow();
     dropShadow.setColor(Color.color(0, 0, 0, 0.5));
     button.setEffect(dropShadow);
   }
 
   private void setInnerShadow(Button button) {
-    if (button == null) return;
+    if (button == null) {
+      return;
+    }
     InnerShadow innerShadow = new InnerShadow();
     innerShadow.setColor(Color.color(0, 0, 0, 0.5));
     innerShadow.setRadius(10);
