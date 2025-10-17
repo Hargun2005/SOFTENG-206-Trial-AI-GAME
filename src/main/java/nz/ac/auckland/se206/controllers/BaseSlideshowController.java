@@ -88,13 +88,16 @@ public class BaseSlideshowController {
   // Update the slide text for the given 1-based slideNumber (1-3). No-op if participant or
   // slideText is null or if no corresponding text exists.
   private void updateSlideText(int slideNumber) {
+    // Early return if we don't have required objects
     if (currentParticipant == null || slideText == null) {
       return;
     }
     String[] texts = currentParticipant.getSlideTexts();
+    // Early return if no slide texts available
     if (texts == null || texts.length == 0) {
       return;
     }
+    // Convert 1-based slide number to 0-based array index, clamping between 0-2
     int index = Math.min(Math.max(slideNumber, 1), 3) - 1;
     if (index < texts.length) {
       slideText.setText(texts[index]);
