@@ -84,7 +84,7 @@
                   <Cursor fx:constant="TEXT" />
                </cursor>
                <font>
-                  <Font size="18.0" />
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
             </TextField>
          </children>
