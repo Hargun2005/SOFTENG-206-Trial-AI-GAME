@@ -49,13 +49,16 @@ public class FeedbackController {
   @FXML
   private void initialize() {
     if (owl != null) {
+      // Create floating animation for owl character
       TranslateTransition floatAnim = new TranslateTransition(Duration.seconds(2.5), owl);
       floatAnim.setFromY(0);
       floatAnim.setToY(-18);
       floatAnim.setAutoReverse(true);
+      // Make the animation loop indefinitely
       floatAnim.setCycleCount(TranslateTransition.INDEFINITE);
       floatAnim.play();
     }
+    // Update label if game ended without verdict
     if (noVerdict && feedbackLabel != null) {
       feedbackLabel.setText("GAME OVER");
     }
@@ -67,6 +70,13 @@ public class FeedbackController {
     stage.close();
   }
 
+  /**
+   * Sets the player's verdict and rationale, then either displays a timeout message or requests AI
+   * feedback depending on whether the verdict was submitted in time.
+   *
+   * @param verdict The player's verdict on the case
+   * @param rationale The player's reasoning for their verdict, empty string if null
+   */
   public void setVerdictAndRationale(String verdict, String rationale) {
     playerVerdict = verdict;
     playerRationale = rationale == null ? "" : rationale;
@@ -74,6 +84,7 @@ public class FeedbackController {
       if (feedbackArea != null) {
         feedbackArea.setWrapText(true);
         feedbackArea.setEditable(false);
+        // Display timeout message if verdict wasn't submitted in time
         feedbackArea.setText("Time's up! You didn't submit a verdict in time.");
       }
     } else {
