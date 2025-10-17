@@ -9,6 +9,8 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.Pane;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import nz.ac.auckland.se206.participants.AiWitnessParticipant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
 
@@ -19,6 +21,9 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
   @FXML private TextField textInputDataPacket;
   @FXML private AnchorPane llog;
   @FXML private Pane aiWitness;
+  @FXML private Rectangle highlightReport;
+  @FXML private Text weatherFiles;
+  @FXML private Text weatherReport;
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
@@ -89,5 +94,17 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
     if (puzzleComponent != null) {
       ((nz.ac.auckland.se206.puzzles.PasscodePuzzleComponent) puzzleComponent).validateInput();
     }
+  }
+
+  /**
+   * Handles the highlight report click to show the weather report.
+   *
+   * @param event the mouse event
+   */
+  @FXML
+  private void onHighlightReport(MouseEvent event) {
+    highlightReport.setVisible(false);
+    weatherReport.setVisible(true);
+    weatherFiles.setVisible(false);
   }
 }

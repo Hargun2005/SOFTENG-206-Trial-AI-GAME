@@ -39,7 +39,7 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <AnchorPane layoutX="480.0" layoutY="119.0" prefHeight="140.0" prefWidth="400.0">
+      <AnchorPane layoutX="480.0" layoutY="274.0" prefHeight="140.0" prefWidth="400.0">
          <children>
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="140.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="406.0" />
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="83.0" layoutX="9.0" layoutY="28.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="389.0" />
@@ -89,14 +89,20 @@
             </TextField>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="llog" layoutX="385.0" layoutY="109.0" prefHeight="150.0" prefWidth="502.0" visible="false">
+      <AnchorPane fx:id="llog" layoutX="383.0" layoutY="262.0" prefHeight="154.0" prefWidth="502.0" visible="false">
          <children>
-            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="140.0" layoutX="96.0" layoutY="9.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="406.0" />
-            <Text fill="#558273" layoutX="127.0" layoutY="54.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Time        |      Wind Speed     |      Status  4:00 am  |       25 km/hr           |   DANGER 4:05 am  |       22 km/hr           |   DANGER  4:10 am  |       14 km/hr           |   SAFE" wrappingWidth="343.4000244140624">
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="146.0" layoutX="96.0" layoutY="9.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="406.0" />
+            <Text fx:id="weatherReport" fill="#558273" layoutX="127.0" layoutY="52.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Weather Report - WARNING!             High wind expected, towards the neighbouring organic farm, will stop after 10 minutes" visible="false" wrappingWidth="343.4000244140624">
                <font>
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
             </Text>
+            <Text fx:id="weatherFiles" fill="#558273" layoutX="112.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WEATHER DATA                                            File Name                              Last Opened By    weather_forecast.txt           AGRIPRIME" wrappingWidth="373.8000488281249">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Text>
+            <Rectangle fx:id="highlightReport" arcHeight="5.0" arcWidth="5.0" blendMode="SCREEN" fill="#e5ff52e3" height="20.0" layoutX="104.0" layoutY="91.0" onMouseClicked="#onHighlightReport" opacity="0.34" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="0.0" style="-fx-border-color: #05f9f9;" width="374.0" />
          </children>
       </AnchorPane>
    </children>
