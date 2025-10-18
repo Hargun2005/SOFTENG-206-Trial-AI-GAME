@@ -76,11 +76,12 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
     }
 
     String input = inputField.getText().trim();
-    String message;
-
     if (input.matches(correctPasscode)) {
       System.out.println("Valid input");
-      message = "Valid passcode";
+      if (chatHelper != null) {
+        chatHelper.postUserNote(
+            "Player entered the correct passcode and accessed the weather report.");
+      }
       validated = true;
       solved = true;
       inputField.setVisible(false);
@@ -92,12 +93,9 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
       }
     } else {
       System.out.println("Invalid input");
-      message = "Invalid passcode";
-    }
-
-    // Send the message via ChatHelper
-    if (chatHelper != null) {
-      chatHelper.sendMessage(message);
+      if (chatHelper != null) {
+        chatHelper.postUserNote("Player entered an incorrect passcode.");
+      }
     }
   }
 
