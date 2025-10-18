@@ -90,7 +90,7 @@ public class ChatHelper {
             .setTemperature(0.2)
             .setTopP(0.5)
             .setModel(Model.GPT_4_1_MINI)
-            .setMaxTokens(100)
+            .setMaxTokens(200)
             .addMessage("system", fullSystemPrompt);
 
     // Restore previous conversation history if it exists

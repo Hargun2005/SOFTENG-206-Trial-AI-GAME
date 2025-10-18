@@ -121,7 +121,7 @@ public class FeedbackController {
                     .setTemperature(0.2)
                     .setTopP(0.5)
                     .setModel(Model.GPT_4_1_MINI)
-                    .setMaxTokens(250)
+                    .setMaxTokens(200)
                     .addMessage("system", filled)
                     .addMessage("user", "Provide a concise, constructive evaluation.");
             // Get the response
