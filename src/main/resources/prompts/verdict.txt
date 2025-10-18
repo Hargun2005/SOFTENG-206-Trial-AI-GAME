@@ -1,5 +1,5 @@
 REQUEST
-Give structured feedback on the player's verdict choice and rationale, do not say more than what's been asked for.
+Give structured feedback on the player's verdict choice and rationale in 50 words max, do not say more than what's been asked for.
 
 CORRECT VERDICT CHOICE
 The AI defendant is 'guilty'.
@@ -10,10 +10,10 @@ KEY RATIONALE
 - Autonomous AI systems must uphold ethical standards, including protecting neighbouring farms.
 
 FEEDBACK STRUCTURE
-"Your verdict choice of '<guilty/not guilty>' was <correct/incorrect>.\n"
-If correct: "<However/And> your rationale contains <none/all/most> of the key reasons why the AI defendant is guilty. <briefly point out which of the three key rationale the player got right/wrong>.\n"
-If incorrect: "The AI defendant is guilty because <state the three key rationale>\n.
-Conclusion: "The key takeaway from this game is that AI autonomy demands accountability and adherence to ethical standards."
+<Indicate whether the player's verdict choice was correct or not>
+<Point out what key rationale the player got correct (if any)>
+<Explain what other key rationale they missed (if any)>
+<Encourage the player to keep learning about AI autonomy and ethics>
 
 **PLAYER'S VERDICT**
 {VERDICT_PLACEHOLDER}
