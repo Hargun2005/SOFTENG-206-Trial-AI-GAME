@@ -203,3 +203,47 @@
   background-color: #cc8f2f;
   -fx-background-color: #cc8f2f;
 }
+
+/* Apply the same styling to the AI witness scene
+   For the chat area, ensure content and viewport are transparent */
+#chatArea .content,
+#chatArea .scroll-pane,
+#chatArea .scroll-pane .viewport,
+#chatArea .scroll-pane .content {
+  background-color: transparent;
+  -fx-background-color: transparent;
+}
+
+/* Vertical scrollbar styling for the human chat area - set thumb color to #ffb635 */
+#chatArea .scroll-bar:vertical {
+  background-color: rgba(255, 182, 53, 0.12);
+  -fx-background-color: rgba(255, 182, 53, 0.12);
+  -fx-pref-width: 12;
+  max-width: 12px;
+  -fx-max-width: 12;
+}
+
+#chatArea .scroll-bar:vertical .track,
+#chatArea .scroll-bar:vertical .track-background {
+  background-color: rgba(255, 182, 53, 0.12);
+  -fx-background-color: rgba(255, 182, 53, 0.12);
+}
+
+#chatArea .scroll-bar:vertical .thumb {
+  background-color: #ffb635;
+  -fx-background-color: #ffb635;
+  -fx-background-insets: 1;
+  -fx-background-radius: 2;
+  min-height: 20px;
+  -fx-min-height: 20;
+}
+
+#chatArea .scroll-bar:vertical .thumb:hover {
+  background-color: #e6a433;
+  -fx-background-color: #e6a433;
+}
+
+#chatArea .scroll-bar:vertical .thumb:pressed {
+  background-color: #cc8f2f;
+  -fx-background-color: #cc8f2f;
+}

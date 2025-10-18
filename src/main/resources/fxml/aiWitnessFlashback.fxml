@@ -21,23 +21,6 @@
             <Image url="@../images/memory/aiwitnessmemory/ai_wit_mem_background.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="450.0" layoutX="21.0" layoutY="61.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="335.0" />
-      <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="35.0" layoutY="424.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
-      <TextField fx:id="chatInput" layoutX="42.0" layoutY="439.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="213.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textfield">
-         <cursor>
-            <Cursor fx:constant="TEXT" />
-         </cursor>
-         <font>
-            <Font size="18.0" />
-         </font></TextField>
-   <Button fx:id="sendMessage" layoutX="258.0" layoutY="439.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: #ffb635; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: hand;" text="SEND" textFill="#fbe96e">
-         <font>
-            <Font name="System Bold" size="17.0" />
-         </font>
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-      </Button>
       <Button fx:id="goBack" layoutX="828.0" layoutY="612.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="49.0" prefWidth="170.0" style="-fx-background-color: transparent; -fx-cursor: hand;" text="Go Back" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="30.0" />
@@ -56,52 +39,70 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="101.0" layoutX="491.0" layoutY="313.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="405.0" />
-      <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="500.0" layoutY="327.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="389.0" />
-      <Button fx:id="accessDataPacket" layoutX="649.0" layoutY="344.0" mnemonicParsing="false" onAction="#onAccessDataPacket" prefHeight="40.0" prefWidth="230.0" style="-fx-background-color: #ffb635;" text="DECRYPT DATA PACKET" textFill="#fbe96e">
-         <font>
-            <Font name="System Bold" size="17.0" />
-         </font>
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor>
-      </Button>
-      <TextField fx:id="textInputDataPacket" layoutX="507.0" layoutY="344.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="149.0" promptText="Enter Passkey" style="-fx-border-color: #558273; -fx-text-fill: #558273; -fx-prompt-text-fill: #558273;" styleClass="transparent-textfield">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="18.0" />
-         </font>
-         <cursor>
-            <Cursor fx:constant="TEXT" />
-         </cursor>
-      </TextField>
-      <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="36.0" layoutY="71.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
-      <TextArea fx:id="chatArea" layoutX="36.0" layoutY="71.0" prefHeight="343.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textarea">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="20.0" />
-         </font></TextArea>
-      <AnchorPane fx:id="loading" layoutX="42.0" layoutY="79.0" prefHeight="304.0" prefWidth="230.0" visible="false">
+      <AnchorPane layoutX="480.0" layoutY="274.0" prefHeight="140.0" prefWidth="400.0">
          <children>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0000006f" height="330.0" stroke="TRANSPARENT" strokeType="INSIDE" width="294.0" />
-            <ImageView fitHeight="156.0" fitWidth="158.0" layoutX="70.0" layoutY="85.0" preserveRatio="true">
-               <image>
-                  <Image url="@../images/memory/humanmemory/hud_loading.gif" />
-               </image>
-            </ImageView>
-            <Text fill="WHITE" layoutX="78.0" layoutY="252.0" strokeType="OUTSIDE" strokeWidth="0.0" text="[Thinking....]">
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="140.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="406.0" />
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="83.0" layoutX="9.0" layoutY="28.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="389.0" />
+            <Button fx:id="accessDataPacket" layoutX="247.0" layoutY="36.0" mnemonicParsing="false" onAction="#onAccessDataPacket" prefHeight="67.0" prefWidth="137.0" style="-fx-background-color: #ffb635;" text="DECRYPT DATA PACKET" textAlignment="CENTER" textFill="#558273" wrapText="true">
                <font>
-                  <Font name="System Bold" size="23.0" />
+                  <Font name="System Bold" size="17.0" />
                </font>
-            </Text>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <TextField fx:id="textInputDataPacket" layoutX="23.0" layoutY="50.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="202.0" promptText="Enter Passkey" style="-fx-border-color: #558273; -fx-text-fill: #558273; -fx-prompt-text-fill: #76b7a0;" styleClass="transparent-textfield">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="TEXT" />
+               </cursor>
+            </TextField>
          </children>
       </AnchorPane>
-      <AnchorPane fx:id="llog" layoutX="369.0" layoutY="136.0" prefHeight="356.0" prefWidth="624.0" visible="false">
+      <AnchorPane layoutX="78.0" layoutY="119.0" prefHeight="450.0" prefWidth="335.0">
          <children>
-            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="169.0" layoutX="114.0" layoutY="141.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="420.0" />
-            <Text fill="#558273" layoutX="150.0" layoutY="200.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Time        |      Wind Speed     |      Status  4:00 am  |       25 km/hr           |   DANGER 4:05 am  |       22 km/hr           |   DANGER  4:10 am  |       14 km/hr           |   SAFE" wrappingWidth="343.4000244140624">
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="450.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="335.0" />
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="15.0" layoutY="15.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="14.0" layoutY="365.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
+            <TextArea fx:id="chatArea" layoutX="15.0" layoutY="15.0" prefHeight="343.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textarea">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="20.0" />
+               </font>
+            </TextArea>
+         <Button fx:id="sendMessage" layoutX="237.0" layoutY="380.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="43.0" prefWidth="74.0" style="-fx-background-color: #ffb635; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: hand;" text="SEND" textFill="#fbe96e">
+               <font>
+                  <Font name="System Bold" size="17.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+            </Button>
+            <TextField fx:id="chatInput" layoutX="23.0" layoutY="380.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="209.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textfield">
+               <cursor>
+                  <Cursor fx:constant="TEXT" />
+               </cursor>
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </TextField>
+         </children>
+      </AnchorPane>
+      <AnchorPane fx:id="llog" layoutX="383.0" layoutY="262.0" prefHeight="154.0" prefWidth="502.0" visible="false">
+         <children>
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="146.0" layoutX="96.0" layoutY="9.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="406.0" />
+            <Text fx:id="weatherReport" fill="#558273" layoutX="127.0" layoutY="52.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Weather Report - WARNING!             High wind expected, towards the neighbouring organic farm, will stop after 10 minutes" visible="false" wrappingWidth="343.4000244140624">
                <font>
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
             </Text>
+            <Text fx:id="weatherFiles" fill="#558273" layoutX="112.0" layoutY="67.0" strokeType="OUTSIDE" strokeWidth="0.0" text="WEATHER DATA                                            File Name                              Last Opened By    weather_forecast.txt           AGRIPRIME" wrappingWidth="373.8000488281249">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="18.0" />
+               </font>
+            </Text>
+            <Rectangle fx:id="highlightReport" arcHeight="5.0" arcWidth="5.0" blendMode="SCREEN" fill="#e5ff52e3" height="20.0" layoutX="104.0" layoutY="91.0" onMouseClicked="#onHighlightReport" opacity="0.34" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="0.0" style="-fx-border-color: #05f9f9;" width="374.0" />
          </children>
       </AnchorPane>
    </children>
