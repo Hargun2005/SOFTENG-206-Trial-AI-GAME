@@ -270,9 +270,11 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
    */
   private boolean isFullyContainedIn(javafx.scene.Node nodeA, javafx.scene.Node nodeB) {
     try {
+      // Convert both nodes' local bounds to scene coordinates to account for position/transforms
       javafx.geometry.Bounds a = nodeA.localToScene(nodeA.getBoundsInLocal());
       javafx.geometry.Bounds b = nodeB.localToScene(nodeB.getBoundsInLocal());
 
+      // Check if nodeA's bounds are fully within nodeB's bounds (inclusive of edges)
       return a.getMinX() >= b.getMinX()
           && a.getMaxX() <= b.getMaxX()
           && a.getMinY() >= b.getMinY()
@@ -473,6 +475,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
    * scene graph nodes.
    */
   private void attachResultDragHandlers() {
+    // Return early if resultScan is null or handlers are already attached
     if (resultScan == null || resultDragHandlersAttached) {
       return;
     }
@@ -480,6 +483,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
     resultScan.setOnMouseEntered(e -> resultScan.setCursor(Cursor.HAND));
     resultScan.setOnMouseExited(e -> resultScan.setCursor(Cursor.DEFAULT));
 
+    // Store initial positions when mouse is pressed to calculate drag offsets
     resultScan.setOnMousePressed(
         e -> {
           resultDragStartSceneX = e.getSceneX();
@@ -488,6 +492,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
           resultStartTranslateY = resultScan.getTranslateY();
         });
 
+    // Update position while dragging, keeping within bounds
     resultScan.setOnMouseDragged(
         e -> {
           double offsetX = e.getSceneX() - resultDragStartSceneX;
@@ -582,6 +587,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
   private javafx.geometry.Point2D clampResultTranslateToDragArea(
       double desiredTranslateX, double desiredTranslateY) {
     try {
+      // Get node dimensions, falling back to preferred sizes if layout not computed yet
       double nodeWidth = resultScan.getLayoutBounds().getWidth();
       double nodeHeight = resultScan.getLayoutBounds().getHeight();
       if (nodeWidth <= 0) {
@@ -595,11 +601,13 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
       double nodeLayoutY = resultScan.getLayoutY();
 
       if (resultDragArea != null) {
+        // Calculate bounds of the drag area
         double areaLeft = resultDragArea.getLayoutX();
         double areaTop = resultDragArea.getLayoutY();
         double areaRight = areaLeft + resultDragArea.getWidth();
         double areaBottom = areaTop + resultDragArea.getHeight();
 
+        // Calculate min/max translate values to keep node within drag area
         double minTranslateX = areaLeft - nodeLayoutX;
         double maxTranslateX = areaRight - nodeLayoutX - nodeWidth;
         double minTranslateY = areaTop - nodeLayoutY;
@@ -619,7 +627,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
         return new javafx.geometry.Point2D(clampedX, clampedY);
       }
 
-      // Fallback to parent bounds
+      // If no drag area specified, constrain to parent bounds instead
       Pane parent = (Pane) resultScan.getParent();
       if (parent != null) {
         javafx.geometry.Bounds parentBounds = parent.getLayoutBounds();
@@ -639,6 +647,7 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
       ex.printStackTrace();
     }
 
+    // If anything fails, return original values unchanged
     return new javafx.geometry.Point2D(desiredTranslateX, desiredTranslateY);
   }
 

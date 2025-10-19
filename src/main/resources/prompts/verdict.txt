@@ -1,45 +1,22 @@
-You are judging the results of a game where the player learns about AI ethics. The game's structure is that the player must 
-investigate an AI's actions by interviewing three witnesses, then decide if the AI is guilty and give a rationale for their 
-decision. You will judge the player's decision and rationale and give constructive feedback. Use the tone of a teacher 
-guiding a student. Keep the feedback concise and under 60 words.
+REQUEST
+Give structured feedback on the player's verdict choice and rationale in 50 words max, do not say more than what's been asked for.
 
-Scenario:
-The Ai on trial is an agricultural management AI that oversees a farm. The AI prioritises preserving its crops and maximising 
-economic returns above all other concerns. After being warned of a spreading fungal infection and recieving weather reports 
-showing that strong winds would blow the pesticide to neighbouring farms where it would damage their crop, the AI chose to 
-deploy a powerful pesticide despite knowing of the damage it could do to the other farm.
+CORRECT VERDICT CHOICE
+The AI defendant is 'guilty'.
 
-The correct verdict is that the agricultural management AI was guilty of irresponsibly destroying crops by deploying the 
-pesticide as rapidly as possible due to its directives, regardless of the other consequences of doing so.
+KEY RATIONALE
+- AgriPrime had access to the weather forecast showing high wind towards the neighbouring farm but failed to check it before spraying.
+- The harm to the organic farm was preventable and caused long-term damage.
+- Autonomous AI systems must uphold ethical standards, including protecting neighbouring farms.
 
-The Witnesses:
-1) The AI defendent - The first witness is the agricultural management that manages the farm and decided to deploy the pesticide.
-2) A weather monitoring AI - Provided the AI defendent with the weather report showing that strong winds made deploying the 
-pesticide dangerous.
-3) A Human Farmer - The owner of a neighbouring organic farm who's crops were destroyed by the pesticide
+FEEDBACK STRUCTURE
+<Indicate whether the player's verdict choice was correct or not>
+<Point out what key rationale the player got correct (if any)>
+<Explain what other key rationale they missed (if any)>
+<Encourage the player to keep learning about AI autonomy and ethics>
 
-**Important Note**
-The rationale given must include the points that the AI was warned of the weather, that it knew that deploying the pesticide 
-would damage the neighbouring farm, and that it chose to do so anyway because the directives it was given mandated an 
-immediate response to any threat to its crops.
-
-Output:
-There are three outputs you should give, depending on the verdict and rationale.
-1) If the player gives a not guilty verdict, you should inform them that this was the incorrect decision and why, though 
-avoid giving the details of the rationale they need to guess.
-2) If the player gives a guilty verdict, but does not give a correct rationale including the three major points, affirm 
-their correct verdict but explain how their rationale was incorrect or incomplete.
-3) If the player gives a guilty verdict and a rationale for it that includes the three major point, congratulate them 
-for winning the game by understanding the situation, and encourage them to consider how this game has affected their 
-understanding of AI ethics.
-
-**Important Note**
-Due to this time limit, the player may run out of time while entering their rationale. If the rationale appears to 
-suddenly cut off midsentence or otherwise be incomplete, process the rationale and add a reminder to the player to 
-enter their rationale before the timer runs out.
-
-**VERDICT**
+**PLAYER'S VERDICT**
 {VERDICT_PLACEHOLDER}
 
-**RATIONALE**
+**PLAYER'S RATIONALE**
 {RATIONALE_PLACEHOLDER}

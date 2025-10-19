@@ -173,7 +173,7 @@ public class VerdictController implements Initializable {
     verdictTimer =
         new Timeline(
             new javafx.animation.KeyFrame(
-                javafx.util.Duration.seconds(1),
+                Duration.seconds(1),
                 e -> {
                   timeLeft--;
                   timerVerdict.setText(formatTime(timeLeft));
