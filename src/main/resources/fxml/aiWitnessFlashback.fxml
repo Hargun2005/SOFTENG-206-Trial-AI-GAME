@@ -23,7 +23,7 @@
       </ImageView>
       <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" style="-fx-background-color: #fed687;" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
       </Button>
-      <Label fx:id="hint" alignment="CENTER" contentDisplay="CENTER" layoutX="330.0" layoutY="610.0" text="Interactable hint placeholder" textAlignment="CENTER" textFill="#558273">
+      <Label fx:id="hint" alignment="CENTER" contentDisplay="CENTER" layoutX="190.0" layoutY="613.0" text="Decrypt Data Packet with the passcode A26GB7" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="25.0" />
          </font>
