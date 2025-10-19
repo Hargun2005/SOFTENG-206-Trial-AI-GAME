@@ -28,7 +28,7 @@
             <Font name="Arial Rounded MT Bold" size="25.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="369.0" layoutY="30.0" text="AI WITNESS" textAlignment="CENTER" textFill="#558273">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="380.0" layoutY="30.0" text="AI WITNESS" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
@@ -57,17 +57,17 @@
             </TextField>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="78.0" layoutY="119.0" prefHeight="450.0" prefWidth="335.0">
+      <AnchorPane layoutX="60.0" layoutY="115.0" prefHeight="450.0" prefWidth="335.0">
          <children>
-            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="450.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="335.0" />
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="450.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="335.0" />
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="15.0" layoutY="15.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="14.0" layoutY="365.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
-            <TextArea fx:id="chatArea" layoutX="15.0" layoutY="15.0" prefHeight="343.0" prefWidth="305.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textarea">
+            <TextArea fx:id="chatArea" layoutX="15.0" layoutY="15.0" prefHeight="343.0" prefWidth="305.0" style="-fx-text-fill: #558273;" styleClass="transparent-textarea">
                <font>
                   <Font name="Arial Rounded MT Bold" size="20.0" />
                </font>
             </TextArea>
-         <Button fx:id="sendMessage" layoutX="216.0" layoutY="380.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="40.0" prefWidth="90.0" style="-fx-background-color: #ffb635; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: hand;" text="SEND" textFill="#fbe96e">
+            <Button fx:id="sendMessage" layoutX="220.0" layoutY="385.0" mnemonicParsing="false" onAction="#onSendMessage" styleClass="yellow-button" text="SEND">
                <font>
                   <Font name="System Bold" size="17.0" />
                </font>
@@ -75,7 +75,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <TextField fx:id="chatInput" layoutX="23.0" layoutY="380.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="209.0" style="-fx-border-color: #05f9f9; -fx-text-fill: #558273;" styleClass="transparent-textfield">
+            <TextField fx:id="chatInput" layoutX="23.0" layoutY="380.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="209.0" style="-fx-text-fill: #558273;" styleClass="transparent-textfield">
                <cursor>
                   <Cursor fx:constant="TEXT" />
                </cursor>
