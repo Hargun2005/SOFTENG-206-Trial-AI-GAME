@@ -102,7 +102,10 @@
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
             </Text>
-            <Rectangle fx:id="highlightReport" arcHeight="5.0" arcWidth="5.0" blendMode="SCREEN" fill="#e5ff52e3" height="20.0" layoutX="104.0" layoutY="91.0" onMouseClicked="#onHighlightReport" opacity="0.34" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="0.0" style="-fx-border-color: #05f9f9;" width="374.0" />
+            <Rectangle fx:id="highlightReport" arcHeight="5.0" arcWidth="5.0" blendMode="SCREEN" fill="#e5ff52e3" height="20.0" layoutX="104.0" layoutY="91.0" onMouseClicked="#onHighlightReport" opacity="0.34" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="0.0" style="-fx-border-color: #05f9f9;" width="374.0">
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor></Rectangle>
          </children>
       </AnchorPane>
    </children>
