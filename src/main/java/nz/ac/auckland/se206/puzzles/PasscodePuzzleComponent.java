@@ -79,11 +79,9 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
     if (input.matches(correctPasscode)) { // check if input matches the passcode
       System.out.println("Valid input");
       if (chatHelper != null) {
-        chatHelper.postUserNote( // log successful access
-            "Player entered the correct passcode and clicked 'decrypt data packet'."); // log
-                                                                                       // successful
-                                                                                       // access to
-                                                                                       // data
+        // log successful access to data
+        chatHelper.postUserNote(
+            "Player entered the correct passcode and clicked 'decrypt data packet'.");
       }
       validated = true;
       solved = true;
