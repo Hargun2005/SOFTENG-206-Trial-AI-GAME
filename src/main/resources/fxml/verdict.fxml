@@ -19,7 +19,7 @@
             <Image url="@../images/scenes/verdict.png" />
          </image>
       </ImageView>
-      <Label fx:id="timerVerdict" layoutX="875.0" layoutY="35.0" text="1:00" textFill="#558273">
+      <Label fx:id="timerVerdict" alignment="CENTER" contentDisplay="CENTER" layoutX="880.0" layoutY="30.0" text="5:00" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>

@@ -12,7 +12,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="mainPane" prefHeight="675.0" prefWidth="1000.0" stylesheets="@../css/main.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
+<Pane fx:id="mainPane" prefHeight="675.0" prefWidth="1000.0" stylesheets="@../css/main.css, @../css/button-styles.css" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.HumanWitnessFlashbackController">
    <children>
       <ImageView fitHeight="675.0" fitWidth="1000.0">
          <image>
@@ -26,22 +26,19 @@
       <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="57.0" layoutY="112.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
       <TextArea id="humanChatArea" fx:id="chatArea" layoutX="71.0" layoutY="123.0" prefHeight="322.0" prefWidth="277.0" style="-fx-text-fill: #558273;" styleClass="transparent-textarea"><font><Font name="Arial Rounded MT Bold" size="20" /></font></TextArea>
       <TextField id="humanChatInput" fx:id="chatInput" layoutX="57.0" layoutY="468.0" onAction="#onSendMessage" prefHeight="60.0" prefWidth="215.0" style="-fx-cursor: text; -fx-text-fill: #558273;" styleClass="transparent-textfield"><font><Font name="Arial Rounded MT Bold" size="20" /></font></TextField>
-   <Button fx:id="sendMessage" layoutX="275.0" layoutY="478.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="40.0" prefWidth="74.0" style="-fx-background-color: #ffb635; -fx-border-width: 2; -fx-background-radius: 12; -fx-border-radius: 12; -fx-cursor: hand;" text="SEND" textFill="#fbe9ce">
+   <Button fx:id="sendMessage" layoutX="260.0" layoutY="479.0" mnemonicParsing="false" onAction="#onSendMessage" styleClass="yellow-button" text="SEND" textFill="#fbe9ce">
          <font>
             <Font name="System Bold" size="17.0" />
          </font>
       </Button>
-      <Button fx:id="goBack" layoutX="831.0" layoutY="605.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="40.0" prefWidth="166.0" style="-fx-background-color: transparent; -fx-background-radius: 12; -fx-cursor: hand;" text="Go Back" textFill="#558273">
-         <font>
-            <Font name="Arial Rounded MT Bold" size="30.0" />
-         </font>
+      <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
       </Button>
       <Label layoutX="423.0" layoutY="40.0" prefHeight="40.0" prefWidth="234.0" text="Human Witness" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="30.0" />
          </font>
       </Label>
-      <Label fx:id="timer" layoutX="872.0" layoutY="40.0" text="5:00" textFill="#558273">
+      <Label fx:id="timer" alignment="CENTER" contentDisplay="CENTER" layoutX="880.0" layoutY="30.0" text="5:00" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
@@ -70,7 +67,7 @@
                   <Image url="@../images/memory/humanmemory/scanner_result.png" />
                </image>
             </ImageView>
-            <Button fx:id="scanAgain" layoutX="58.0" layoutY="272.0" mnemonicParsing="false" onAction="#onScanAgain" prefHeight="57.0" prefWidth="135.0" style="-fx-background-color: transparent;" disable="true" />
+            <Button fx:id="scanAgain" disable="true" layoutX="58.0" layoutY="272.0" mnemonicParsing="false" onAction="#onScanAgain" prefHeight="57.0" prefWidth="135.0" style="-fx-background-color: transparent;" />
          </children>
       </Pane>
    </children>
