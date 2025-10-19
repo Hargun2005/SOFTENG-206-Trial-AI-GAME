@@ -59,12 +59,12 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
 
   @Override
   public boolean isSolved() {
-    return solved;
+    return solved; // return whether the puzzle is solved
   }
 
   @Override
   public void onPuzzleSolved(Runnable callback) {
-    this.onSolvedCallback = callback;
+    this.onSolvedCallback = callback; // store the callback
   }
 
   /** Validates the passcode input. */
@@ -75,26 +75,30 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
       return;
     }
 
-    String input = inputField.getText().trim();
-    if (input.matches(correctPasscode)) {
+    String input = inputField.getText().trim(); // get trimmed input
+    if (input.matches(correctPasscode)) { // check if input matches the passcode
       System.out.println("Valid input");
       if (chatHelper != null) {
-        chatHelper.postUserNote(
-            "Player entered the correct passcode and accessed the weather report.");
+        chatHelper.postUserNote( // log successful access
+            "Player entered the correct passcode and clicked 'decrypt data packet'."); // log
+                                                                                       // successful
+                                                                                       // access to
+                                                                                       // data
       }
       validated = true;
       solved = true;
-      inputField.setVisible(false);
-      submitButton.setText("ACCESS DATA PACKET");
-      showPopup();
+      inputField.setVisible(false); // hide input field
+      submitButton.setText("ACCESS DATA PACKET"); // change the button text
+      showPopup(); // show the popup
 
       if (onSolvedCallback != null) {
-        onSolvedCallback.run();
+        onSolvedCallback.run(); // invoke the solved callback
       }
-    } else {
+    } else { // ifpasscode is incorrect
       System.out.println("Invalid input");
       if (chatHelper != null) {
-        chatHelper.postUserNote("Player entered an incorrect passcode.");
+        chatHelper.postUserNote(
+            "Player entered an incorrect passcode."); // log failed access attempt
       }
     }
   }
@@ -102,7 +106,7 @@ public class PasscodePuzzleComponent implements PuzzleComponent {
   /** Shows the popup. */
   private void showPopup() {
     if (popup != null) {
-      popup.setVisible(true);
+      popup.setVisible(true); // show the data packet popup
       System.out.println("Data packet popup shown");
     }
   }
