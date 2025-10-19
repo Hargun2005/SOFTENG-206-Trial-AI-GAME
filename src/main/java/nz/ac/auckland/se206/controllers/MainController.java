@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import nz.ac.auckland.se206.participants.Participant;
 import nz.ac.auckland.se206.participants.ParticipantRegistry;
 import nz.ac.auckland.se206.participants.ParticipantType;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 /** Controller for the main page scene. Handles navigation to different character interactions. */
 public class MainController implements Initializable {
@@ -64,6 +65,17 @@ public class MainController implements Initializable {
 
     // Check if verdict button should be enabled (in case returning from character interactions)
     checkAndEnableVerdictButton();
+
+    // Apply button click effects
+    javafx.application.Platform.runLater(
+        () -> {
+          if (verdictButton != null) {
+            ButtonUtils.applyClickEffects(verdictButton);
+          }
+          if (soundButton != null) {
+            ButtonUtils.applyClickEffects(soundButton);
+          }
+        });
   }
 
   /** Plays the introduction audio if sound is enabled. */

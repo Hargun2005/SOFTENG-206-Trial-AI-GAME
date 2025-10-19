@@ -79,124 +79,41 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
             double desiredTranslateX = scanStartTranslateX + offsetX;
             double desiredTranslateY = scanStartTranslateY + offsetY;
 
-            // Clamp movement so the screenScan pane stays within its parent's bounds
             try {
-              Pane parent = (Pane) screenScan.getParent();
-              if (parent != null) {
-                // Use layout bounds which are more reliable during initial layout and
-                // resizing than getWidth/getHeight. This ensures the clamp allows the
-                // pane to reach the parent's right and bottom edges.
-                javafx.geometry.Bounds parentBounds = parent.getLayoutBounds();
-                javafx.geometry.Bounds nodeBounds = screenScan.getLayoutBounds();
+              javafx.geometry.Bounds nodeBounds = screenScan.getLayoutBounds();
+              double nodeLayoutX = screenScan.getLayoutX();
+              double nodeLayoutY = screenScan.getLayoutY();
+              double nodeWidth = nodeBounds.getWidth();
+              double nodeHeight = nodeBounds.getHeight();
 
-                double parentWidth = parentBounds.getWidth();
-                double parentHeight = parentBounds.getHeight();
-
-                // node's layout position and size (without translate)
-                double nodeLayoutX = screenScan.getLayoutX();
-                double nodeLayoutY = screenScan.getLayoutY();
-                double nodeWidth = nodeBounds.getWidth();
-                double nodeHeight = nodeBounds.getHeight();
-
-                // If width/height are not ready yet (0), fall back to pref sizes
-                if (nodeWidth <= 0) {
-                  nodeWidth = screenScan.prefWidth(-1);
-                }
-                if (nodeHeight <= 0) {
-                  nodeHeight = screenScan.prefHeight(-1);
-                }
-
-                // min/max translate so that nodeLayoutX + translate stays within [0, parentWidth -
-                // nodeWidth]
-                double minTranslateX = -nodeLayoutX;
-                double maxTranslateX = parentWidth - nodeLayoutX - nodeWidth;
-
-                double minTranslateY = -nodeLayoutY;
-                double maxTranslateY = parentHeight - nodeLayoutY - nodeHeight;
-                // Prevent the scanner from being dragged above the left chat rectangle
-                try {
-                  double chatRectTop = Double.NEGATIVE_INFINITY;
-                  for (javafx.scene.Node sib : parent.getChildren()) {
-                    if (sib instanceof javafx.scene.shape.Rectangle) {
-                      javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) sib;
-                      // Consider rectangles positioned to the left of the scanner pane as
-                      // chat/background
-                      if (r.getLayoutX() < screenScan.getLayoutX() && r.getWidth() >= 100) {
-                        // Prefer the rectangle that sits nearest vertically to the scanner
-                        if (chatRectTop == Double.NEGATIVE_INFINITY
-                            || Math.abs(r.getLayoutY() - nodeLayoutY)
-                                < Math.abs(chatRectTop - nodeLayoutY)) {
-                          chatRectTop = r.getLayoutY();
-                        }
-                      }
-                    }
-                  }
-
-                  if (chatRectTop != Double.NEGATIVE_INFINITY) {
-                    // Compute the minimum translateY so the scanner's layoutY + translateY >=
-                    // chatRectTop
-                    double minAllowedTranslateY = chatRectTop - nodeLayoutY;
-                    minTranslateY = Math.max(minTranslateY, minAllowedTranslateY);
-
-                    // Also prevent horizontal overlap: ensure scanner's left edge stays to the
-                    // right
-                    // of the chat rectangle's right edge by adjusting minTranslateX.
-                    double chatRectRight = Double.NEGATIVE_INFINITY;
-                    for (javafx.scene.Node sib : parent.getChildren()) {
-                      if (sib instanceof javafx.scene.shape.Rectangle) {
-                        javafx.scene.shape.Rectangle r = (javafx.scene.shape.Rectangle) sib;
-                        if (r.getLayoutX() < screenScan.getLayoutX() && r.getWidth() >= 100) {
-                          double candidateRight = r.getLayoutX() + r.getWidth();
-                          if (chatRectRight == Double.NEGATIVE_INFINITY
-                              || Math.abs(r.getLayoutY() - nodeLayoutY)
-                                  < Math.abs((chatRectRight - r.getWidth()) - nodeLayoutY)) {
-                            chatRectRight = candidateRight;
-                          }
-                        }
-                      }
-                    }
-                    if (chatRectRight != Double.NEGATIVE_INFINITY) {
-                      double minAllowedTranslateX = chatRectRight - nodeLayoutX;
-                      minTranslateX = Math.max(minTranslateX, minAllowedTranslateX);
-                    }
-                  }
-
-                  // Prevent scanner from being dragged down to overlap the "Go Back" button
-                  try {
-                    double goBackTop = Double.NEGATIVE_INFINITY;
-                    for (javafx.scene.Node sib : parent.getChildren()) {
-                      if (sib instanceof javafx.scene.control.Button) {
-                        javafx.scene.control.Button b = (javafx.scene.control.Button) sib;
-                        if (b.getText() != null && b.getText().trim().equalsIgnoreCase("Go Back")) {
-                          goBackTop = b.getLayoutY();
-                          break;
-                        }
-                      }
-                    }
-                    if (goBackTop != Double.NEGATIVE_INFINITY) {
-                      // ensure the scanner's bottom (layoutY + translateY + nodeHeight) stays above
-                      // goBackTop
-                      double maxAllowedTranslateY = goBackTop - nodeLayoutY - nodeHeight;
-                      maxTranslateY = Math.min(maxTranslateY, maxAllowedTranslateY);
-                    }
-                  } catch (Exception ex) {
-                    ex.printStackTrace();
-                    // fall back to previous clamp behaviour
-                  }
-                } catch (Exception ex) {
-                  ex.printStackTrace();
-                  // If anything goes wrong, fall back to previous clamp behaviour
-                }
-
-                // clamp
-                desiredTranslateX =
-                    Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
-                desiredTranslateY =
-                    Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
+              if (nodeWidth <= 0) {
+                nodeWidth = screenScan.prefWidth(-1);
               }
+              if (nodeHeight <= 0) {
+                nodeHeight = screenScan.prefHeight(-1);
+              }
+
+              final double CHAT_RIGHT_EDGE = 395.0;
+              final double HEADER_BOTTOM = 85.0;
+              final double GO_BACK_TOP = 610.0;
+              final double SCREEN_RIGHT = 1000.0;
+
+              double minX = CHAT_RIGHT_EDGE;
+              double maxX = SCREEN_RIGHT - nodeWidth;
+              double minY = HEADER_BOTTOM;
+              double maxY = GO_BACK_TOP - nodeHeight;
+
+              double minTranslateX = minX - nodeLayoutX;
+              double maxTranslateX = maxX - nodeLayoutX;
+              double minTranslateY = minY - nodeLayoutY;
+              double maxTranslateY = maxY - nodeLayoutY;
+
+              desiredTranslateX =
+                  Math.max(minTranslateX, Math.min(maxTranslateX, desiredTranslateX));
+              desiredTranslateY =
+                  Math.max(minTranslateY, Math.min(maxTranslateY, desiredTranslateY));
             } catch (Exception ex) {
               ex.printStackTrace();
-              // If anything goes wrong (e.g., parent not a Pane), fall back to unclamped movement
             }
 
             screenScan.setTranslateX(desiredTranslateX);

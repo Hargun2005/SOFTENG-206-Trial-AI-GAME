@@ -19,7 +19,7 @@
             <Image url="@../images/scenes/verdict.png" />
          </image>
       </ImageView>
-      <Label fx:id="timerVerdict" layoutX="875.0" layoutY="35.0" text="1:00" textFill="#558273">
+      <Label fx:id="timerVerdict" alignment="CENTER" contentDisplay="CENTER" layoutX="880.0" layoutY="30.0" text="5:00" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
@@ -35,33 +35,6 @@
             <Cursor fx:constant="TEXT" />
          </cursor>
       </TextArea>
-      <ImageView fx:id="notGuilty" fitHeight="43.0" fitWidth="184.0" layoutX="285.0" layoutY="215.0" pickOnBounds="true" visible="false">
-         <image>
-            <Image url="@../images/icons/notguiltybutton.png" />
-         </image>
-         <effect>
-            <DropShadow>
-               <color>
-                  <Color opacity="0.504780113697052" />
-               </color>
-            </DropShadow>
-         </effect>
-      </ImageView>
-      <ImageView fx:id="guilty" fitHeight="42.0" fitWidth="183.0" layoutX="287.0" layoutY="162.0" pickOnBounds="true" visible="false">
-         <image>
-            <Image url="@../images/icons/guiltybutton.png" />
-         </image>
-         <cursor>
-            <Cursor fx:constant="DEFAULT" />
-         </cursor>
-         <effect>
-            <DropShadow>
-               <color>
-                  <Color opacity="0.5" />
-               </color>
-            </DropShadow>
-         </effect>
-      </ImageView>
       <Button fx:id="buttonGuilty" alignment="CENTER" contentDisplay="CENTER" layoutX="286.0" layoutY="163.0" mnemonicParsing="false" onAction="#onPressGuilty" prefHeight="38.0" prefWidth="184.0" style="-fx-background-color: #FFDE8B; -fx-background-radius: 10; -fx-scale-x: 1.0; -fx-scale-y: 1.0; -fx-opacity: 1.0;" text="GUILTY" textAlignment="CENTER" textFill="#ed981a">
          <font>
             <Font name="Arial Rounded MT Bold" size="23.0" />
@@ -69,13 +42,6 @@
          <cursor>
             <Cursor fx:constant="HAND" />
          </cursor>
-         <effect>
-            <DropShadow>
-               <color>
-                  <Color opacity="0.5" />
-               </color>
-            </DropShadow>
-         </effect>
          <padding>
             <Insets top="-1.0" />
          </padding>
@@ -103,7 +69,7 @@
             <Cursor fx:constant="CLOSED_HAND" />
          </cursor>
       </Button>
-      <Label fx:id="instruction" alignment="CENTER" layoutX="200.0" layoutY="592.0" prefHeight="61.0" prefWidth="603.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273" wrapText="true">
+      <Label fx:id="instruction" alignment="CENTER" contentDisplay="CENTER" layoutX="270.0" layoutY="610.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="25.0" />
          </font>
@@ -115,13 +81,6 @@
          <cursor>
             <Cursor fx:constant="HAND" />
          </cursor>
-         <effect>
-            <DropShadow>
-               <color>
-                  <Color opacity="0.5" />
-               </color>
-            </DropShadow>
-         </effect>
          <padding>
             <Insets top="-1.0" />
          </padding>

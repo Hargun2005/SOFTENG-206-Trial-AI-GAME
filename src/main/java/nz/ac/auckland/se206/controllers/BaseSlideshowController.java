@@ -1,18 +1,22 @@
 package nz.ac.auckland.se206.controllers;
 
+import java.net.URL;
+import java.util.ResourceBundle;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.participants.Participant;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 /**
  * Base controller for all slideshow scenes. Handles common slideshow functionality with dynamic
  * participant-specific content.
  */
-public class BaseSlideshowController {
+public class BaseSlideshowController implements Initializable {
   @FXML private ImageView slide1;
   @FXML private ImageView slide2;
   @FXML private ImageView slide3;
@@ -23,6 +27,17 @@ public class BaseSlideshowController {
   private Runnable onSlideshowFinished;
   private int currentSlide = 1;
   private Participant currentParticipant;
+
+  @Override
+  public void initialize(URL location, ResourceBundle resources) {
+    // Apply click effects to the right slide button
+    javafx.application.Platform.runLater(
+        () -> {
+          if (rightSlideButton != null) {
+            ButtonUtils.applyClickEffects(rightSlideButton);
+          }
+        });
+  }
 
   /**
    * Sets the participant for this slideshow and loads their slide images.

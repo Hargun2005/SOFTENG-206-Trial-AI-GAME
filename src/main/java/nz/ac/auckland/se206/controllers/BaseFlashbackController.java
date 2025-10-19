@@ -21,6 +21,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.participants.Participant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 /**
  * Base controller for all flashback scenes. Handles common flashback functionality including chat,
@@ -85,6 +86,17 @@ public abstract class BaseFlashbackController implements Initializable {
       PauseTransition pt = new PauseTransition(Duration.seconds(2));
       pt.setOnFinished(e -> goBack.setDisable(false));
       pt.play();
+
+      // Apply button click effects
+      javafx.application.Platform.runLater(
+          () -> {
+            ButtonUtils.applyClickEffects(goBack);
+
+            // Apply effects to send button if available
+            if (sendMessage != null) {
+              ButtonUtils.applyClickEffects(sendMessage);
+            }
+          });
     }
   }
 
