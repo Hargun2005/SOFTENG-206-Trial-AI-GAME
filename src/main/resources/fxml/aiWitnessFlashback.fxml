@@ -47,7 +47,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <TextField fx:id="textInputDataPacket" layoutX="23.0" layoutY="50.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="202.0" promptText="Enter Passkey" style="-fx-border-color: #558273; -fx-text-fill: #558273; -fx-prompt-text-fill: #76b7a0;" styleClass="transparent-textfield">
+            <TextField fx:id="textInputDataPacket" layoutX="23.0" layoutY="50.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="202.0" promptText="Enter Passkey" style="-fx-border-color: #558273; -fx-text-fill: #558273; -fx-prompt-text-fill: #558273;" styleClass="transparent-textfield">
                <font>
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
