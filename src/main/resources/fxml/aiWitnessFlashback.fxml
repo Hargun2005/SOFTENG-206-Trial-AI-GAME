@@ -21,7 +21,7 @@
             <Image url="@../images/memory/aiwitnessmemory/ai_wit_mem_background.png" />
          </image>
       </ImageView>
-      <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
+      <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" style="-fx-background-color: #fed687;" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
       </Button>
       <Label fx:id="hint" alignment="CENTER" contentDisplay="CENTER" layoutX="330.0" layoutY="610.0" text="Interactable hint placeholder" textAlignment="CENTER" textFill="#558273">
          <font>
@@ -47,7 +47,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <TextField fx:id="textInputDataPacket" layoutX="23.0" layoutY="50.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="202.0" promptText="Enter Passkey" style="-fx-border-color: #558273; -fx-text-fill: #558273; -fx-prompt-text-fill: #76b7a0;" styleClass="transparent-textfield">
+            <TextField fx:id="textInputDataPacket" layoutX="23.0" layoutY="50.0" onAction="#onSendInputDataPacket" prefHeight="40.0" prefWidth="202.0" promptText="Enter Passkey" style="-fx-border-color: #558273; -fx-text-fill: #558273; -fx-prompt-text-fill: #558273;" styleClass="transparent-textfield">
                <font>
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>

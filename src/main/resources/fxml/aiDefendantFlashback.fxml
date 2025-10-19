@@ -19,7 +19,7 @@
             <Image url="@../images/memory/aidefmemory/aidef_bg_blur.png" />
          </image>
       </ImageView>
-      <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
+      <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" style="-fx-background-color: #fed687;" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
       </Button>
       <Label alignment="CENTER" contentDisplay="CENTER" layoutX="360.0" layoutY="30.0" text="AI DEFENDANT" textAlignment="CENTER" textFill="#558273">
          <font>
@@ -96,15 +96,15 @@
       </Label>
       <AnchorPane layoutX="60.0" layoutY="115.0" prefHeight="450.0" prefWidth="335.0">
          <children>
-            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="450.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="335.0" />
-            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="343.0" layoutX="15.0" layoutY="15.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
-            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="74.0" layoutX="14.0" layoutY="365.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
-            <TextArea fx:id="chatArea" layoutX="15.0" layoutY="15.0" prefHeight="343.0" prefWidth="305.0" style="-fx-text-fill: #558273;" styleClass="transparent-textarea">
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fed687" height="450.0" strokeType="INSIDE" strokeWidth="3.0" width="335.0" />
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fcf2c3" height="334.0" layoutX="15.0" layoutY="15.0" strokeType="INSIDE" strokeWidth="3.0" width="305.0" />
+            <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fcf2c3" height="70.0" layoutX="14.0" layoutY="365.0" strokeType="INSIDE" strokeWidth="3.0" width="308.0" />
+            <TextArea fx:id="chatArea" layoutX="15.0" layoutY="15.0" prefHeight="336.0" prefWidth="305.0" style="-fx-text-fill: #558273;" styleClass="transparent-textarea">
                <font>
                   <Font name="Arial Rounded MT Bold" size="20.0" />
                </font>
             </TextArea>
-            <Button fx:id="sendMessage" layoutX="220.0" layoutY="385.0" mnemonicParsing="false" onAction="#onSendMessage" styleClass="yellow-button" text="SEND">
+            <Button fx:id="sendMessage" layoutX="220.0" layoutY="383.0" mnemonicParsing="false" onAction="#onSendMessage" style="-fx-background-color: #fed687;" styleClass="yellow-button" text="SEND">
                <font>
                   <Font name="System Bold" size="17.0" />
                </font>
@@ -112,7 +112,7 @@
                   <Cursor fx:constant="HAND" />
                </cursor>
             </Button>
-            <TextField fx:id="chatInput" layoutX="23.0" layoutY="380.0" onAction="#onSendMessage" prefHeight="43.0" prefWidth="209.0" style="-fx-text-fill: #558273;" styleClass="transparent-textfield">
+            <TextField fx:id="chatInput" layoutX="20.0" layoutY="368.0" onAction="#onSendMessage" prefHeight="63.0" prefWidth="195.0" style="-fx-text-fill: #558273;" styleClass="transparent-textfield">
                <cursor>
                   <Cursor fx:constant="TEXT" />
                </cursor>
