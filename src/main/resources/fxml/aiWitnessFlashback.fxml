@@ -23,9 +23,14 @@
       </ImageView>
       <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
       </Button>
-      <Label layoutX="414.0" layoutY="29.0" prefHeight="40.0" prefWidth="187.0" text="AI WITNESS" textFill="#558273">
+      <Label fx:id="hint" alignment="CENTER" contentDisplay="CENTER" layoutX="330.0" layoutY="610.0" text="Interactable hint placeholder" textAlignment="CENTER" textFill="#558273">
          <font>
-            <Font name="Arial Rounded MT Bold" size="30.0" />
+            <Font name="Arial Rounded MT Bold" size="25.0" />
+         </font>
+      </Label>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="369.0" layoutY="30.0" text="AI WITNESS" textAlignment="CENTER" textFill="#558273">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
       <Label fx:id="timer" alignment="CENTER" contentDisplay="CENTER" layoutX="880.0" layoutY="30.0" text="5:00" textAlignment="CENTER" textFill="#558273">
@@ -37,10 +42,7 @@
          <children>
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#ffd951" height="140.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" style="-fx-border-color: #05f9f9;" width="406.0" />
             <Rectangle arcHeight="30.0" arcWidth="30.0" fill="#fff1a8" height="83.0" layoutX="9.0" layoutY="28.0" stroke="#ffb82d" strokeType="INSIDE" strokeWidth="3.0" width="389.0" />
-            <Button fx:id="accessDataPacket" layoutX="247.0" layoutY="36.0" mnemonicParsing="false" onAction="#onAccessDataPacket" prefHeight="67.0" prefWidth="137.0" style="-fx-background-color: #ffb635;" text="DECRYPT DATA PACKET" textAlignment="CENTER" textFill="#558273" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="17.0" />
-               </font>
+            <Button fx:id="accessDataPacket" layoutX="214.0" layoutY="38.0" mnemonicParsing="false" onAction="#onAccessDataPacket" prefHeight="62.0" prefWidth="175.0" styleClass="yellow-button" text="DECRYPT DATA PACKET" textAlignment="CENTER" wrapText="true">
                <cursor>
                   <Cursor fx:constant="HAND" />
                </cursor>

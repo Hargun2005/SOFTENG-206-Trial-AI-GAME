@@ -69,7 +69,7 @@
             <Cursor fx:constant="CLOSED_HAND" />
          </cursor>
       </Button>
-      <Label fx:id="instruction" alignment="CENTER" layoutX="200.0" layoutY="592.0" prefHeight="61.0" prefWidth="603.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273" wrapText="true">
+      <Label fx:id="instruction" alignment="CENTER" contentDisplay="CENTER" layoutX="270.0" layoutY="610.0" text="Make a verdict and enter your rationale" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="25.0" />
          </font>

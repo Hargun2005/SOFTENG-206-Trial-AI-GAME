@@ -44,7 +44,7 @@
       </Button>
       <Button fx:id="goBack" alignment="CENTER" contentDisplay="CENTER" layoutX="850.0" layoutY="610.0" mnemonicParsing="false" onAction="#onGoBack" styleClass="green-button" text="GO BACK" textAlignment="CENTER">
       </Button>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="369.0" layoutY="30.0" text="AI DEFENDANT" textAlignment="CENTER" textFill="#558273">
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="360.0" layoutY="30.0" text="AI DEFENDANT" textAlignment="CENTER" textFill="#558273">
          <font>
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
