@@ -1,0 +1,100 @@
+/* Button styles for the application */
+
+/* Common button font styles */
+.button {
+  font-family: "Arial Rounded MT Bold";
+  -fx-font-family: "Arial Rounded MT Bold";
+  font-size: 20px;
+  -fx-font-size: 20px;
+}
+
+/* Green button style (similar to selected "Guilty" button) */
+.green-button {
+  background-color: rgb(134, 186, 169);
+  -fx-background-color: rgb(134, 186, 169);
+  border-radius: 10px;
+  -fx-background-radius: 10;
+  color: #558273;
+  -fx-text-fill: #558273;
+  cursor: pointer;
+  -fx-cursor: hand;
+  font-family: "Arial Rounded MT Bold";
+  -fx-font-family: "Arial Rounded MT Bold";
+  font-size: 20px;
+  -fx-font-size: 20px;
+}
+
+.green-button:hover {
+  background-color: rgb(154, 206, 189);
+  -fx-background-color: rgb(154, 206, 189);
+}
+
+/* Red button style (similar to selected "Not Guilty" button) */
+.red-button {
+  background-color: rgb(255, 181, 152);
+  -fx-background-color: rgb(255, 181, 152);
+  border-radius: 10px;
+  -fx-background-radius: 10;
+  color: #EF6129;
+  -fx-text-fill: #EF6129;
+  cursor: pointer;
+  -fx-cursor: hand;
+  font-family: "Arial Rounded MT Bold";
+  -fx-font-family: "Arial Rounded MT Bold";
+  font-size: 20px;
+  -fx-font-size: 20px;
+}
+
+.red-button:hover {
+  background-color: rgb(255, 201, 172);
+  -fx-background-color: rgb(255, 201, 172);
+}
+
+/* Yellow button style (default for verdict buttons) */
+.yellow-button {
+  background-color: #FFDE8B;
+  -fx-background-color: #FFDE8B;
+  border-radius: 10px;
+  -fx-background-radius: 10;
+  color: #ed981a;
+  -fx-text-fill: #ed981a;
+  cursor: pointer;
+  -fx-cursor: hand;
+  font-family: "Arial Rounded MT Bold";
+  -fx-font-family: "Arial Rounded MT Bold";
+  font-size: 20px;
+  -fx-font-size: 20px;
+}
+
+.yellow-button:hover {
+  background-color: #FFE8AB;
+  -fx-background-color: #FFE8AB;
+}
+
+/* Transparent button style for buttons that should remain transparent */
+.transparent-button {
+  background-color: transparent;
+  -fx-background-color: transparent;
+  cursor: pointer;
+  -fx-cursor: hand;
+}
+
+/* Large button style for main navigation buttons */
+.large-button {
+  font-size: 30px;
+  -fx-font-size: 30px;
+  font-weight: bold;
+  -fx-font-weight: bold;
+  border-radius: 20px;
+  -fx-background-radius: 20;
+}
+
+/* Extra-large button style for start button */
+.extra-large-button {
+  font-size: 60px;
+  -fx-font-size: 60px;
+  font-weight: bold;
+  -fx-font-weight: bold;
+  border-radius: 50px;
+  -fx-background-radius: 50;
+}
