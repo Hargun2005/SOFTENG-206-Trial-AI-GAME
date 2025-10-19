@@ -7,7 +7,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -98,7 +97,7 @@ public class VerdictController implements Initializable {
 
     // Change effects - guilty button to inner shadow, not guilty button back to drop shadow
     setInnerShadow(buttonGuilty);
-    setDropShadow(buttonNotGuilty);
+    removeInnerShadow(buttonNotGuilty);
 
     // Change colors - guilty to green, not guilty back to default
     buttonGuilty.setStyle(
@@ -116,6 +115,13 @@ public class VerdictController implements Initializable {
     updateInstructionText();
   }
 
+  private void removeInnerShadow(Button button) {
+    if (button == null) {
+      return;
+    }
+    button.setEffect(null);
+  }
+
   @FXML
   private void onPressNotGuilty(javafx.event.ActionEvent event) {
     isGuilty = false;
@@ -125,8 +131,7 @@ public class VerdictController implements Initializable {
 
     // Change effects - not guilty button to inner shadow, guilty button back to drop shadow
     setInnerShadow(buttonNotGuilty);
-    setDropShadow(buttonGuilty);
-
+    removeInnerShadow(buttonGuilty);
     // Change colors - not guilty to red, guilty back to default
     buttonNotGuilty.setStyle(
         "-fx-background-color:rgb(255, 181, 152); -fx-background-radius: 10; -fx-scale-x: 1.0;"
@@ -229,15 +234,6 @@ public class VerdictController implements Initializable {
     rotateTransition.setAutoReverse(true); // Return to original position
     rotateTransition.setCycleCount(2); // Go back and forth once
     rotateTransition.play();
-  }
-
-  private void setDropShadow(Button button) {
-    if (button == null) {
-      return;
-    }
-    DropShadow dropShadow = new DropShadow();
-    dropShadow.setColor(Color.color(0, 0, 0, 0.5));
-    button.setEffect(dropShadow);
   }
 
   private void setInnerShadow(Button button) {
