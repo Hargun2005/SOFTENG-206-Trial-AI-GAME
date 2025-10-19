@@ -93,15 +93,15 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
                 nodeHeight = screenScan.prefHeight(-1);
               }
 
-              final double CHAT_RIGHT_EDGE = 395.0;
-              final double HEADER_BOTTOM = 85.0;
-              final double GO_BACK_TOP = 610.0;
-              final double SCREEN_RIGHT = 1000.0;
+              final double chat_Right_Edge = 395.0;
+              final double header_Bottom = 85.0;
+              final double go_Back_Top = 610.0;
+              final double screen_Right = 1000.0;
 
-              double minX = CHAT_RIGHT_EDGE;
-              double maxX = SCREEN_RIGHT - nodeWidth;
-              double minY = HEADER_BOTTOM;
-              double maxY = GO_BACK_TOP - nodeHeight;
+              double minX = chat_Right_Edge;
+              double maxX = screen_Right - nodeWidth;
+              double minY = header_Bottom;
+              double maxY = go_Back_Top - nodeHeight;
 
               double minTranslateX = minX - nodeLayoutX;
               double maxTranslateX = maxX - nodeLayoutX;

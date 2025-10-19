@@ -106,5 +106,8 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
     highlightReport.setVisible(false);
     weatherReport.setVisible(true);
     weatherFiles.setVisible(false);
+    if (chatHelper != null) {
+      chatHelper.postUserNote("Player clicked the file to view weather report.");
+    }
   }
 }
