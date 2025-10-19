@@ -12,7 +12,7 @@ CONVERSATION HISTORY
 
 INTERACTABLE
 The player needs to solve an interactive puzzle to reveal key information which is a data packet containing your weather forecast file, showing that it's been shared with AgriPrime and was last opened by AgriPrime 20 hrs before the incident. Player can also view the content of the weather data.
-The puzzle can be solved by 1. find the passkey'A26GB7' from your initial chat 2. enter it to the 'enter passkey' area 3. click 'decrypt data packet'
+The puzzle can be solved by 1. find the passkey'A26GB7' from your initial chat 2. enter it to the 'enter passkey' area and click 'decrypt data packet' 3. click on the file to open the weather report
 
 INTERACTION NOTES
 Shows what the player has completed so far for the interactable.
