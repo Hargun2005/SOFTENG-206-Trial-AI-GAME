@@ -1,18 +1,33 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
-public class StartPageController {
+public class StartPageController implements Initializable {
 
   @FXML private Button startButton;
+
+  @Override
+  public void initialize(URL location, ResourceBundle resources) {
+    // Apply button click effects
+    javafx.application.Platform.runLater(
+        () -> {
+          if (startButton != null) {
+            ButtonUtils.applyClickEffects(startButton);
+          }
+        });
+  }
 
   /**
    * This method is called when the Start button is clicked. It loads the main.fxml and replaces the

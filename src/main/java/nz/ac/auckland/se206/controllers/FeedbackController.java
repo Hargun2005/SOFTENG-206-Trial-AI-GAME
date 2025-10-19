@@ -20,6 +20,7 @@ import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 public class FeedbackController {
 
@@ -62,6 +63,22 @@ public class FeedbackController {
     if (noVerdict && feedbackLabel != null) {
       feedbackLabel.setText("GAME OVER");
     }
+
+    // Apply button click effects
+    javafx.application.Platform.runLater(
+        () -> {
+          javafx.scene.control.Button exit =
+              (javafx.scene.control.Button) feedbackArea.getScene().lookup("#exit");
+          javafx.scene.control.Button playAgain =
+              (javafx.scene.control.Button) feedbackArea.getScene().lookup("#playAgain");
+
+          if (exit != null) {
+            ButtonUtils.applyClickEffects(exit);
+          }
+          if (playAgain != null) {
+            ButtonUtils.applyClickEffects(playAgain);
+          }
+        });
   }
 
   @FXML
