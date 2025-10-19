@@ -39,7 +39,7 @@
             <Font name="Arial Rounded MT Bold" size="40.0" />
          </font>
       </Label>
-      <Pane fx:id="screenScan" layoutX="563.0" layoutY="150.0" prefHeight="352.0" prefWidth="265.0">
+      <Pane fx:id="screenScan" layoutX="563.0" layoutY="160.0" prefHeight="352.0" prefWidth="265.0">
          <children>
             <ImageView fx:id="scanner" fitHeight="343.0" fitWidth="250.0" layoutX="8.0" layoutY="6.0">
                <image>
@@ -51,7 +51,7 @@
             <Line fx:id="scannerLine" endX="98.3238525390625" layoutX="127.0" layoutY="133.0" startX="-87.43856811523438" stroke="#8d818196" />
          </children>
       </Pane>
-      <Pane fx:id="resultScan" layoutX="566.0" layoutY="151.0" prefHeight="352.0" prefWidth="265.0" visible="false">
+      <Pane fx:id="resultScan" layoutX="566.0" layoutY="161.0" prefHeight="352.0" prefWidth="265.0" visible="false">
          <children>
             <ImageView fx:id="scanReport" fitHeight="343.0" fitWidth="250.0">
                <image>
