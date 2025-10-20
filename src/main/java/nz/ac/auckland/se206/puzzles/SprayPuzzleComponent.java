@@ -131,13 +131,13 @@ public class SprayPuzzleComponent implements PuzzleComponent {
     if (isDragging && !isPlaced) {
       isDragging = false;
 
-      // Check if spray is within +-10 pixels of placeholder position
+      // Check if spray is within +-20 pixels of placeholder position
       double sprayX = spray.getLayoutX() + spray.getFitWidth() / 2;
       double sprayY = spray.getLayoutY() + spray.getFitHeight() / 2;
       double placeholderX = sprayPlaceholder.getLayoutX() + sprayPlaceholder.getFitWidth() / 2;
       double placeholderY = sprayPlaceholder.getLayoutY() + sprayPlaceholder.getFitHeight() / 2;
 
-      if (Math.abs(sprayX - placeholderX) <= 10 && Math.abs(sprayY - placeholderY) <= 10) {
+      if (Math.abs(sprayX - placeholderX) <= 20 && Math.abs(sprayY - placeholderY) <= 20) {
         // Snap spray to placeholder position
         spray.setLayoutX(placeholderX - spray.getFitWidth() / 2);
         spray.setLayoutY(placeholderY - spray.getFitHeight() / 2);
