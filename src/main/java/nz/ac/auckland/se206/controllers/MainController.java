@@ -39,8 +39,8 @@ public class MainController implements Initializable {
 
   @FXML private Button verdictButton;
   @FXML private Button soundButton;
-  @FXML private javafx.scene.image.ImageView soundOn;
-  @FXML private javafx.scene.image.ImageView soundOff;
+  @FXML private ImageView soundOn;
+  @FXML private ImageView soundOff;
 
   private boolean isSoundOn = true;
   private javafx.scene.media.MediaPlayer mediaPlayer;
@@ -220,7 +220,7 @@ public class MainController implements Initializable {
   private void disableSoundButton() {
     if (soundButton != null) {
       soundButton.setDisable(true);
-      MainController.soundButtonDisabled = true; // Mark as permanently disabled
+      soundButtonDisabled = true; // Mark as permanently disabled
       // Make sound icons semi-transparent when button is disabled
       if (soundOn != null) {
         soundOn.setOpacity(0.5);

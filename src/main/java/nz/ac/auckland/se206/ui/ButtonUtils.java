@@ -82,7 +82,7 @@ public class ButtonUtils {
     glow.setWidth(50.0);
     glow.setRadius(24.5);
     glow.setSpread(0.5);
-    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94)); // Warm yellow color
+    glow.setColor(Color.rgb(255, 212, 94)); // Warm yellow color
 
     // Add hover listeners to apply/remove the glow effect
     node.setOnMouseEntered(e -> node.setEffect(glow));

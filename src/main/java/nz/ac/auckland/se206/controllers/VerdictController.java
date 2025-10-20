@@ -103,7 +103,7 @@ public class VerdictController implements Initializable {
     glow.setWidth(50.0);
     glow.setRadius(24.5);
     glow.setSpread(0.5);
-    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+    glow.setColor(Color.rgb(255, 212, 94));
 
     // Add hover listeners to apply/remove the glow effect
     button.setOnMouseEntered(e -> imageView.setEffect(glow));
