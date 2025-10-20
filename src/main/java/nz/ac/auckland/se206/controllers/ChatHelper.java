@@ -64,7 +64,15 @@ public class ChatHelper {
   private void scrollToBottom() {
     Platform.runLater(
         () -> {
-          chatArea.setScrollTop(Double.MAX_VALUE);
+          // Use a more reliable method to scroll to bottom
+          chatArea.positionCaret(chatArea.getText().length());
+          // Force a layout pass to ensure the text is rendered
+          chatArea.requestLayout();
+          // Use a slight delay to ensure the layout is complete
+          Platform.runLater(
+              () -> {
+                chatArea.setScrollTop(0);
+              });
         });
   }
 
