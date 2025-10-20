@@ -87,14 +87,12 @@ public abstract class BaseFlashbackController implements Initializable {
       pt.setOnFinished(e -> goBack.setDisable(false));
       pt.play();
 
-      // Apply button click effects
       javafx.application.Platform.runLater(
           () -> {
-            ButtonUtils.applyClickEffects(goBack);
+            ButtonUtils.applyHoverGlow(goBack);
 
-            // Apply effects to send button if available
             if (sendMessage != null) {
-              ButtonUtils.applyClickEffects(sendMessage);
+              ButtonUtils.applyHoverGlow(sendMessage);
             }
           });
     }

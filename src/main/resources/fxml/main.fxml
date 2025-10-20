@@ -54,6 +54,21 @@
             <Font name="Arial Rounded MT Bold" size="20.0" />
          </font>
       </Text>
+      <ImageView fx:id="aiWitGlow" fitHeight="384.0" fitWidth="279.0" layoutX="11.0" layoutY="267.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/popup/aiwit.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="aiDefGlow" fitHeight="431.0" fitWidth="289.0" layoutX="356.0" layoutY="220.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/popup/aidef.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="humWitGlow" fitHeight="376.0" fitWidth="252.0" layoutX="718.0" layoutY="271.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/popup/humanwit.png" />
+         </image>
+      </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dae3ce" height="48.0" layoutX="89.0" layoutY="471.0" stroke="#bacfc8" strokeType="INSIDE" strokeWidth="5.0" width="126.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dae3ce" height="48.0" layoutX="436.0" layoutY="472.0" stroke="#bacfc8" strokeType="INSIDE" strokeWidth="5.0" width="126.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#dae3ce" height="48.0" layoutX="752.0" layoutY="471.0" stroke="#bacfc8" strokeType="INSIDE" strokeWidth="5.0" width="182.0" />

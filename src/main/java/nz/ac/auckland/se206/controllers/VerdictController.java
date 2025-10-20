@@ -12,6 +12,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 public class VerdictController implements Initializable {
 
@@ -78,14 +79,31 @@ public class VerdictController implements Initializable {
           }
         });
 
-    // Set the userdata to this controller so that the global timer manager can access it
-    // when switching to the verdict scene
     javafx.application.Platform.runLater(
         () -> {
           if (timerVerdict.getScene() != null) {
             timerVerdict.getScene().setUserData(this);
           }
+          ButtonUtils.applyHoverGlow(buttonGuilty);
+          ButtonUtils.applyHoverGlow(buttonNotGuilty);
+          applyHoverGlowToImageView(sendMessageVerdict, gavel);
         });
+  }
+
+  private void applyHoverGlowToImageView(Button button, ImageView imageView) {
+    if (button == null || imageView == null) {
+      return;
+    }
+
+    javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
+    glow.setHeight(50.0);
+    glow.setWidth(50.0);
+    glow.setRadius(24.5);
+    glow.setSpread(0.5);
+    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+
+    button.setOnMouseEntered(e -> imageView.setEffect(glow));
+    button.setOnMouseExited(e -> imageView.setEffect(null));
   }
 
   @FXML

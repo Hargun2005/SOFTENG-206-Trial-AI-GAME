@@ -30,11 +30,10 @@ public class BaseSlideshowController implements Initializable {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Apply click effects to the right slide button
     javafx.application.Platform.runLater(
         () -> {
           if (rightSlideButton != null) {
-            ButtonUtils.applyClickEffects(rightSlideButton);
+            ButtonUtils.applyHoverGlow(rightSlideButton);
           }
         });
   }
@@ -76,11 +75,18 @@ public class BaseSlideshowController implements Initializable {
   @FXML
   private void onRightSlide() {
     System.out.println("Right slide button clicked. Current slide: " + currentSlide);
-    // Move to the next slide or finish the slideshow
+
     if (currentSlide < 3) {
       setSlideVisible(currentSlide + 1);
+
+      // Reapply hover glow after slide change
+      javafx.application.Platform.runLater(
+          () -> {
+            if (rightSlideButton != null) {
+              ButtonUtils.applyHoverGlow(rightSlideButton);
+            }
+          });
     } else if (currentSlide == 3) {
-      // Redirect to chat scene
       if (onSlideshowFinished != null) {
         onSlideshowFinished.run();
       }

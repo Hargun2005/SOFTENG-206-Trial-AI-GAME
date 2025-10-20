@@ -7,6 +7,7 @@ import javafx.scene.Cursor;
 import javafx.scene.layout.Pane;
 import nz.ac.auckland.se206.participants.HumanWitnessParticipant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
@@ -39,7 +40,6 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Ensure "scan again" is disabled for this flow
     try {
       if (scanAgain != null) {
         scanAgain.setDisable(true);
@@ -51,10 +51,34 @@ public class HumanWitnessFlashbackController extends BaseFlashbackController {
 
     initializeCommon(new HumanWitnessParticipant());
 
-    // Make the screenScan pane draggable and show hand cursor on hover
+    javafx.application.Platform.runLater(
+        () -> {
+          if (scan != null) {
+            ButtonUtils.applyHoverGlow(scan);
+          }
+          if (scanAgain != null) {
+            ButtonUtils.applyHoverGlow(scanAgain);
+          }
+        });
+
     if (screenScan != null) {
-      screenScan.setOnMouseEntered(e -> screenScan.setCursor(Cursor.HAND));
-      screenScan.setOnMouseExited(e -> screenScan.setCursor(Cursor.DEFAULT));
+      javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
+      glow.setHeight(50.0);
+      glow.setWidth(50.0);
+      glow.setRadius(24.5);
+      glow.setSpread(0.5);
+      glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+
+      screenScan.setOnMouseEntered(
+          e -> {
+            screenScan.setCursor(Cursor.HAND);
+            screenScan.setEffect(glow);
+          });
+      screenScan.setOnMouseExited(
+          e -> {
+            screenScan.setCursor(Cursor.DEFAULT);
+            screenScan.setEffect(null);
+          });
 
       screenScan.setOnMousePressed(
           e -> {
