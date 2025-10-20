@@ -90,11 +90,14 @@ public class VerdictController implements Initializable {
         });
   }
 
+  /** Applies a glowing effect to an ImageView when hovering over its associated Button. */
   private void applyHoverGlowToImageView(Button button, ImageView imageView) {
+    // Return early if either component is null
     if (button == null || imageView == null) {
       return;
     }
 
+    // Create and configure the glow effect with a warm yellow color
     javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
     glow.setHeight(50.0);
     glow.setWidth(50.0);
@@ -102,6 +105,7 @@ public class VerdictController implements Initializable {
     glow.setSpread(0.5);
     glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
 
+    // Add hover listeners to apply/remove the glow effect
     button.setOnMouseEntered(e -> imageView.setEffect(glow));
     button.setOnMouseExited(e -> imageView.setEffect(null));
   }

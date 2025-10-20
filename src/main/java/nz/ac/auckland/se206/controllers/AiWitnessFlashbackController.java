@@ -28,15 +28,19 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
+    // Set up click handler for the main AI witness pane
     aiWitness.setOnMouseClicked(this::handleMainPaneClick);
 
+    // Prevent clicks from propagating through the log popup
     llog.setOnMouseClicked(
         event -> {
           event.consume();
         });
 
+    // Initialize common flashback controller elements with AI witness participant
     initializeCommon(new AiWitnessParticipant());
 
+    // Apply visual effects after UI is fully loaded
     javafx.application.Platform.runLater(
         () -> {
           if (accessDataPacket != null) {
