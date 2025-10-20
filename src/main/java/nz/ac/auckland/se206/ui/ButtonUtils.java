@@ -1,7 +1,9 @@
 package nz.ac.auckland.se206.ui;
 
 import javafx.animation.PauseTransition;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.InnerShadow;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
@@ -42,7 +44,6 @@ public class ButtonUtils {
    * @param durationMs The duration in milliseconds for the effect to remain after release
    */
   private static void setupButtonClickEffects(Button button, int durationMs) {
-    // Apply inner shadow when pressed
     button.setOnMousePressed(
         e -> {
           InnerShadow innerShadow = new InnerShadow();
@@ -53,12 +54,27 @@ public class ButtonUtils {
           button.setEffect(innerShadow);
         });
 
-    // Remove inner shadow after delay when released
     button.setOnMouseReleased(
         e -> {
           PauseTransition pause = new PauseTransition(Duration.millis(durationMs));
           pause.setOnFinished(event -> button.setEffect(null));
           pause.play();
         });
+  }
+
+  public static void applyHoverGlow(Node node) {
+    if (node == null) {
+      return;
+    }
+
+    DropShadow glow = new DropShadow();
+    glow.setHeight(50.0);
+    glow.setWidth(50.0);
+    glow.setRadius(24.5);
+    glow.setSpread(0.5);
+    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+
+    node.setOnMouseEntered(e -> node.setEffect(glow));
+    node.setOnMouseExited(e -> node.setEffect(null));
   }
 }

@@ -12,6 +12,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.participants.Participant;
 import nz.ac.auckland.se206.participants.ParticipantRegistry;
@@ -40,6 +41,8 @@ public class MainController implements Initializable {
   @FXML private javafx.scene.image.ImageView soundOff;
 
   private boolean isSoundOn = true;
+  private static boolean soundButtonDisabled = false;
+  private static javafx.scene.media.MediaPlayer globalMediaPlayer;
   private javafx.scene.media.MediaPlayer mediaPlayer;
 
   @FXML private Button aiDefendantFlashback;
@@ -47,35 +50,127 @@ public class MainController implements Initializable {
   @FXML private Button humanWitnessFlashback;
   @FXML private Label timer;
 
+  @FXML private ImageView aiWitGlow;
+  @FXML private ImageView aiDefGlow;
+  @FXML private ImageView humWitGlow;
+
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Register the timer label with the global timer manager
     GlobalTimerManager.getInstance().registerTimerLabel(timer);
 
-    // Start the timer if it's not already running
     if (!GlobalTimerManager.getInstance().isRunning()) {
       GlobalTimerManager.getInstance().startTimer();
       soundOn.setVisible(true);
       soundOff.setVisible(false);
       playIntroductionAudio();
+    } else {
+      // If returning from flashback, check if sound button should be disabled
+      if (soundButtonDisabled) {
+        disableSoundButton();
+      } else {
+        // Check if audio has finished playing while away
+        checkAudioStatusAndDisableIfNeeded();
+      }
     }
 
-    // Disable the verdict button initially
     verdictButton.setDisable(true);
 
-    // Check if verdict button should be enabled (in case returning from character interactions)
     checkAndEnableVerdictButton();
 
-    // Apply button click effects
     javafx.application.Platform.runLater(
         () -> {
           if (verdictButton != null) {
-            ButtonUtils.applyClickEffects(verdictButton);
+            ButtonUtils.applyHoverGlow(verdictButton);
           }
           if (soundButton != null) {
-            ButtonUtils.applyClickEffects(soundButton);
+            ButtonUtils.applyHoverGlow(soundButton);
+            // Apply hover glow to sound icons when hovering over sound button
+            applyHoverGlowToSoundIcons();
+          }
+          applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
+          applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
+          applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
+
+          // Force hover check for character buttons to handle cursor already being on them
+          checkAndApplyHoverEffects();
+        });
+  }
+
+  private void applyHoverGlowToImageView(Button button, ImageView imageView) {
+    if (button == null || imageView == null) {
+      return;
+    }
+
+    javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
+    glow.setHeight(50.0);
+    glow.setWidth(50.0);
+    glow.setRadius(24.5);
+    glow.setSpread(0.5);
+    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+
+    button.setOnMouseEntered(e -> imageView.setEffect(glow));
+    button.setOnMouseExited(e -> imageView.setEffect(null));
+  }
+
+  private void applyHoverGlowToSoundIcons() {
+    if (soundButton == null) {
+      return;
+    }
+
+    javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
+    glow.setHeight(50.0);
+    glow.setWidth(50.0);
+    glow.setRadius(24.5);
+    glow.setSpread(0.5);
+    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+
+    // Unified hover detection with proper bounds checking
+    soundButton.setOnMouseMoved(
+        e -> {
+          if (!soundButton.isDisabled()) {
+            // Check if mouse is within the button's bounds
+            javafx.geometry.Bounds buttonBounds = soundButton.getBoundsInLocal();
+            double mouseX = e.getX();
+            double mouseY = e.getY();
+
+            if (mouseX >= 0
+                && mouseX <= buttonBounds.getWidth()
+                && mouseY >= 0
+                && mouseY <= buttonBounds.getHeight()) {
+              soundButton.setEffect(glow);
+            } else {
+              soundButton.setEffect(null);
+            }
+          } else {
+            soundButton.setEffect(null);
           }
         });
+
+    // Clear glow when mouse exits the button area
+    soundButton.setOnMouseExited(e -> soundButton.setEffect(null));
+
+    // Disable mouse events on the sound icons to prevent interference
+    if (soundOn != null) {
+      soundOn.setMouseTransparent(true);
+    }
+
+    if (soundOff != null) {
+      soundOff.setMouseTransparent(true);
+    }
+  }
+
+  private void checkAndApplyHoverEffects() {
+    // Force a small delay then re-trigger hover effects to handle cursor already being on buttons
+    javafx.animation.PauseTransition pause =
+        new javafx.animation.PauseTransition(javafx.util.Duration.millis(100));
+    pause.setOnFinished(
+        e -> {
+          // Re-apply hover effects to ensure they work if cursor is already over buttons
+          applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
+          applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
+          applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
+        });
+    pause.play();
   }
 
   /** Plays the introduction audio if sound is enabled. */
@@ -84,7 +179,63 @@ public class MainController implements Initializable {
       String audioPath = getClass().getResource("/sounds/newAudio.mp3").toExternalForm();
       javafx.scene.media.Media media = new javafx.scene.media.Media(audioPath);
       mediaPlayer = new javafx.scene.media.MediaPlayer(media);
+      globalMediaPlayer = mediaPlayer; // Store reference globally
+
+      // Disable sound button when audio finishes
+      mediaPlayer.setOnEndOfMedia(
+          () -> {
+            System.out.println("Audio finished - disabling sound button");
+            disableSoundButton();
+          });
+
+      // Add error handling
+      mediaPlayer.setOnError(
+          () -> {
+            System.out.println("Audio error: " + mediaPlayer.getError());
+            // Disable button even if audio fails
+            disableSoundButton();
+          });
+
+      // Fallback: disable button after 30 seconds regardless
+      javafx.animation.PauseTransition fallbackTimer =
+          new javafx.animation.PauseTransition(javafx.util.Duration.seconds(30));
+      fallbackTimer.setOnFinished(
+          e -> {
+            if (soundButton != null && !soundButton.isDisabled()) {
+              System.out.println("Fallback timer triggered - disabling sound button");
+              disableSoundButton();
+            }
+          });
+      fallbackTimer.play();
+
       mediaPlayer.play();
+      System.out.println("Audio started playing");
+    }
+  }
+
+  private void disableSoundButton() {
+    if (soundButton != null) {
+      soundButton.setDisable(true);
+      MainController.soundButtonDisabled = true; // Mark as permanently disabled
+      // Make sound icons semi-transparent when button is disabled
+      if (soundOn != null) {
+        soundOn.setOpacity(0.5);
+      }
+      if (soundOff != null) {
+        soundOff.setOpacity(0.5);
+      }
+      System.out.println("Sound button disabled and icons made semi-transparent");
+    }
+  }
+
+  private void checkAudioStatusAndDisableIfNeeded() {
+    // Check if there's a global media player that has finished playing
+    if (globalMediaPlayer != null) {
+      javafx.scene.media.MediaPlayer.Status status = globalMediaPlayer.getStatus();
+      if (status == javafx.scene.media.MediaPlayer.Status.STOPPED) {
+        System.out.println("Audio finished while away - disabling sound button");
+        disableSoundButton();
+      }
     }
   }
 

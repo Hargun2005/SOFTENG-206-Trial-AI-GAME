@@ -64,7 +64,6 @@ public class FeedbackController {
       feedbackLabel.setText("GAME OVER");
     }
 
-    // Apply button click effects
     javafx.application.Platform.runLater(
         () -> {
           javafx.scene.control.Button exit =
@@ -73,10 +72,10 @@ public class FeedbackController {
               (javafx.scene.control.Button) feedbackArea.getScene().lookup("#playAgain");
 
           if (exit != null) {
-            ButtonUtils.applyClickEffects(exit);
+            ButtonUtils.applyHoverGlow(exit);
           }
           if (playAgain != null) {
-            ButtonUtils.applyClickEffects(playAgain);
+            ButtonUtils.applyHoverGlow(playAgain);
           }
         });
   }

@@ -7,6 +7,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import nz.ac.auckland.se206.participants.AiDefendantParticipant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 public class AiDefendantFlashbackController extends BaseFlashbackController {
 
@@ -24,8 +25,14 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Initialize common functionality
     initializeCommon(new AiDefendantParticipant());
+
+    javafx.application.Platform.runLater(
+        () -> {
+          if (spray != null) {
+            ButtonUtils.applyHoverGlow(spray);
+          }
+        });
   }
 
   @Override

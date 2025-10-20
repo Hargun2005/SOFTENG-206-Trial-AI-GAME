@@ -20,11 +20,10 @@ public class StartPageController implements Initializable {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Apply button click effects
     javafx.application.Platform.runLater(
         () -> {
           if (startButton != null) {
-            ButtonUtils.applyClickEffects(startButton);
+            ButtonUtils.applyHoverGlow(startButton);
           }
         });
   }
@@ -35,11 +34,9 @@ public class StartPageController implements Initializable {
    */
   @FXML
   private void onStartButtonAction(ActionEvent event) {
-    System.out.println("Start button clicked!"); // Debug output
-    // Reset the global timer so it starts fresh every game
+    System.out.println("Start button clicked!");
     GlobalTimerManager.getInstance().resetTimer();
 
-    // Clear all chat history for a fresh start
     ChatHistoryManager.getInstance().clearAllHistory();
 
     try {

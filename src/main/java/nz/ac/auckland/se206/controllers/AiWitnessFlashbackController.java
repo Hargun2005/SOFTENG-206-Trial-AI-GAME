@@ -13,6 +13,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.participants.AiWitnessParticipant;
 import nz.ac.auckland.se206.puzzles.PuzzleComponent;
+import nz.ac.auckland.se206.ui.ButtonUtils;
 
 public class AiWitnessFlashbackController extends BaseFlashbackController {
 
@@ -27,17 +28,24 @@ public class AiWitnessFlashbackController extends BaseFlashbackController {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    // Set up click handler for the main pane to hide popup when clicking outside
     aiWitness.setOnMouseClicked(this::handleMainPaneClick);
 
-    // Set up click handler for the popup to prevent it from closing when clicked
     llog.setOnMouseClicked(
         event -> {
-          event.consume(); // Consume the event so it doesn't bubble up to the main pane
+          event.consume();
         });
 
-    // Initialize common functionality
     initializeCommon(new AiWitnessParticipant());
+
+    javafx.application.Platform.runLater(
+        () -> {
+          if (accessDataPacket != null) {
+            ButtonUtils.applyHoverGlow(accessDataPacket);
+          }
+          if (highlightReport != null) {
+            ButtonUtils.applyHoverGlow(highlightReport);
+          }
+        });
   }
 
   @Override
