@@ -24,6 +24,8 @@ public class MainController implements Initializable {
   public static boolean hasShownHumanWitnessSlideshow = false;
   public static boolean hasShownAiDefendantSlideshow = false;
   public static boolean hasShownAiWitnessSlideshow = false;
+  private static boolean soundButtonDisabled = false;
+  private static javafx.scene.media.MediaPlayer globalMediaPlayer;
 
   /**
    * Static method to update verdict button state when returning from character interactions. This
@@ -41,8 +43,6 @@ public class MainController implements Initializable {
   @FXML private javafx.scene.image.ImageView soundOff;
 
   private boolean isSoundOn = true;
-  private static boolean soundButtonDisabled = false;
-  private static javafx.scene.media.MediaPlayer globalMediaPlayer;
   private javafx.scene.media.MediaPlayer mediaPlayer;
 
   @FXML private Button aiDefendantFlashback;
