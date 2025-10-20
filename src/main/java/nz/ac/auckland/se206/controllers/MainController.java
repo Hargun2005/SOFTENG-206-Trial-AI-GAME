@@ -41,6 +41,8 @@ public class MainController implements Initializable {
   @FXML private javafx.scene.image.ImageView soundOff;
 
   private boolean isSoundOn = true;
+  private static boolean soundButtonDisabled = false;
+  private static javafx.scene.media.MediaPlayer globalMediaPlayer;
   private javafx.scene.media.MediaPlayer mediaPlayer;
 
   @FXML private Button aiDefendantFlashback;
@@ -61,6 +63,14 @@ public class MainController implements Initializable {
       soundOn.setVisible(true);
       soundOff.setVisible(false);
       playIntroductionAudio();
+    } else {
+      // If returning from flashback, check if sound button should be disabled
+      if (soundButtonDisabled) {
+        disableSoundButton();
+      } else {
+        // Check if audio has finished playing while away
+        checkAudioStatusAndDisableIfNeeded();
+      }
     }
 
     verdictButton.setDisable(true);
@@ -169,6 +179,7 @@ public class MainController implements Initializable {
       String audioPath = getClass().getResource("/sounds/newAudio.mp3").toExternalForm();
       javafx.scene.media.Media media = new javafx.scene.media.Media(audioPath);
       mediaPlayer = new javafx.scene.media.MediaPlayer(media);
+      globalMediaPlayer = mediaPlayer; // Store reference globally
 
       // Disable sound button when audio finishes
       mediaPlayer.setOnEndOfMedia(
@@ -205,6 +216,7 @@ public class MainController implements Initializable {
   private void disableSoundButton() {
     if (soundButton != null) {
       soundButton.setDisable(true);
+      MainController.soundButtonDisabled = true; // Mark as permanently disabled
       // Make sound icons semi-transparent when button is disabled
       if (soundOn != null) {
         soundOn.setOpacity(0.5);
@@ -213,6 +225,17 @@ public class MainController implements Initializable {
         soundOff.setOpacity(0.5);
       }
       System.out.println("Sound button disabled and icons made semi-transparent");
+    }
+  }
+
+  private void checkAudioStatusAndDisableIfNeeded() {
+    // Check if there's a global media player that has finished playing
+    if (globalMediaPlayer != null) {
+      javafx.scene.media.MediaPlayer.Status status = globalMediaPlayer.getStatus();
+      if (status == javafx.scene.media.MediaPlayer.Status.STOPPED) {
+        System.out.println("Audio finished while away - disabling sound button");
+        disableSoundButton();
+      }
     }
   }
 
