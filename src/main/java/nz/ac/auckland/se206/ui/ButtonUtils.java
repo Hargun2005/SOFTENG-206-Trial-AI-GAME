@@ -5,6 +5,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.effect.InnerShadow;
+import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
@@ -44,13 +45,17 @@ public class ButtonUtils {
    * @param durationMs The duration in milliseconds for the effect to remain after release
    */
   private static void setupButtonClickEffects(Button button, int durationMs) {
+    // Add mouse press handler to create inner shadow effect when button is clicked
     button.setOnMousePressed(
         e -> {
+          // Create inner shadow with semi-transparent black color
           InnerShadow innerShadow = new InnerShadow();
           innerShadow.setColor(Color.color(0, 0, 0, 0.5));
+          // Configure shadow properties for depth effect
           innerShadow.setRadius(10);
           innerShadow.setOffsetX(2);
           innerShadow.setOffsetY(2);
+          // Apply the shadow effect to the button
           button.setEffect(innerShadow);
         });
 
@@ -62,19 +67,51 @@ public class ButtonUtils {
         });
   }
 
+  /**
+   * Applies a warm yellow glowing effect to a JavaFX Node when hovered over.
+   *
+   * @param node The node to apply the hover glow effect to (no-op if null)
+   */
   public static void applyHoverGlow(Node node) {
     if (node == null) {
       return;
     }
 
+    // Create and configure glow effect with warm yellow color
     DropShadow glow = new DropShadow();
     glow.setHeight(50.0);
     glow.setWidth(50.0);
     glow.setRadius(24.5);
     glow.setSpread(0.5);
-    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
+    glow.setColor(Color.rgb(255, 212, 94)); // Warm yellow color
 
+    // Add hover listeners to apply/remove the glow effect
     node.setOnMouseEntered(e -> node.setEffect(glow));
     node.setOnMouseExited(e -> node.setEffect(null));
+  }
+
+  /**
+   * Applies a warm yellow glowing effect to an ImageView when hovering over its associated Button.
+   *
+   * @param button The button to listen for hover events on (no-op if null)
+   * @param imageView The ImageView to apply the glow effect to (no-op if null)
+   */
+  public static void applyHoverGlowToImageView(Button button, ImageView imageView) {
+    // Return early if either component is null
+    if (button == null || imageView == null) {
+      return;
+    }
+
+    // Create and configure the glow effect with a warm yellow color
+    DropShadow glow = new DropShadow();
+    glow.setHeight(50.0);
+    glow.setWidth(50.0);
+    glow.setRadius(24.5);
+    glow.setSpread(0.5);
+    glow.setColor(Color.rgb(255, 212, 94));
+
+    // Add hover listeners to apply/remove the glow effect
+    button.setOnMouseEntered(e -> imageView.setEffect(glow));
+    button.setOnMouseExited(e -> imageView.setEffect(null));
   }
 }

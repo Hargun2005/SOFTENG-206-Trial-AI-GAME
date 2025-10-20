@@ -25,8 +25,10 @@ public class AiDefendantFlashbackController extends BaseFlashbackController {
 
   @Override
   public void initialize(URL location, ResourceBundle resources) {
+    // Initialize common flashback controller elements with AI defendant participant
     initializeCommon(new AiDefendantParticipant());
 
+    // Run UI updates on JavaFX Application Thread after scene is loaded
     javafx.application.Platform.runLater(
         () -> {
           if (spray != null) {

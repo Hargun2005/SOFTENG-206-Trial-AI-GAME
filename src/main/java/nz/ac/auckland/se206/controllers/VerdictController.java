@@ -86,24 +86,8 @@ public class VerdictController implements Initializable {
           }
           ButtonUtils.applyHoverGlow(buttonGuilty);
           ButtonUtils.applyHoverGlow(buttonNotGuilty);
-          applyHoverGlowToImageView(sendMessageVerdict, gavel);
+          ButtonUtils.applyHoverGlowToImageView(sendMessageVerdict, gavel);
         });
-  }
-
-  private void applyHoverGlowToImageView(Button button, ImageView imageView) {
-    if (button == null || imageView == null) {
-      return;
-    }
-
-    javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
-    glow.setHeight(50.0);
-    glow.setWidth(50.0);
-    glow.setRadius(24.5);
-    glow.setSpread(0.5);
-    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
-
-    button.setOnMouseEntered(e -> imageView.setEffect(glow));
-    button.setOnMouseExited(e -> imageView.setEffect(null));
   }
 
   @FXML

@@ -24,6 +24,8 @@ public class MainController implements Initializable {
   public static boolean hasShownHumanWitnessSlideshow = false;
   public static boolean hasShownAiDefendantSlideshow = false;
   public static boolean hasShownAiWitnessSlideshow = false;
+  private static boolean soundButtonDisabled = false;
+  private static javafx.scene.media.MediaPlayer globalMediaPlayer;
 
   /**
    * Static method to update verdict button state when returning from character interactions. This
@@ -37,12 +39,10 @@ public class MainController implements Initializable {
 
   @FXML private Button verdictButton;
   @FXML private Button soundButton;
-  @FXML private javafx.scene.image.ImageView soundOn;
-  @FXML private javafx.scene.image.ImageView soundOff;
+  @FXML private ImageView soundOn;
+  @FXML private ImageView soundOff;
 
   private boolean isSoundOn = true;
-  private static boolean soundButtonDisabled = false;
-  private static javafx.scene.media.MediaPlayer globalMediaPlayer;
   private javafx.scene.media.MediaPlayer mediaPlayer;
 
   @FXML private Button aiDefendantFlashback;
@@ -87,29 +87,13 @@ public class MainController implements Initializable {
             // Apply hover glow to sound icons when hovering over sound button
             applyHoverGlowToSoundIcons();
           }
-          applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
-          applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
-          applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
+          ButtonUtils.applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
 
           // Force hover check for character buttons to handle cursor already being on them
           checkAndApplyHoverEffects();
         });
-  }
-
-  private void applyHoverGlowToImageView(Button button, ImageView imageView) {
-    if (button == null || imageView == null) {
-      return;
-    }
-
-    javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
-    glow.setHeight(50.0);
-    glow.setWidth(50.0);
-    glow.setRadius(24.5);
-    glow.setSpread(0.5);
-    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
-
-    button.setOnMouseEntered(e -> imageView.setEffect(glow));
-    button.setOnMouseExited(e -> imageView.setEffect(null));
   }
 
   private void applyHoverGlowToSoundIcons() {
@@ -166,9 +150,9 @@ public class MainController implements Initializable {
     pause.setOnFinished(
         e -> {
           // Re-apply hover effects to ensure they work if cursor is already over buttons
-          applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
-          applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
-          applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
+          ButtonUtils.applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
         });
     pause.play();
   }
@@ -216,7 +200,7 @@ public class MainController implements Initializable {
   private void disableSoundButton() {
     if (soundButton != null) {
       soundButton.setDisable(true);
-      MainController.soundButtonDisabled = true; // Mark as permanently disabled
+      soundButtonDisabled = true; // Mark as permanently disabled
       // Make sound icons semi-transparent when button is disabled
       if (soundOn != null) {
         soundOn.setOpacity(0.5);
