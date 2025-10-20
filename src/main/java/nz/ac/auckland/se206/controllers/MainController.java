@@ -87,33 +87,13 @@ public class MainController implements Initializable {
             // Apply hover glow to sound icons when hovering over sound button
             applyHoverGlowToSoundIcons();
           }
-          applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
-          applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
-          applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
+          ButtonUtils.applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
 
           // Force hover check for character buttons to handle cursor already being on them
           checkAndApplyHoverEffects();
         });
-  }
-
-  /** Applies a glowing effect to an ImageView when hovering over its associated Button. */
-  private void applyHoverGlowToImageView(Button button, ImageView imageView) {
-    // Return early if either component is null
-    if (button == null || imageView == null) {
-      return;
-    }
-
-    // Create and configure the glow effect with a warm yellow color
-    javafx.scene.effect.DropShadow glow = new javafx.scene.effect.DropShadow();
-    glow.setHeight(50.0);
-    glow.setWidth(50.0);
-    glow.setRadius(24.5);
-    glow.setSpread(0.5);
-    glow.setColor(javafx.scene.paint.Color.rgb(255, 212, 94));
-
-    // Add hover listeners to apply/remove the glow effect
-    button.setOnMouseEntered(e -> imageView.setEffect(glow));
-    button.setOnMouseExited(e -> imageView.setEffect(null));
   }
 
   private void applyHoverGlowToSoundIcons() {
@@ -170,9 +150,9 @@ public class MainController implements Initializable {
     pause.setOnFinished(
         e -> {
           // Re-apply hover effects to ensure they work if cursor is already over buttons
-          applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
-          applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
-          applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiWitnessFlashback, aiWitGlow);
+          ButtonUtils.applyHoverGlowToImageView(aiDefendantFlashback, aiDefGlow);
+          ButtonUtils.applyHoverGlowToImageView(humanWitnessFlashback, humWitGlow);
         });
     pause.play();
   }
